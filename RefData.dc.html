@@ -58,6 +58,8 @@
         <h2 style="margin:0;font-size:16px;font-weight:600">SIM providers · warranty terms</h2>
         <div style="font-size:13px;line-height:20px">Airtel M2M · 50 MB / month · ICCID range upload (CSV)<br>Vodafone M2M · backup pool · 0 unused<br>Warranty terms offered: 12 · 24 · 36 months (from receive date)</div>
         <div style="font-size:12px;color:#4b5565">Reorder alert when a pool drops under 100.</div>
+        <h2 style="margin:10px 0 0;font-size:16px;font-weight:600">Device rules (from the firmware handover)</h2>
+        <div style="font-size:13px;line-height:19px;color:#4b5565">Poll interval 10–3600 s, default 60 (value sent as a string, clamped not rejected) · fall-out = silent longer than 6 × poll interval, minimum 6 h · device stores 30 records in an outage and replays 5 per cycle · commands are at-most-once: resend after the next heartbeat, confirm with <span style="font-family:'IBM Plex Mono',monospace">status</span> · unlock (lockbox) ≤ 2 s pulse, 10 s cooldown, space retries ≥ 14 s · <strong>shutdown is irreversible</strong> — only the power button turns the unit back on, so it always needs an approval · every command must name the unit’s module_sn.</div>
       </section>
       <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px">
         <h2 style="margin:0;font-size:16px;font-weight:600">Approval thresholds · access</h2>

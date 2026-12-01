@@ -44,9 +44,9 @@
       <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;font-size:14px">
         <h2 style="margin:0;font-size:16px;font-weight:600">Identity</h2>
         <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Model</span><span>Pro · logger, GPS, bag events</span></div>
-        <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Serial / IMEI</span><span style="font-family:'IBM Plex Mono',monospace">867530041122250</span></div>
+        <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">module_sn · IMEI</span><span style="font-family:'IBM Plex Mono',monospace">MPN26EJ080515060P · 867530041122250</span></div>
         <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">SIM (ICCID)</span><span style="font-family:'IBM Plex Mono',monospace">89910000000000044420 · Airtel M2M</span></div>
-        <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Firmware</span><span style="font-family:'IBM Plex Mono',monospace">pro-3.1.0 · approved · <a href="Firmware.dc.html" style="font-family:'Noto Sans'">OTA</a></span></div>
+        <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Firmware</span><span style="font-family:'IBM Plex Mono',monospace">P3-20261201b · approved · <a href="Firmware.dc.html" style="font-family:'Noto Sans'">OTA</a></span></div>
         <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Calibration</span><span><a href="Calibration.dc.html">CAL-2026-0458</a> · +0.2 °C · valid to 26 Nov 2027</span></div>
         <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Supplier · warranty</span><span>Shenzhen Coldtrace · 36 m · to 14 Nov 2029</span></div>
         <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">QR label</span><span>v1 · printed 25 Nov · "Apollo Pharmacy · Track0tic™" · token /d/8f2k… · <a href="P-LabelCheck.dc.html">scan test ok</a></span></div>
@@ -56,9 +56,11 @@
         <h2 style="margin:0;font-size:16px;font-weight:600">Health</h2>
         <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
           <div style="padding:10px;border-radius:8px;background:#f3f5f9"><div style="font-size:12px;color:#4b5565">Last heartbeat</div><div style="font-weight:600">11:20 today</div></div>
-          <div style="padding:10px;border-radius:8px;background:#f3f5f9"><div style="font-size:12px;color:#4b5565">Battery</div><div style="font-weight:600">96 % · 4.1 V</div></div>
+          <div style="padding:10px;border-radius:8px;background:#f3f5f9"><div style="font-size:12px;color:#4b5565">Battery</div><div style="font-weight:600">90 % · vbus 0</div></div>
           <div style="padding:10px;border-radius:8px;background:#f3f5f9"><div style="font-size:12px;color:#4b5565">Temperature now</div><div style="font-weight:600">22.4 °C · stock shelf</div></div>
         </div>
+        <div style="font-size:12px;color:#4b5565">Last <span style="font-family:'IBM Plex Mono',monospace">device/status</span> 11:20 · poll_interval 60 s · sequence 29 · buffered 0 · dropped 0 · publish_fail 0 · boot_count 5 · reset_reason powered-down · gnss 9 sats / 34 dB-Hz · tamper 0. Rules: de-dup on (module_sn, sequence), order by timestamp, ignore battery while vbus = 1, lat/lon 0,0 = no fix.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px"><button style="min-height:36px;padding:0 12px;border:1px solid #7a8696;border-radius:8px;background:#ffffff;cursor:pointer;font-family:inherit">Ask for status</button><button style="min-height:36px;padding:0 12px;border:1px solid #7a8696;border-radius:8px;background:#ffffff;cursor:pointer;font-family:inherit">Set poll interval (10–3600 s)</button><button style="min-height:36px;padding:0 12px;border:1px solid #7a8696;border-radius:8px;background:#ffffff;cursor:pointer;font-family:inherit">Factory reset</button><button style="min-height:36px;padding:0 12px;border:1px solid #b91c1c;border-radius:8px;background:#ffffff;color:#a61b1b;cursor:pointer;font-family:inherit">Shut down · irreversible · needs approval</button></div>
         <h2 style="margin:6px 0 0;font-size:16px;font-weight:600">Events</h2>
         <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#4b5565">
           <div>25 Nov 10:02 · PRINT label v1 · Vikram S · QR labels · audit #88290</div>

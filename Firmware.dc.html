@@ -20,6 +20,7 @@
       <button style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#1d4ed8;color:#ffffff;font-size:14px;font-weight:600;cursor:pointer">+ Upload a build</button>
     </div>
     <div style="padding:12px 14px;border-radius:12px;background:#e8eefc;border:1px solid #c7d4fb;font-size:13px;line-height:19px;color:#1e3a8a">One <strong>approved</strong> build per model is what QC flashes (stage 2). A newer build reaches devices in the field by an <strong>OTA rollout</strong>: a tenant, a site or one device; staged 10 % → 50 % → all; a device updates only when idle (no journey / duty open, mains or battery above 40 %) and rolls back by itself if it does not heartbeat within 10 minutes. Rollouts to a tenant go through Approvals; BFSI tenants are told first.</div>
+    <div style="padding:12px 14px;border-radius:12px;background:#fef3e2;border:1px solid #f5d0a0;font-size:13px;line-height:19px;color:#92400e"><strong>Firmware today (handover 2026-12-01, build P3-20261201b):</strong> OTA is <strong>planned, not live</strong> — the device logs a <span style="font-family:'IBM Plex Mono',monospace">server/ota</span> request and refuses it. When it ships: package ≤ 200 KB, S3 pre-signed URL valid ≥ 30 min (CBC cipher suite kept), progress on <span style="font-family:'IBM Plex Mono',monospace">device/ota/status</span> RECEIVED → IN_PROGRESS → SUCCESS (arrives after the reboot) / FAILED with an error code (BAD_REQUEST, SN_MISMATCH, HARDWARE_MISMATCH, ALREADY_INSTALLED, BATTERY_LOW, INSUFFICIENT_SPACE, DOWNLOAD_FAILED, URL_EXPIRED, CHECKSUM_MISMATCH, VERIFY_FAILED, APPLY_FAILED). Until then QC flashes by cable.</div>
 
     <div style="display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1.1fr);gap:16px;align-items:start">
       <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
@@ -38,7 +39,7 @@
       </section>
 
       <section style="background:#ffffff;border:2px solid #1d4ed8;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px">
-        <h2 style="margin:0;font-size:16px;font-weight:600">OTA rollout · pro-3.2.0 → Adroit Agencies</h2>
+        <h2 style="margin:0;font-size:16px;font-weight:600">OTA rollout (planned) · P6-20261215 → Adroit Agencies</h2>
         <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
           <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:500">Build<select style="height:40px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:13px;background:#ffffff;color:#0f172a"><option>pro-3.2.0 · fixes bag-sensor dropout</option><option>pro-3.1.0 (approved)</option></select></label>
           <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:500">Target<select style="height:40px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:13px;background:#ffffff;color:#0f172a"><option>Tenant · Adroit Agencies · 24 Pro</option><option>Site · Okhla depot</option><option>One device · TRK ID</option><option>All Pro in the field · 299</option></select></label>
