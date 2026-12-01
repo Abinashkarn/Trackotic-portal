@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Track0tic portal — tenant support tickets and device returns</title>
+<script src="./support.js?v=7"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>body{margin:0}a{color:#1a43b8}a:hover{color:#0f2f8a}table{border-collapse:collapse}button,input,select,textarea{font-family:inherit}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:950px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
+  <dc-import name="Sidebar" role="support" active="tickets" hint-size="240px,900px"></dc-import>
+  <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <dc-import name="TopBar" hint-size="100%,72px"></dc-import>
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
+      <div><div style="font-size:13px;color:#4b5565">2 · Tenants</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Support tickets · from tenant admins, with the device attached</h1></div>
+      <div style="display:flex;gap:8px"><select style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:14px;background:#ffffff;color:#0f172a"><option>All tenants</option><option>Adroit Agencies</option><option>Apollo Pharmacy</option><option>Axis Bank</option><option>Test Lab</option></select><button style="min-height:44px;padding:0 14px;border:1px solid #7a8696;border-radius:8px;background:#ffffff;font-size:14px;font-weight:500;cursor:pointer;color:#0f172a">+ Ticket on behalf of a tenant</button></div>
+    </div>
+    <div style="padding:12px 14px;border-radius:12px;background:#e8eefc;border:1px solid #c7d4fb;font-size:13px;line-height:19px;color:#1e3a8a">A tenant admin presses <strong>Need help</strong> in its portal (or on a device card) — the ticket lands here with the device, user, site and last readings already attached. A device goes back to Track0tic only through a ticket: Support decides <strong>fix remotely · swap · return (recall)</strong> after looking; the tenant never books a return on its own.</div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px">
+      <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="5"><button onClick="{{tb.pick}}" style="min-height:36px;padding:0 14px;border-radius:9999px;border:2px solid {{tb.border}};background:{{tb.bg}};color:{{tb.fg}};font-size:13px;font-weight:600;cursor:pointer">{{tb.label}} · {{tb.count}}</button></sc-for>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr);gap:16px;align-items:start">
+      <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+          <button onClick="{{r.pick}}" style="display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 16px;border:0;border-left:4px solid {{r.edge}};border-bottom:1px solid #e2e6ed;background:{{r.bg}};text-align:left;cursor:pointer;color:#0f172a">
+            <span style="padding:2px 8px;border-radius:9999px;background:{{r.pillBg}};color:{{r.pillFg}};font-size:11px;font-weight:600;white-space:nowrap">{{r.state}}</span>
+            <span style="flex:1 1 auto;font-size:14px;line-height:19px"><strong style="font-family:'IBM Plex Mono',monospace">{{r.id}}</strong> · {{r.title}}<span style="display:block;font-size:12px;color:#4b5565">{{r.tenant}} · {{r.by}} · {{r.age}}</span></span>
+          </button>
+        </sc-for>
+        <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="padding:36px 20px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center"><span style="width:48px;height:48px;border-radius:9999px;background:#e6f6ef;color:#047857;display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:600">✓</span><div style="font-size:15px;font-weight:600">Nothing here</div><div style="font-size:13px;color:#4b5565">No tickets in this state. New ones arrive from tenant portals and show in the bell.</div></div></sc-if>
+      </section>
+
+      <section style="background:#ffffff;border:2px solid {{cur.border}};border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <div><span style="padding:2px 8px;border-radius:9999px;background:{{cur.pillBg}};color:{{cur.pillFg}};font-size:11px;font-weight:600">{{cur.state}}</span><div style="font-size:18px;font-weight:600;margin-top:8px"><span style="font-family:'IBM Plex Mono',monospace">{{cur.id}}</span> · {{cur.title}}</div><div style="font-size:13px;color:#4b5565">{{cur.tenant}} · raised by {{cur.by}} · {{cur.age}}</div></div>
+        <div style="padding:12px;border-radius:8px;background:#f3f5f9;font-size:14px;line-height:20px">"{{cur.text}}"</div>
+        <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px;font-size:13px">
+          <div style="padding:10px;border-radius:8px;border:1px solid #e2e6ed"><div style="font-size:11px;color:#4b5565;font-weight:600">ATTACHED DEVICE</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600">{{cur.device}}</div><div style="color:#4b5565">{{cur.deviceInfo}}</div><a href="DeviceDetail.dc.html" style="font-size:12px">device page ›</a></div>
+          <div style="padding:10px;border-radius:8px;border:1px solid #e2e6ed"><div style="font-size:11px;color:#4b5565;font-weight:600">LAST READINGS</div><div>{{cur.readings}}</div><div style="color:#4b5565">{{cur.site}}</div><a href="TenantDevices.dc.html" style="font-size:12px">tenant devices ›</a></div>
+        </div>
+        <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:#4b5565">WHAT SUPPORT DOES</div>
+        <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+          <button onClick="{{a.reply}}" style="min-height:44px;border:1px solid #7a8696;border-radius:10px;background:#ffffff;font-size:13px;font-weight:600;cursor:pointer;color:#0f172a">Reply to tenant</button>
+          <button onClick="{{a.remote}}" style="min-height:44px;border:1px solid #7a8696;border-radius:10px;background:#ffffff;font-size:13px;font-weight:600;cursor:pointer;color:#0f172a">Fix remotely (reboot · firmware)</button>
+          <button onClick="{{a.swap}}" style="min-height:44px;border:0;border-radius:10px;background:#1d4ed8;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer">Send a swap</button>
+          <button onClick="{{a.ret}}" style="min-height:44px;border:1px solid #b91c1c;border-radius:10px;background:#ffffff;color:#a61b1b;font-size:13px;font-weight:600;cursor:pointer">Device return · recall</button>
+          <button onClick="{{a.esc}}" style="min-height:44px;border:1px solid #7a8696;border-radius:10px;background:#ffffff;font-size:13px;font-weight:600;cursor:pointer;color:#0f172a">Escalate to Ops head</button>
+          <button onClick="{{a.close}}" style="min-height:44px;border:1px solid #047857;border-radius:10px;background:#ffffff;color:#047857;font-size:13px;font-weight:600;cursor:pointer">Resolve · close</button>
+        </div>
+        <sc-if value="{{did}}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;border-radius:8px;background:#e8eefc;border:1px solid #c7d4fb;font-size:14px;line-height:19px;color:#1e3a8a">{{didText}}<span style="display:block;font-size:12px;color:#4b5565;margin-top:4px">{{didSmall}} · <a href="#" onClick="{{undo}}">Undo (30 s)</a></span></div></sc-if>
+        <div style="font-size:12px;color:#4b5565;line-height:18px">A return starts a reverse delivery note (courier label e-mailed to the site, the tenant sees "device being collected"); the device lands in Faults &amp; returned → QC → stock, and its passports re-bind to the swap at the tenant's next scan. SLA: first reply 2 h, swap shipped next working day.</div>
+      </section>
+    </div>
+    <dc-import name="StageNav" prev="TenantDevices.dc.html" prev-label="Tenant devices" hint-size="100%,82px"></dc-import>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":950}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { f: 'open', cur: 0, did: '' }; }
+  renderVals() {
+    const P = { open:{ bg:'#fef3e2', fg:'#92400e', border:'#b45309', label:'open' }, waiting:{ bg:'#e8eefc', fg:'#1a43b8', border:'#1d4ed8', label:'waiting on tenant' }, returning:{ bg:'#fdecec', fg:'#a61b1b', border:'#b91c1c', label:'device returning' }, resolved:{ bg:'#e6f6ef', fg:'#047857', border:'#9fd8bd', label:'resolved' } };
+    const T = [
+      { id:'T-0142', s:'open', title:'Pro 900241 not charging', tenant:'Adroit Agencies', by:'Priya N (admin)', age:'2 h', text:'Driver says the Pro shows red light while on the charger since yesterday. Battery was 12 % on the last trip. Please replace, we have 9 pharmacies tomorrow.', device:'TRK-PRO-900241', deviceInfo:'Pro · with Adroit since Oct · warranty to Oct 2028', readings:'12 % · 9.1 °C · last 11:19', site:'Okhla depot · charging bay' },
+      { id:'T-0141', s:'waiting', title:'Store 11212 fridge HUB silent', tenant:'Apollo Pharmacy', by:'Track0tic Support (on behalf)', age:'6 h', text:'Raised from Tenant devices: 11212B silent 7 h, 31 items unmonitored. Asked the store to check mains and the SIM tray.', device:'11212B', deviceInfo:'HUB · store 11212 Hauz Khas', readings:'no data since 04:10', site:'store 11212 · fridge 2' },
+      { id:'T-0139', s:'returning', title:'Lid sensor dead on pickup bag', tenant:'Test Lab', by:'Arun K (lab ops)', age:'1 d', text:'Bag TL-P2 never shows lid-open any more. We used TL-P4 instead. Can you take it back and send another?', device:'TL-P2', deviceInfo:'Pro · swap TL-P7 shipped · AWB BD 7731 0051', readings:'lid: no events 3 d', site:'lab · Dwarka' },
+      { id:'T-0137', s:'open', title:'Need 2 more users than our seat limit', tenant:'Axis Bank', by:'Bank operator', age:'1 d', text:'Two new custodians joined; seat limit says 100 reached. Please raise.', device:'—', deviceInfo:'no device · seats / contract', readings:'—', site:'—' },
+      { id:'T-0130', s:'resolved', title:'Passport scan opens wrong language', tenant:'Apollo Pharmacy', by:'Priya Nair', age:'4 d', text:'Customers in store 11207 see English first; we want Hindi first for that store.', device:'—', deviceInfo:'report template', readings:'—', site:'store 11207' }
+    ];
+    const s = this.state; const counts = { all: T.length, open: T.filter(t => t.s === 'open').length, waiting: T.filter(t => t.s === 'waiting').length, returning: T.filter(t => t.s === 'returning').length, resolved: T.filter(t => t.s === 'resolved').length };
+    const tabs = [ ['all','All'], ['open','Open'], ['waiting','Waiting on tenant'], ['returning','Device returning'], ['resolved','Resolved'] ].map(x => ({ label: x[1], count: counts[x[0]], border: s.f === x[0] ? '#0f172a' : '#e2e6ed', bg: s.f === x[0] ? '#0f172a' : '#ffffff', fg: s.f === x[0] ? '#ffffff' : '#4b5565', pick: () => this.setState({ f: x[0], did: '' }) }));
+    const list = T.map((t, i) => ({ ...t, idx: i })).filter(t => s.f === 'all' || t.s === s.f);
+    const rows = list.map(t => ({ ...t, state: P[t.s].label, pillBg: P[t.s].bg, pillFg: P[t.s].fg, bg: t.idx === s.cur ? '#e8eefc' : '#ffffff', edge: t.idx === s.cur ? '#1d4ed8' : 'transparent', pick: () => this.setState({ cur: t.idx, did: '' }) }));
+    const c = T[s.cur]; const cur = { ...c, state: P[c.s].label, pillBg: P[c.s].bg, pillFg: P[c.s].fg, border: P[c.s].border };
+    const did = (big, small) => () => this.setState({ did: big, small });
+    return { tabs, rows, empty: list.length === 0, cur, did: !!s.did, didText: s.did, didSmall: s.small || '', undo: () => this.setState({ did: '' }),
+      a: { reply: did('Reply sent to ' + c.by + ' — they see it in their portal and by SMS.', 'ticket ' + c.id + ' · audit #88601'),
+           remote: did('Reboot + firmware check sent to ' + c.device + '. You will see the result here within 5 minutes.', 'ticket ' + c.id + ' · audit #88602'),
+           swap: did('Swap started for ' + c.device + ' — QR labels opened for 1 × same type to ' + c.tenant + '. Ships next working day.', 'ticket ' + c.id + ' · allocation marked "replaces ' + c.device + '" · audit #88603'),
+           ret: did('Return booked for ' + c.device + ' — courier label e-mailed to the site; the tenant sees "device being collected". Ticket moved to Device returning.', 'reverse DN created · lands in Faults & returned → QC · audit #88604'),
+           esc: did('Escalated to Vikram S (Ops head) with everything attached.', 'ticket ' + c.id + ' · audit #88605'),
+           close: did('Ticket resolved and closed — the tenant admin is asked to confirm.', 'ticket ' + c.id + ' · audit #88606') } };
+  }
+}
+</script>
+</body>
+</html>

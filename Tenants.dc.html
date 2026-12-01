@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — tenants</title>
-<script src="./support.js?v=6"></script>
+<script src="./support.js?v=7"></script>
 </head>
 <body>
 <x-dc>
@@ -14,6 +14,7 @@
 <div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
   <dc-import name="Sidebar" role="admin" active="tenants" hint-size="240px,900px"></dc-import>
   <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+    <dc-import name="TopBar" hint-size="100%,72px"></dc-import>
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
       <div><div style="font-size:13px;color:#4b5565">2 · Tenants</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Tenants · 6</h1></div>
       <div style="display:flex;gap:8px"><input type="search" placeholder="Search tenants" style="height:40px;width:240px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:14px;color:#0f172a"><a href="TenantCreate.dc.html" style="display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;background:#1d4ed8;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none">+ Create tenant</a></div>
@@ -28,6 +29,21 @@
       <span style="margin-left:auto;padding:6px 12px;border-radius:9999px;background:#fef3e2;color:#92400e;font-weight:600">No admin yet 1</span>
       <span style="padding:6px 12px;border-radius:9999px;background:#e8eefc;color:#1a43b8;font-weight:600">Waiting approval 1</span>
     </div>
+    <section style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Health — one card per tenant</h2><span style="font-size:12px;color:#4b5565">score starts at 100 · −10 per fallen-out device · −5 per unanswered alert · −10 overdue calibration · −15 unpaid invoice · red below 60, amber below 85</span></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));gap:10px">
+        <sc-for list="{{health}}" as="h" hint-placeholder-count="6">
+          <a href="{{h.href}}" style="display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:12px;background:#ffffff;border:2px solid {{h.border}};color:#0f172a;text-decoration:none">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:14px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{h.name}}</span><span style="width:40px;height:40px;border-radius:9999px;background:{{h.bg}};color:{{h.fg}};display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex:0 0 auto">{{h.score}}</span></div>
+            <div style="font-size:12px;color:#4b5565">{{h.devices}}</div>
+            <div style="display:flex;flex-direction:column;gap:3px;font-size:12px">
+              <sc-for list="{{h.lines}}" as="l" hint-placeholder-count="2"><div style="display:flex;gap:6px;align-items:center"><span style="width:8px;height:8px;border-radius:9999px;background:{{l.c}};flex:0 0 auto"></span><span>{{l.t}}</span></div></sc-for>
+            </div>
+            <div style="font-size:12px;font-weight:600;color:{{h.fg}}">{{h.verdict}}</div>
+          </a>
+        </sc-for>
+      </div>
+    </section>
     <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
       <div style="overflow-x:auto">
       <table style="width:100%;font-size:14px;min-width:900px">
@@ -55,11 +71,22 @@
       </div>
     </section>
     <div style="font-size:13px;color:#4b5565">Order of work: <strong>create tenant (portal type decided there) → add first admin → print device QRs = allocate, by category → generate passport QRs → dispatch → tenant GRNs</strong>. Hosted on defaults to the shared platform for every vertical; a dedicated environment is a bank's option, not a rule.</div>
+    <dc-import name="StageNav" next="TenantCreate.dc.html" next-label="Create tenant" color="#1d4ed8" hint-size="100%,82px"></dc-import>
   </main>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
-class Component extends DCLogic { renderVals() { return {}; } }
+class Component extends DCLogic { renderVals() {
+    const G='#047857', A='#b45309', R='#b91c1c', N='#7a8696';
+    const mk = (name, devices, lines, href) => { let score = 100; lines.forEach(l => { score -= l.d; }); const isNew = /^new/.test(devices); const band = isNew ? { bg:'#eef1f6', fg:'#4b5565', border:'#7a8696', v:'new · finish setup' } : score < 60 ? { bg:'#b91c1c', fg:'#ffffff', border:'#b91c1c', v:'needs a call today' } : score < 85 ? { bg:'#fef3e2', fg:'#92400e', border:'#b45309', v:'watch · act this week' } : { bg:'#e6f6ef', fg:'#047857', border:'#9fd8bd', v:'healthy' }; return { name, devices, score: isNew ? '—' : String(score), lines: lines.map(l => ({ t: l.t, c: l.c })), bg: band.bg, fg: band.fg, border: band.border, verdict: band.v, href }; };
+    const health = [
+      mk('Apollo Pharmacy', '39 devices · 33 working', [ { t:'2 fallen out (11212B silent, 11001-P5 sensor)', c:R, d:20 }, { t:'1 alert unanswered 5 h', c:A, d:5 }, { t:'invoices paid · no calibration due', c:G, d:0 } ], 'TenantDevices.dc.html'),
+      mk('Axis Bank', '6 trackers · 5 working', [ { t:'1 attention (VAN-DL-14 no fix)', c:A, d:0 }, { t:'alerts answered', c:G, d:0 }, { t:'contract renews Mar', c:G, d:0 } ], 'TenantDevices.dc.html'),
+      mk('Adroit Agencies', '30 devices · 27 working', [ { t:'1 fallen out (900241 battery + excursion)', c:R, d:10 }, { t:'driver locked out · alert unseen', c:A, d:5 }, { t:'invoice INV-0231 overdue 12 d', c:R, d:15 } ], 'TenantDevices.dc.html'),
+      mk('Test Lab', '12 devices · 10 working', [ { t:'1 attention (TL-P4 lid open)', c:A, d:0 }, { t:'calibration overdue on 2 Pro', c:A, d:10 }, { t:'invoices paid', c:G, d:0 } ], 'Calibration.dc.html'),
+      mk('Muthoot Finance', '4 lockboxes · 4 working', [ { t:'no alerts open', c:G, d:0 }, { t:'invoices paid', c:G, d:0 }, { t:'no admin login in 30 d', c:N, d:0 } ], 'TenantDevices.dc.html'),
+      mk('Demo Diagnostics', 'new · nothing sent yet', [ { t:'no admin yet — add one', c:A, d:0 }, { t:'no devices · print QR labels', c:N, d:0 } ], 'TenantDetail.dc.html') ];
+    return { health }; } }
 </script>
 </body>
 </html>

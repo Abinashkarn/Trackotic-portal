@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — tenant devices: functionality, alerts, fall-outs</title>
-<script src="./support.js?v=6"></script>
+<script src="./support.js?v=7"></script>
 </head>
 <body>
 <x-dc>
@@ -14,10 +14,11 @@
 <div style="display:flex;flex-wrap:wrap;min-height:1000px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
   <dc-import name="Sidebar" role="support" active="tdevices" hint-size="240px,900px"></dc-import>
   <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <dc-import name="TopBar" hint-size="100%,72px"></dc-import>
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
       <div><div style="font-size:13px;color:#4b5565">2 · Tenants</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Tenant devices · what works, what fell out</h1></div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <select onChange="{{setTenant}}" style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:14px;background:#ffffff;color:#0f172a"><option value="apollo">Apollo Pharmacy · 39 devices</option><option value="adroit">Adroit Agencies · 30 devices</option><option value="axis">Axis Bank · 6 trackers</option><option value="testlab">Test Lab · 12 devices</option></select>
+        <select onChange="{{setTenant}}" style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:14px;background:#ffffff;color:#0f172a"><option value="apollo">Apollo Pharmacy · 39 devices</option><option value="adroit">Adroit Agencies · 30 devices</option><option value="axis">Axis Bank · 6 trackers</option><option value="testlab">Test Lab · 12 devices</option><option value="demolab">Demo Diagnostics · new · 0 devices</option></select>
         <a href="{{t.portal}}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #7a8696;background:#ffffff;color:#0f172a;font-size:14px;font-weight:500;text-decoration:none">Open {{t.short}}'s portal ↗</a>
       </div>
     </div>
@@ -53,6 +54,14 @@
           </tbody>
         </table>
         </div>
+        <sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+          <div style="padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;border-top:1px dashed #e2e6ed">
+            <span style="width:48px;height:48px;border-radius:9999px;background:#f3f5f9;color:#7a8696;display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:600">0</span>
+            <div style="font-size:16px;font-weight:600">{{emptyTitle}}</div>
+            <div style="font-size:13px;color:#4b5565;line-height:19px;max-width:520px">{{emptyBody}}</div>
+            <sc-if value="{{noDevices}}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><a href="QRLabels.dc.html" style="display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;background:#1d4ed8;color:#ffffff;font-size:13px;font-weight:600;text-decoration:none">Print QR labels for {{t.short}} →</a><a href="TenantUsers.dc.html" style="display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #7a8696;color:#0f172a;font-size:13px;font-weight:600;text-decoration:none;background:#ffffff">Add their first admin</a></div></sc-if>
+          </div>
+        </sc-if>
         <div style="padding:10px 16px;border-top:1px solid #e2e6ed;font-size:12px;color:#4b5565;line-height:18px">Rules (Reference data): heartbeat late = no message for 2 × its interval · fallen out = silent &gt; 6 h, or any sensor reporting fault, or battery 0 % · Lite out = away &gt; 2 days · a device the tenant has not GRN'd yet shows "sent" and is not counted as fallen out. Click a row for the fall-out actions.</div>
       </section>
 
@@ -70,14 +79,15 @@
           <button onClick="{{act.call}}" style="min-height:44px;border:1px solid #7a8696;border-radius:10px;background:#ffffff;font-size:13px;font-weight:600;cursor:pointer;color:#0f172a">Call site · log note</button>
           <button onClick="{{act.raise}}" style="min-height:44px;border:1px solid #7a8696;border-radius:10px;background:#ffffff;font-size:13px;font-weight:600;cursor:pointer;color:#0f172a">Raise to tenant admin</button>
           <button onClick="{{act.swap}}" style="min-height:44px;border:0;border-radius:10px;background:#1d4ed8;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer">Send a swap · allocate from stock</button>
-          <button onClick="{{act.recall}}" style="min-height:44px;border:1px solid #b91c1c;border-radius:10px;background:#ffffff;color:#a61b1b;font-size:13px;font-weight:600;cursor:pointer">Recall → faults list</button>
+          <a href="Tickets.dc.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #b91c1c;border-radius:10px;background:#ffffff;color:#a61b1b;font-size:13px;font-weight:600;text-decoration:none;text-align:center">Open a ticket → device return</a>
           <button onClick="{{act.snooze}}" style="min-height:44px;border:1px solid #7a8696;border-radius:10px;background:#ffffff;font-size:13px;font-weight:600;cursor:pointer;color:#0f172a">Snooze alerts 24 h (reason)</button>
           <button onClick="{{act.close}}" style="min-height:44px;border:1px solid #7a8696;border-radius:10px;background:#ffffff;font-size:13px;font-weight:600;cursor:pointer;color:#0f172a">Close · working again</button>
         </div>
         <sc-if value="{{did}}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;border-radius:8px;background:#e8eefc;border:1px solid #c7d4fb;font-size:13px;line-height:18px;color:#1e3a8a">{{didText}}</div></sc-if>
-        <div style="font-size:12px;color:#4b5565;line-height:18px">A swap = QR labels for one device of the same type, allocated to this tenant with "replaces {{cur.name}}"; the old one goes to Returning, its passports re-bind to the new device at the tenant's next scan. Every action here is an audit row and shows on the tenant's own alert.</div>
+        <div style="font-size:12px;color:#4b5565;line-height:18px">Device return / recall happens only inside a support ticket (so every return has a reason and a thread). A swap = QR labels for one device of the same type, allocated to this tenant with "replaces {{cur.name}}"; the old one goes to Returning, its passports re-bind to the new device at the tenant's next scan. Every action here is an audit row and shows on the tenant's own alert.</div>
       </section>
     </div>
+    <dc-import name="StageNav" prev="Tenants.dc.html" prev-label="Tenants" next="Tickets.dc.html" next-label="Support tickets" color="#1d4ed8" hint-size="100%,82px"></dc-import>
   </main>
 </div>
 </x-dc>
@@ -111,16 +121,21 @@ class Component extends DCLogic {
       testlab: { name:'Test Lab', short:'Test Lab', portal:'https://abinashkarn.github.io/Trackotic-portal/lab/', mix:'10 Pro · 2 Lite', devices:[
         { name:'TL-P4', type:'Pro', where:'pickup PK-0931 · Dwarka → lab', s:'warn', hb:c('ok','11:19'), bat:c('ok','64 %'), temp:c('ok','4.2 °C'), gps:c('ok','Dwarka Mor'), lid:c('warn','open 6 min'), sim:c('ok','5 MB'), alerts:'1 lid open', story:'Bag opened for 6 minutes outside the lab, 3 h 41 into a 4 h sample limit. The lab decides whether to receive the samples.', told:'SMS 11:05 · lab ops', items:'4 tubes', warranty:'to Oct 2028' },
         { name:'TL-L1', type:'Lite', where:'lab → partner lab Gurgaon', s:'ok', hb:c('ok','11:10'), bat:c('ok','70 %'), temp:c('ok','3.8 °C'), gps:c('ok','NH-48'), lid:c('ok','closed'), sim:c('ok','3 MB'), alerts:'—', story:'Working.', told:'—', items:'12 tubes', warranty:'to Oct 2028' } ],
-        total:12, ok:10, warn:1, out:0, ret:0 }
+        total:12, ok:10, warn:1, out:0, ret:0 },
+      demolab: { name:'Demo Diagnostics', short:'Demo Diagnostics', portal:'https://abinashkarn.github.io/Trackotic-portal/lab/', mix:'nothing sent yet', devices:[], total:0, ok:0, warn:0, out:0, ret:0 }
     };
     const s = this.state; const t = T[s.tenant]; const f = s.f;
     const all = t.devices.map((d, i) => ({ ...d, idx: i }));
     const rows = all.filter(d => f === 'all' || (f === 'warn' ? d.s === 'warn' : f === 'ok' ? d.s === 'ok' : f === 'out' ? d.s === 'out' : d.s === 'ret' || d.s === 'sent')).map(d => ({ ...d, state: PILL[d.s].label, pillBg: PILL[d.s].bg, pillFg: PILL[d.s].fg, bg: d.idx === s.cur ? '#e8eefc' : PILL[d.s].rowBg, pick: () => this.setState({ cur: d.idx, did: '' }) }));
-    const cur0 = all[Math.min(s.cur, all.length - 1)]; const cur = { ...cur0, state: PILL[cur0.s].label, pillBg: PILL[cur0.s].bg, pillFg: PILL[cur0.s].fg, border: PILL[cur0.s].border, alertsText: cur0.alerts };
+    const EMPTY = { name:'—', type:'—', where:'—', s:'sent', hb:c('na','—'), bat:c('na','—'), temp:c('na','—'), gps:c('na','—'), lid:c('na','—'), sim:c('na','—'), alerts:'—', story:'—', told:'—', items:'—', warranty:'—' };
+    const cur0 = all.length ? all[Math.min(s.cur, all.length - 1)] : EMPTY; const cur = { ...cur0, state: PILL[cur0.s].label, pillBg: PILL[cur0.s].bg, pillFg: PILL[cur0.s].fg, border: PILL[cur0.s].border, alertsText: cur0.alerts };
     const fb = { all: f === 'all' ? '#0f172a' : '#e2e6ed', ok: f === 'ok' ? '#047857' : '#9fd8bd', warn: f === 'warn' ? '#b45309' : '#f0c48a', out: f === 'out' ? '#b91c1c' : '#f3b4b4', ret: f === 'ret' ? '#4b5565' : '#e2e6ed' };
     const titles = { all:'All devices', ok:'Working', warn:'Attention', out:'Fallen out', ret:'Returning / sent' };
     const did = (txt) => () => this.setState({ did: txt });
-    return { t, rows, cur, fb, listTitle: titles[f], did: !!s.did, didText: s.did,
+    const noDevices = all.length === 0; const noMatch = !noDevices && rows.length === 0;
+    const emptyTitle = noDevices ? 'Nothing here yet — ' + t.name + ' has no devices' : 'No device is ' + titles[f].toLowerCase() + ' for ' + t.short + ' — good';
+    const emptyBody = noDevices ? 'Devices appear here after three steps: print QR labels for this tenant (that is the allocation) → dispatch them on a delivery note → the tenant does the GRN in their portal. Until GRN they show as "sent · GRN pending".' : 'Try another tile above. Fallen out = silent over 6 h, a sensor fault or battery 0 %. Attention = late heartbeat, low battery or an open excursion.';
+    return { t, rows, cur, fb, listTitle: titles[f], did: !!s.did, didText: s.did, hasRows: rows.length > 0, isEmpty: noDevices || noMatch, noDevices, emptyTitle, emptyBody,
       setTenant: (e) => this.setState({ tenant: e.target.value, cur: 0, f: 'all', did: '' }),
       fAll: () => this.setState({ f: 'all' }), fOk: () => this.setState({ f: 'ok' }), fWarn: () => this.setState({ f: 'warn' }), fOut: () => this.setState({ f: 'out' }), fRet: () => this.setState({ f: 'ret' }),
       act: { call: did('Note logged on ' + cur0.name + ' · "called site, waiting for power check" · audit #88402 · visible on the tenant’s alert'),

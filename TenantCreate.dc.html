@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — create tenant: vertical → customer type → portal type</title>
-<script src="./support.js?v=6"></script>
+<script src="./support.js?v=7"></script>
 </head>
 <body>
 <x-dc>
@@ -12,8 +12,9 @@
 <style>body{margin:0}a{color:#1a43b8}a:hover{color:#0f2f8a}button,input,select{font-family:inherit}</style>
 </helmet>
 <div style="display:flex;flex-wrap:wrap;min-height:1180px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
-  <dc-import name="Sidebar" role="admin" active="tenants" hint-size="240px,900px"></dc-import>
+  <dc-import name="Sidebar" role="admin" active="tcreate" hint-size="240px,900px"></dc-import>
   <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <dc-import name="TopBar" hint-size="100%,72px"></dc-import>
     <div style="font-size:13px;color:#4b5565"><a href="Tenants.dc.html">Tenants</a> › Create tenant</div>
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
       <h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Create tenant</h1>
@@ -91,6 +92,7 @@
       <a href="Tenants.dc.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #7a8696;border-radius:12px;background:#ffffff;color:#0f172a;font-size:14px;font-weight:500;text-decoration:none">Cancel</a>
       <span style="font-size:13px;color:#4b5565">Saves company + portal type → opens the tenant page, which asks for the <strong>first admin</strong> before anything else. Sales makers: this goes to Approvals first. Audit-logged.</span>
     </div>
+    <dc-import name="StageNav" prev="Tenants.dc.html" prev-label="Tenants" next="TenantDetail.dc.html" next-label="Tenant page · add first admin" color="#1d4ed8" hint-size="100%,82px"></dc-import>
   </main>
 </div>
 </x-dc>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Track0tic portal — SIM pool</title>
+<script src="./support.js?v=7"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>body{margin:0}a{color:#1a43b8}a:hover{color:#0f2f8a}table{border-collapse:collapse}button,input,select,textarea{font-family:inherit}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
+  <dc-import name="Sidebar" role="opshead" active="simpool" hint-size="240px,900px"></dc-import>
+  <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <dc-import name="TopBar" hint-size="100%,72px"></dc-import>
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
+      <div><div style="font-size:13px;color:#4b5565">1 · Devices · Fit SIM</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">SIM pool · every M2M SIM Track0tic owns</h1></div>
+      <button onClick="{{openUpload}}" style="min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#1d4ed8;color:#ffffff;font-size:14px;font-weight:600;cursor:pointer">+ Add a batch (ICCID file)</button>
+    </div>
+
+    <sc-if value="{{uploading}}" hint-placeholder-val="{{ true }}">
+    <section style="background:#ffffff;border:2px solid #1d4ed8;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-size:16px;font-weight:600">New batch · just received</h2>
+      <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Provider<select style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;background:#ffffff;color:#0f172a"><option>Lyra Network · Airtel + Jio M2M (SentinelX)</option><option>Airtel M2M</option><option>Jio M2M</option><option>Vodafone M2M</option><option>+ new provider…</option></select></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Invoice / delivery note<input type="text" value="SentinelX · 27 Nov 2026" style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;font-family:'IBM Plex Mono',monospace;color:#0f172a"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Quantity on invoice<input type="text" value="300" style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;color:#0f172a"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Plan<select style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;background:#ffffff;color:#0f172a"><option>50 MB / month · multi-network</option><option>100 MB / month</option></select></label>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr);gap:12px;align-items:start">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">ICCID list — paste, scan each SIM card, or upload the provider's Excel / CSV<textarea rows="4" onChange="{{setList}}" style="border:1px solid #7a8696;border-radius:8px;padding:10px;font-size:13px;font-family:'IBM Plex Mono',monospace;resize:vertical;color:#0f172a">89919226034026518334
+89919226034026518342
+89919226034026518359</textarea><div style="display:flex;gap:8px;padding-top:6px"><button onClick="{{xlUpload}}" style="min-height:40px;padding:0 12px;border:0;border-radius:8px;background:#047857;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer">Upload Excel (.xlsx) / CSV</button><a href="#" style="display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid #7a8696;border-radius:8px;background:#ffffff;color:#0f172a;font-size:13px;font-weight:500;text-decoration:none">Download template.xlsx</a><a href="P-Scan.dc.html" style="display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid #7a8696;border-radius:8px;background:#ffffff;color:#0f172a;font-size:13px;font-weight:500;text-decoration:none">Scan cards with phone</a></div></label>
+        <div style="font-size:12px;color:#4b5565">Lyra's sheet works as-is — columns <span style="font-family:'IBM Plex Mono',monospace">Sr. No · Sim Number · IMSI Number · Operator · Customer</span> (the 27 Nov file: 200 Airtel + 100 Jio). Sim Number = ICCID (20 digits), Operator sets the pool, Customer must be SentinelX / Track0tic.</div>
+        <sc-if value="{{xl}}" hint-placeholder-val="{{ false }}"><div style="border:1px solid #9fd8bd;border-radius:10px;overflow:hidden;font-size:13px"><div style="padding:8px 12px;background:#e6f6ef;color:#047857;font-weight:600;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span>✓ SentinelX_200_Airtel_sims__100_Jio_sims_27_11_2026.xlsx read · 300 rows · 300 ICCIDs (20 digits) · 200 Airtel + 100 Jio · 0 duplicates · 0 already in pool</span><button onClick="{{xlClear}}" style="border:0;background:transparent;color:#047857;font-weight:600;cursor:pointer;font-size:13px">remove file</button></div><table style="width:100%"><thead><tr style="text-align:left;color:#4b5565;font-size:12px;background:#f3f5f9"><th style="padding:6px 12px;font-weight:500">row</th><th style="padding:6px 8px;font-weight:500">Sim Number (ICCID)</th><th style="padding:6px 8px;font-weight:500">IMSI</th><th style="padding:6px 8px;font-weight:500">Operator</th><th style="padding:6px 8px;font-weight:500">check</th></tr></thead><tbody><tr style="border-top:1px solid #e2e6ed"><td style="padding:6px 12px">2</td><td style="padding:6px 8px;font-family:'IBM Plex Mono',monospace">89919226034026518334</td><td style="padding:6px 8px;font-family:'IBM Plex Mono',monospace">404923402651833</td><td style="padding:6px 8px">Airtel</td><td style="padding:6px 8px;color:#047857">ok</td></tr><tr style="border-top:1px solid #e2e6ed"><td style="padding:6px 12px">3</td><td style="padding:6px 8px;font-family:'IBM Plex Mono',monospace">89919226034026518342</td><td style="padding:6px 8px;font-family:'IBM Plex Mono',monospace">404923402651834</td><td style="padding:6px 8px">Airtel</td><td style="padding:6px 8px;color:#047857">ok</td></tr><tr style="border-top:1px solid #e2e6ed"><td style="padding:6px 12px">202</td><td style="padding:6px 8px;font-family:'IBM Plex Mono',monospace">89918740407078296349</td><td style="padding:6px 8px;font-family:'IBM Plex Mono',monospace">405874708330026</td><td style="padding:6px 8px">Jio</td><td style="padding:6px 8px;color:#047857">ok</td></tr><tr style="border-top:1px solid #e2e6ed"><td style="padding:6px 12px">…</td><td style="padding:6px 8px;color:#4b5565" colspan="4">296 more rows · all ok</td></tr></tbody></table></div></sc-if>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;padding:12px;border-radius:12px;background:#f3f5f9">
+          <div style="display:flex;gap:10px"><span style="color:#047857;font-weight:600">✓</span><span>{{n}} ICCIDs read · all 20 digits · none already in the pool</span></div>
+          <sc-if value="{{short}}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:10px"><span style="color:#92400e;font-weight:600">!</span><span><strong>{{missing}} short of 300.</strong> Add the rest now or as a second file on the same delivery note.</span></div></sc-if>
+          <div style="display:flex;gap:10px"><span style="color:#047857;font-weight:600">✓</span><span>Operator read per row from the sheet: 8991 92… = Airtel (200) · 8991 87… = Jio (100) · activation on first heartbeat</span></div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:4px"><button onClick="{{save}}" style="min-height:48px;padding:0 18px;border:0;border-radius:12px;background:#1d4ed8;color:#ffffff;font-size:15px;font-weight:600;cursor:pointer">Add {{n}} SIMs to the pool</button><sc-if value="{{saved}}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-weight:600;color:#047857">Added — {{n}} Lyra SIMs are in the pool, ready for Fit SIM.</span><a href="#" onClick="{{undo}}" style="font-size:13px">Undo (30 s)</a></sc-if></div>
+          <sc-if value="{{saved}}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#4b5565">audit #88520 · batch SentinelX 27 Nov · 200 Airtel + 100 Jio</div></sc-if>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:10px">
+      <div style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:12px"><div style="font-size:12px;color:#4b5565">Unused · ready to fit</div><div style="font-size:26px;font-weight:600">{{unused}}</div><div style="font-size:12px;color:#4b5565">Airtel 212 · Lyra {{lyra}}</div></div>
+      <div style="background:#e8eefc;border:1px solid #c7d4fb;border-radius:12px;padding:12px"><div style="font-size:12px;font-weight:600;color:#1a43b8">IN DEVICES</div><div style="font-size:26px;font-weight:600">1,024</div><div style="font-size:12px;color:#1a43b8">1,012 with tenants · 12 in stock</div></div>
+      <div style="background:#fdecec;border:1px solid #f3b4b4;border-radius:12px;padding:12px"><div style="font-size:12px;font-weight:600;color:#a61b1b">FAULTY · BLOCKED</div><div style="font-size:26px;font-weight:600">6</div><div style="font-size:12px;color:#a61b1b">no network ×4 · lost ×2</div></div>
+      <div style="background:#fef3e2;border:1px solid #f0c48a;border-radius:12px;padding:12px"><div style="font-size:12px;font-weight:600;color:#92400e">REORDER AT 100</div><div style="font-size:26px;font-weight:600">ok</div><div style="font-size:12px;color:#92400e">use ≈ 90 / month · 5 months left</div></div>
+      <div style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:12px"><div style="font-size:12px;color:#4b5565">Data this month</div><div style="font-size:26px;font-weight:600">18.4 GB</div><div style="font-size:12px;color:#4b5565">18 MB / device · 3 over plan</div></div>
+    </div>
+
+    <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
+      <div style="padding:12px 16px;border-bottom:1px solid #e2e6ed;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><span style="font-size:15px;font-weight:600">Batches</span><div style="display:flex;gap:6px;font-size:13px"><span style="padding:5px 10px;border-radius:9999px;background:#1d4ed8;color:#ffffff;font-weight:600">All</span><span style="padding:5px 10px;border-radius:9999px;background:#ffffff;border:1px solid #e2e6ed;color:#4b5565;font-weight:600">Lyra</span><span style="padding:5px 10px;border-radius:9999px;background:#ffffff;border:1px solid #e2e6ed;color:#4b5565;font-weight:600">Airtel</span><span style="padding:5px 10px;border-radius:9999px;background:#ffffff;border:1px solid #e2e6ed;color:#4b5565;font-weight:600">Vodafone</span></div></div>
+      <table style="width:100%;font-size:13px">
+        <thead><tr style="text-align:left;color:#4b5565;font-size:12px"><th style="padding:8px 16px;font-weight:500">Batch</th><th style="padding:8px 6px;font-weight:500">Provider · plan</th><th style="padding:8px 6px;font-weight:500">ICCID range</th><th style="padding:8px 6px;font-weight:500">Received</th><th style="padding:8px 6px;font-weight:500">Unused</th><th style="padding:8px 6px;font-weight:500">In devices</th><th style="padding:8px 6px;font-weight:500">Faulty</th><th style="padding:8px 16px;font-weight:500;text-align:right">Expiry</th></tr></thead>
+        <tbody>
+          <sc-if value="{{saved}}" hint-placeholder-val="{{ false }}"><tr style="border-top:1px solid #e2e6ed;background:#e8eefc"><td style="padding:9px 16px;font-family:'IBM Plex Mono',monospace;font-weight:600">SentinelX 27 Nov</td><td style="padding:9px 6px">Lyra · Airtel 200 + Jio 100</td><td style="padding:9px 6px;font-family:'IBM Plex Mono',monospace;color:#4b5565">8991 9226…8334 · 8991 8740…2760</td><td style="padding:9px 6px">{{n}} · today</td><td style="padding:9px 6px;font-weight:600">{{n}}</td><td style="padding:9px 6px">0</td><td style="padding:9px 6px">0</td><td style="padding:9px 16px;text-align:right">Nov 2028</td></tr></sc-if>
+          <tr style="border-top:1px solid #e2e6ed"><td style="padding:9px 16px;font-family:'IBM Plex Mono',monospace;font-weight:600">AIR-2026-0931</td><td style="padding:9px 6px">Airtel · 50 MB</td><td style="padding:9px 6px;font-family:'IBM Plex Mono',monospace;color:#4b5565">8991 0000…4001 → …4500</td><td style="padding:9px 6px">500 · 2 Oct</td><td style="padding:9px 6px;font-weight:600">212</td><td style="padding:9px 6px">284</td><td style="padding:9px 6px">4</td><td style="padding:9px 16px;text-align:right">Oct 2028</td></tr>
+          <tr style="border-top:1px solid #e2e6ed"><td style="padding:9px 16px;font-family:'IBM Plex Mono',monospace;font-weight:600">AIR-2026-0402</td><td style="padding:9px 6px">Airtel · 50 MB</td><td style="padding:9px 6px;font-family:'IBM Plex Mono',monospace;color:#4b5565">8991 0000…3001 → …4000</td><td style="padding:9px 6px">1,000 · 14 Apr</td><td style="padding:9px 6px;font-weight:600">0</td><td style="padding:9px 6px">740</td><td style="padding:9px 6px">2</td><td style="padding:9px 16px;text-align:right">Apr 2028</td></tr>
+          <tr style="border-top:1px solid #e2e6ed"><td style="padding:9px 16px;font-family:'IBM Plex Mono',monospace;font-weight:600">VOD-2025-0110</td><td style="padding:9px 6px">Vodafone · 50 MB · backup</td><td style="padding:9px 6px;font-family:'IBM Plex Mono',monospace;color:#4b5565">8991 2000…0001 → …0100</td><td style="padding:9px 6px">100 · Jan 2025</td><td style="padding:9px 6px;font-weight:600">0</td><td style="padding:9px 6px">0</td><td style="padding:9px 6px">0</td><td style="padding:9px 16px;text-align:right;color:#a61b1b">expired · 100 retired</td></tr>
+        </tbody>
+      </table>
+      <div style="padding:10px 16px;border-top:1px solid #e2e6ed;font-size:12px;color:#4b5565;line-height:18px">A SIM is <strong>used</strong> the moment Fit SIM binds it (stage 3) and <strong>freed</strong> when a device is scrapped. Faulty = no network at first heartbeat twice, or lost. Search any ICCID in the bar above to see which device it is in. Providers, plans and the reorder level live in Reference data.</div>
+    </section>
+    <dc-import name="StageNav" prev="SIM.dc.html" prev-label="Fit SIM" next="Inventory.dc.html" next-label="Inventory" color="#1d4ed8" hint-size="100%,82px"></dc-import>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { n: 3, saved: false, uploading: true }; }
+  renderVals() {
+    const s = this.state; const missing = Math.max(300 - s.n, 0);
+    return { n: s.n, missing, short: missing > 0, saved: s.saved, uploading: s.uploading, unused: 212 + (s.saved ? s.n : 0), lyra: s.saved ? s.n : 0,
+      setList: (e) => this.setState({ n: e.target.value.split('\n').filter(l => l.trim()).length, saved: false }), save: () => this.setState({ saved: true }), undo: () => this.setState({ saved: false }), openUpload: () => this.setState({ uploading: true }), xl: !!s.xl, xlUpload: () => this.setState({ xl: true, n: 300, saved: false }), xlClear: () => this.setState({ xl: false, n: 3, saved: false }) };
+  }
+}
+</script>
+</body>
+</html>

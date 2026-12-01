@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Top bar — scan or search anything, notifications</title>
+<script src="./support.js?v=7"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>body{margin:0}a{color:#1a43b8;text-decoration:none}a:hover{color:#0f2f8a}input,button{font-family:inherit}</style>
+</helmet>
+<div style="width:100%;box-sizing:border-box;font-family:'Noto Sans',system-ui,sans-serif;color:#0f172a;display:flex;flex-direction:column;gap:0;position:relative">
+  <div style="display:flex;gap:10px;align-items:center">
+    <div style="flex:1 1 auto;display:flex;align-items:center;gap:8px;height:48px;padding:0 6px 0 14px;border:1px solid #7a8696;border-radius:12px;background:#ffffff">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4b5565" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" value="{{q}}" onChange="{{setQ}}" placeholder="Scan or type anything — TRK ID, serial, SIM, passport code, tenant, mobile, invoice" aria-label="Scan or search" style="flex:1 1 auto;min-width:0;height:44px;border:0;outline:0;font-size:14px;color:#0f172a;background:transparent">
+      <a href="P-Scan.dc.html" aria-label="Scan with camera" style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:9px;background:#1d4ed8;color:#ffffff;font-size:13px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>Scan</a>
+    </div>
+    <button onClick="{{toggleBell}}" aria-label="Notifications" style="position:relative;width:48px;height:48px;border:1px solid #7a8696;border-radius:12px;background:#ffffff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:#0f172a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0v5l2 3H4l2-3zM10 19a2 2 0 0 0 4 0"/></svg><span style="position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:9999px;background:#b91c1c;color:#ffffff;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center">{{count}}</span></button>
+  </div>
+  <div style="font-size:12px;color:#4b5565;padding:4px 14px 0">A USB scanner works here without clicking: the code is routed like a search. Press Enter on nothing to scan with the phone.</div>
+
+  <sc-if value="{{showResults}}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:60px;top:52px;z-index:5;background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;box-shadow:0 8px 32px -4px #0f172a33;padding:6px;display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{results}}" as="r" hint-placeholder-count="4">
+        <a href="{{r.href}}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#0f172a"><span style="padding:2px 8px;border-radius:9999px;background:{{r.bg}};color:{{r.fg}};font-size:11px;font-weight:600;min-width:60px;text-align:center">{{r.kind}}</span><span style="flex:1 1 auto;font-size:14px"><strong style="font-family:'IBM Plex Mono',monospace">{{r.id}}</strong> · {{r.text}}</span><span style="font-size:12px;color:#4b5565">{{r.where}}</span></a>
+      </sc-for>
+      <div style="padding:6px 12px;font-size:12px;color:#4b5565">One exact match opens the page straight away; several show this list.</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showBell}}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;right:0;top:52px;width:420px;max-width:100%;z-index:5;background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;box-shadow:0 8px 32px -4px #0f172a33;padding:6px;display:flex;flex-direction:column;gap:2px">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px"><span style="font-size:14px;font-weight:600">For you · {{count}}</span><a href="#" style="font-size:12px">mark all read</a></div>
+      <sc-for list="{{notes}}" as="n" hint-placeholder-count="5">
+        <a href="{{n.href}}" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:8px;border-top:1px solid #e2e6ed;color:#0f172a"><span style="width:10px;height:10px;border-radius:9999px;background:{{n.dot}};margin-top:5px;flex:0 0 auto"></span><span style="flex:1 1 auto;font-size:13px;line-height:18px">{{n.text}}<span style="display:block;font-size:12px;color:#4b5565">{{n.when}}</span></span></a>
+      </sc-for>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1000,"height":72}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { q: '', bell: false }; }
+  renderVals() {
+    const q = this.state.q.trim().toLowerCase();
+    const K = { device:{ bg:'#e8eefc', fg:'#1a43b8' }, passport:{ bg:'#e6f6ef', fg:'#047857' }, tenant:{ bg:'#eef1f6', fg:'#4b5565' }, user:{ bg:'#fef3e2', fg:'#92400e' }, sim:{ bg:'#e8eefc', fg:'#1a43b8' }, invoice:{ bg:'#fdecec', fg:'#a61b1b' } };
+    const ALL = [ { kind:'device', id:'TRK-PRO-900250', text:'Pro · Apollo · 4 labelled', where:'Device page', href:'DeviceDetail.dc.html' }, { kind:'device', id:'11212B', text:'HUB · Apollo store 11212 · fallen out', where:'Tenant devices', href:'TenantDevices.dc.html' }, { kind:'passport', id:'097FQYD7', text:'Adroit · bound to TRK-PRO-900240', where:'Passports', href:'Passports.dc.html' }, { kind:'sim', id:'8991…4420', text:'Airtel M2M · in TRK-PRO-900250', where:'SIM pool', href:'SIMPool.dc.html' }, { kind:'tenant', id:'Apollo Pharmacy', text:'pharmacy chain · 39 devices', where:'Tenant page', href:'TenantDetail.dc.html' }, { kind:'user', id:'+91 98110 44210', text:'Ramesh K · Adroit · locked', where:'Tenant users', href:'TenantUsers.dc.html' }, { kind:'invoice', id:'INV-2026-0912', text:'Max Pharmacy · overdue 47 d', where:'Billing', href:'Billing.dc.html' } ];
+    const results = (q.length >= 2 ? ALL.filter(r => (r.id + ' ' + r.text).toLowerCase().includes(q)) : []).map(r => ({ ...r, bg: K[r.kind].bg, fg: K[r.kind].fg }));
+    const notes = [ { dot:'#1d4ed8', text:'Approve: 120 × Pro to Apollo Pharmacy (above 50) · Vikram S', when:'yesterday', href:'Approvals.dc.html' }, { dot:'#b91c1c', text:'Fallen out: 11212B (Apollo store 11212) silent 7 h · 31 items unmonitored', when:'7 h', href:'TenantDevices.dc.html' }, { dot:'#b45309', text:'Ticket #T-0142: Adroit — "Pro 900241 not charging" · wants return', when:'2 h', href:'Tickets.dc.html' }, { dot:'#047857', text:'Label-roll order: Adroit 500 × 40×25 · courier', when:'3 h', href:'Passports.dc.html' }, { dot:'#b45309', text:'SIM pool: SentinelX sheet received · 200 Airtel + 100 Jio · upload to pool — upload the ICCID file', when:'today', href:'SIMPool.dc.html' } ];
+    return { q: this.state.q, setQ: (e) => this.setState({ q: e.target.value, bell: false }), showResults: results.length > 0, results, showBell: this.state.bell, toggleBell: () => this.setState({ bell: !this.state.bell, q: '' }), count: notes.length, notes };
+  }
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — faulty and returned devices</title>
-<script src="./support.js?v=6"></script>
+<script src="./support.js?v=7"></script>
 </head>
 <body>
 <x-dc>
@@ -14,6 +14,7 @@
 <div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
   <dc-import name="Sidebar" role="qc" active="returns" hint-size="240px,900px"></dc-import>
   <main style="flex:999 1 560px;min-width:0;padding:0 0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+    <div style="padding:16px 28px 0"><dc-import name="TopBar" hint-size="100%,72px"></dc-import></div>
     <div style="background:#fdecec;border-bottom:3px solid #b91c1c;padding:20px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
       <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#b91c1c;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:20px">!</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#a61b1b">FAULT · RETURNED · RED</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Decide what happens to each faulty device</h1></div></div>
       <div style="font-size:14px;color:#a61b1b">Repair → back to <span style="padding:2px 8px;border-radius:9999px;background:#fef3e2;color:#92400e;font-weight:600">2 QC</span> · Scrap → wiped, label voided, SIM freed · Warranty claim → supplier</div>
@@ -43,6 +44,7 @@
         <div style="color:#4b5565">Label replacement with token rotation (old QR dies, new QR printed, tenant notified) · field device return with courier booking from the tenant portal · repair log per device with parts used.</div>
       </section>
     </div>
+    <div style="padding:0 28px"><dc-import name="StageNav" prev="QC.dc.html" prev-label="2 · QC" hint-size="100%,82px"></dc-import></div>
   </main>
 </div>
 </x-dc>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — passport QRs and label-roll orders</title>
-<script src="./support.js?v=6"></script>
+<script src="./support.js?v=7"></script>
 </head>
 <body>
 <x-dc>
@@ -14,6 +14,7 @@
 <div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
   <dc-import name="Sidebar" role="admin" active="passports" hint-size="240px,900px"></dc-import>
   <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+    <dc-import name="TopBar" hint-size="100%,72px"></dc-import>
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
       <div><div style="font-size:13px;color:#4b5565">3 · Sale &amp; supply</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Passport QRs &amp; label-roll orders</h1></div>
       <div style="display:flex;gap:6px;padding:4px;border-radius:12px;background:#eef1f6"><button onClick="{{tabBooks}}" style="min-height:36px;padding:0 14px;border:0;border-radius:8px;background:{{tb.books}};color:#0f172a;font-size:14px;font-weight:600;cursor:pointer">Books</button><button onClick="{{tabOrders}}" style="min-height:36px;padding:0 14px;border:0;border-radius:8px;background:{{tb.orders}};color:#0f172a;font-size:14px;font-weight:600;cursor:pointer">Roll orders · 3</button><button onClick="{{tabVoid}}" style="min-height:36px;padding:0 14px;border:0;border-radius:8px;background:{{tb.void}};color:#0f172a;font-size:14px;font-weight:600;cursor:pointer">Void a passport</button></div>
@@ -62,6 +63,7 @@
       <button style="min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#b91c1c;color:#ffffff;font-size:14px;font-weight:600;cursor:pointer;align-self:flex-start">Void 097FQYD7 → send for approval</button>
     </section>
     </sc-if>
+    <dc-import name="StageNav" prev="QRLabels.dc.html" prev-label="4 · QR labels" next="Dispatch.dc.html" next-label="5 · Pack & dispatch" color="#047857" hint-size="100%,82px"></dc-import>
   </main>
 </div>
 </x-dc>

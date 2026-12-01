@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Track0tic portal — contract and billing per tenant</title>
+<script src="./support.js?v=7"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>body{margin:0}a{color:#1a43b8}a:hover{color:#0f2f8a}table{border-collapse:collapse}button,input,select{font-family:inherit}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:950px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
+  <dc-import name="Sidebar" role="admin" active="billing" hint-size="240px,900px"></dc-import>
+  <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <dc-import name="TopBar" hint-size="100%,72px"></dc-import>
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
+      <div><div style="font-size:13px;color:#4b5565">5 · Admin</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Contract &amp; billing · plan, seats, quotas, invoices</h1></div>
+      <select onChange="{{setTenant}}" style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:14px;background:#ffffff;color:#0f172a"><option value="max">Max Pharmacy · overdue</option><option value="apollo">Apollo Pharmacy</option><option value="adroit">Adroit Agencies</option><option value="axis">Axis Bank · corporate licence</option></select>
+    </div>
+    <div style="padding:12px 14px;border-radius:12px;background:#e8eefc;border:1px solid #c7d4fb;font-size:13px;line-height:19px;color:#1e3a8a">Invoices are raised in Tally / Zoho as today; this page <strong>records</strong> them against the tenant so the portal knows what is paid. An unpaid invoice past its due date starts the <a href="Offboarding.dc.html" style="color:#1e3a8a">offboarding steps</a> automatically (grace → read-only → suspended) and stops them the moment it is marked paid. Seats and passport quota here are what the tenant portal enforces.</div>
+
+    <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px">
+      <div style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:12px"><div style="font-size:12px;color:#4b5565">Plan</div><div style="font-size:16px;font-weight:600">{{t.plan}}</div><div style="font-size:12px;color:#4b5565">{{t.planInfo}}</div></div>
+      <div style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:12px"><div style="font-size:12px;color:#4b5565">Seats</div><div style="font-size:22px;font-weight:600">{{t.seats}}</div><div style="font-size:12px;color:#4b5565">{{t.seatsInfo}}</div></div>
+      <div style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:12px"><div style="font-size:12px;color:#4b5565">Passport quota</div><div style="font-size:22px;font-weight:600">{{t.quota}}</div><div style="font-size:12px;color:#4b5565">{{t.quotaInfo}}</div></div>
+      <div style="background:{{t.payBg}};border:1px solid {{t.payBorder}};border-radius:12px;padding:12px"><div style="font-size:12px;font-weight:600;color:{{t.payFg}}">{{t.payLabel}}</div><div style="font-size:22px;font-weight:600">{{t.payBig}}</div><div style="font-size:12px;color:{{t.payFg}}">{{t.payInfo}}</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr);gap:16px;align-items:start">
+      <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
+        <div style="padding:12px 16px;border-bottom:1px solid #e2e6ed;display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;font-weight:600">Invoices · {{t.name}}</span><button style="min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#1d4ed8;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer">+ Record invoice</button></div>
+        <table style="width:100%;font-size:13px">
+          <thead><tr style="text-align:left;color:#4b5565;font-size:12px"><th style="padding:8px 16px;font-weight:500">Invoice</th><th style="padding:8px 6px;font-weight:500">For</th><th style="padding:8px 6px;font-weight:500">Amount</th><th style="padding:8px 6px;font-weight:500">Due</th><th style="padding:8px 6px;font-weight:500">State</th><th style="padding:8px 16px;font-weight:500;text-align:right"></th></tr></thead>
+          <tbody>
+            <sc-for list="{{t.inv}}" as="i" hint-placeholder-count="4"><tr style="border-top:1px solid #e2e6ed;background:{{i.bg}}"><td style="padding:9px 16px;font-family:'IBM Plex Mono',monospace;font-weight:600">{{i.no}}</td><td style="padding:9px 6px">{{i.for}}</td><td style="padding:9px 6px">₹ {{i.amt}}</td><td style="padding:9px 6px">{{i.due}}</td><td style="padding:9px 6px"><span style="padding:2px 8px;border-radius:9999px;background:{{i.pillBg}};color:{{i.pillFg}};font-size:12px;font-weight:600">{{i.state}}</span></td><td style="padding:9px 16px;text-align:right"><sc-if value="{{i.open}}" hint-placeholder-val="{{ false }}"><button onClick="{{i.pay}}" style="min-height:32px;padding:0 10px;border:1px solid #047857;border-radius:8px;background:#ffffff;color:#047857;font-size:12px;font-weight:600;cursor:pointer">Mark paid</button></sc-if><sc-if value="{{i.closed}}" hint-placeholder-val="{{ true }}"><a href="#" style="font-size:12px">PDF</a></sc-if></td></tr></sc-for>
+          </tbody>
+        </table>
+        <sc-if value="{{paidMsg}}" hint-placeholder-val="{{ false }}"><div style="padding:10px 16px;border-top:1px solid #e2e6ed;background:#e6f6ef;font-size:14px;color:#047857;font-weight:600">Marked paid — offboarding steps stopped, portal restored. <span style="font-weight:400;font-size:12px;color:#4b5565">audit #88701 · <a href="#" onClick="{{undo}}">Undo (30 s)</a></span></div></sc-if>
+        <div style="padding:10px 16px;border-top:1px solid #e2e6ed;font-size:12px;color:#4b5565;line-height:18px">Amounts are entered by Sales head or Admin only; the tenant admin sees its own invoices and the overdue banner in its portal with a pay link. Devices sold vs rented is on the invoice line, not here.</div>
+      </section>
+
+      <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-size:16px;font-weight:600">Contract</h2>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
+          <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Model</span><span>{{t.model}}</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Term</span><span>{{t.term}}</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Devices</span><span>{{t.devices}}</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Passports</span><span>{{t.passPrice}}</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Support SLA</span><span>{{t.sla}}</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Documents</span><span>{{t.docs}}</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:500">Seat limit<input type="text" value="{{t.seatLimit}}" style="height:40px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:13px;color:#0f172a"></label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:500">Passport quota / month<input type="text" value="{{t.quotaLimit}}" style="height:40px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:13px;color:#0f172a"></label>
+        </div>
+        <button style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#1d4ed8;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer;align-self:flex-start">Save contract change → Approvals</button>
+        <div style="font-size:12px;color:#4b5565;line-height:18px">Seat or quota changes are a <em>contract change</em> (two-person rule). Renewal reminder 60 days before term end goes to Sales. Prices stay [BLANK] in the wireframe.</div>
+      </section>
+    </div>
+    <dc-import name="StageNav" prev="DataLink.dc.html" prev-label="API keys & data link" hint-size="100%,82px"></dc-import>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":950}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tenant: 'max', paid: false }; }
+  renderVals() {
+    const I = (no, f, amt, due, st) => ({ no, for: f, amt, due, st });
+    const T = {
+      max: { name:'Max Pharmacy', plan:'Distributor · SaaS', planInfo:'monthly · 2 HUB, 8 Pro sold', seats:'6 / 10', seatsInfo:'4 free', quota:'340 / 2,000', quotaInfo:'passports this month', model:'SaaS · monthly', term:'1 Apr 2026 – 31 Mar 2027', devices:'10 sold · 36 m warranty', passPrice:'per 1,000 · [RATE]', sla:'first reply 2 h · swap next working day', docs:'MSA signed · PO on file', seatLimit:'10', quotaLimit:'2,000',
+             inv:[I('INV-2026-0912','Oct 2026 · SaaS','[AMOUNT]','15 Oct 2026','overdue'),I('INV-2026-0845','Sep 2026 · SaaS','[AMOUNT]','15 Sep 2026','paid'),I('INV-2026-0401','10 devices · sale','[AMOUNT]','30 Apr 2026','paid')] },
+      apollo: { name:'Apollo Pharmacy', plan:'Pharmacy chain · MVP', planInfo:'25 stores South Delhi', seats:'1 / 500', seatsInfo:'first admin only', quota:'0 / 20,000', quotaInfo:'1,000 issued, 0 used', model:'MVP pilot · then SaaS per store', term:'MVP 90 days from go-live', devices:'10 HUB · 20 Pro · 9 Lite', passPrice:'first 1,000 included', sla:'first reply 2 h · swap next working day', docs:'pilot agreement draft', seatLimit:'500', quotaLimit:'20,000',
+             inv:[I('INV-2026-1102','39 devices · MVP','[AMOUNT]','20 Dec 2026','open')] },
+      adroit: { name:'Adroit Agencies', plan:'Distributor · SaaS', planInfo:'monthly', seats:'7 / 25', seatsInfo:'', quota:'2,329 / 3,000', quotaInfo:'78 % used · top-up offered', model:'SaaS · monthly', term:'1 Oct 2026 – 30 Sep 2027', devices:'30 sold', passPrice:'per 1,000 · [RATE]', sla:'2 h', docs:'MSA signed', seatLimit:'25', quotaLimit:'3,000',
+             inv:[I('INV-2026-1088','Nov 2026 · SaaS','[AMOUNT]','15 Nov 2026','paid'),I('INV-2026-0990','Oct 2026 · SaaS','[AMOUNT]','15 Oct 2026','paid')] },
+      axis: { name:'Axis Bank', plan:'Corporate licence', planInfo:'Ultimatemile · annual', seats:'4 / 100', seatsInfo:'', quota:'n/a', quotaInfo:'no passports', model:'Corporate licence · annual', term:'pilot · contract under EA / Infosec review', devices:'6 Tracker · rented', passPrice:'—', sla:'bank SLA · 1 h', docs:'proposal · AOPM · BRD · MSA templates', seatLimit:'100', quotaLimit:'—',
+             inv:[I('INV-2026-0760','Pilot · 6 trackers','[AMOUNT]','30 Nov 2026','open')] }
+    };
+    const s = this.state; const t0 = T[s.tenant];
+    const P = { overdue:{ bg:'#fdecec', fg:'#a61b1b', rowBg:'#fdecec' }, open:{ bg:'#e8eefc', fg:'#1a43b8', rowBg:'#ffffff' }, paid:{ bg:'#e6f6ef', fg:'#047857', rowBg:'#ffffff' } };
+    const inv = t0.inv.map((i, k) => { const st = (k === 0 && s.paid) ? 'paid' : i.st; return { ...i, state: st === 'overdue' ? 'overdue 47 d' : st, pillBg: P[st].bg, pillFg: P[st].fg, bg: P[st].rowBg, open: st !== 'paid', closed: st === 'paid', pay: () => this.setState({ paid: true }) }; });
+    const overdue = inv.some(i => i.state.startsWith('overdue'));
+    const t = { ...t0, inv, payLabel: overdue ? 'OVERDUE' : 'PAYMENTS', payBig: overdue ? '47 d' : 'ok', payInfo: overdue ? 'offboarding step 2 · read-only since day 15' : 'nothing overdue', payBg: overdue ? '#fdecec' : '#e6f6ef', payBorder: overdue ? '#f3b4b4' : '#9fd8bd', payFg: overdue ? '#a61b1b' : '#047857' };
+    return { t, paidMsg: s.paid, setTenant: (e) => this.setState({ tenant: e.target.value, paid: false }), undo: () => this.setState({ paid: false }) };
+  }
+}
+</script>
+</body>
+</html>

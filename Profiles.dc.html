@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — temperature profiles</title>
-<script src="./support.js?v=6"></script>
+<script src="./support.js?v=7"></script>
 </head>
 <body>
 <x-dc>
@@ -14,6 +14,7 @@
 <div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
   <dc-import name="Sidebar" role="admin" active="profiles" hint-size="240px,900px"></dc-import>
   <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+    <dc-import name="TopBar" hint-size="100%,72px"></dc-import>
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
       <div><div style="font-size:13px;color:#4b5565">2 · Tenants</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Temperature profiles · product-wise, dynamic</h1></div>
       <button style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#1d4ed8;color:#ffffff;font-size:14px;font-weight:600;cursor:pointer">+ New profile</button>
@@ -42,6 +43,7 @@
       <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Grace minutes<input type="text" value="30" style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;color:#0f172a"></label>
       <button style="min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#1d4ed8;color:#ffffff;font-size:14px;font-weight:600;cursor:pointer">Save profile</button>
     </section>
+    <dc-import name="StageNav" prev="Tenants.dc.html" prev-label="Tenants" hint-size="100%,82px"></dc-import>
   </main>
 </div>
 </x-dc>

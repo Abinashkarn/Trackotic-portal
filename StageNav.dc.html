@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stage navigation — Back and Next</title>
+<script src="./support.js?v=7"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}a{text-decoration:none}</style>
+</helmet>
+<div style="width:100%;box-sizing:border-box;font-family:'Noto Sans',system-ui,sans-serif;color:#0f172a;display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #e2e6ed;border-radius:12px;background:#ffffff">
+  <sc-if value="{{hasPrev}}" hint-placeholder-val="{{ true }}"><a href="{{prev}}" style="display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:1px solid #7a8696;border-radius:12px;background:#ffffff;color:#0f172a;font-size:14px;font-weight:600">‹ Back · {{prevLabel}}</a></sc-if>
+  <span style="flex:1 1 auto;font-size:13px;color:#4b5565;text-align:center">{{hint}}</span>
+  <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><a href="{{next}}" style="display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;border-radius:12px;background:{{color}};color:#ffffff;font-size:16px;font-weight:600">Next · {{nextLabel}} ›</a></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"prev":{"editor":"text","default":""},"prevLabel":{"editor":"text","default":""},"next":{"editor":"text","default":""},"nextLabel":{"editor":"text","default":""},"hint":{"editor":"text","default":"The next step is always the last thing on the page."},"color":{"editor":"color","default":"#047857"},"$preview":{"width":1000,"height":82}}'>
+class Component extends DCLogic {
+  renderVals() { const p = this.props; return { prev: p.prev || '#', prevLabel: p.prevLabel || '', hasPrev: !!p.prev, next: p.next || '#', nextLabel: p.nextLabel || '', hasNext: !!p.next, hint: p.hint ?? 'The next step is always the last thing on the page.', color: p.color ?? '#047857' }; }
+}
+</script>
+</body>
+</html>

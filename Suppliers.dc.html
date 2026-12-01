@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — suppliers and factories</title>
-<script src="./support.js?v=6"></script>
+<script src="./support.js?v=7"></script>
 </head>
 <body>
 <x-dc>
@@ -14,6 +14,7 @@
 <div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
   <dc-import name="Sidebar" role="opshead" active="suppliers" hint-size="240px,900px"></dc-import>
   <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+    <dc-import name="TopBar" hint-size="100%,72px"></dc-import>
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
       <div><div style="font-size:13px;color:#4b5565">1 · Devices</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Suppliers / factories</h1></div>
       <span style="font-size:13px;color:#4b5565">Picked on Receive · warranty starts on the receive date</span>
@@ -45,6 +46,7 @@
         <div style="padding:12px 16px;border-top:1px solid #e2e6ed;font-size:13px;color:#4b5565">Fail rate = QC fails ÷ received, last 90 days. Click a supplier for its POs and the devices still under warranty.</div>
       </section>
     </div>
+    <dc-import name="StageNav" next="Receive.dc.html" next-label="1 · Receive a box" color="#4b5565" hint-size="100%,82px"></dc-import>
   </main>
 </div>
 </x-dc>

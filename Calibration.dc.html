@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — calibration certificates</title>
-<script src="./support.js?v=6"></script>
+<script src="./support.js?v=7"></script>
 </head>
 <body>
 <x-dc>
@@ -14,6 +14,7 @@
 <div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
   <dc-import name="Sidebar" role="qc" active="calib" hint-size="240px,900px"></dc-import>
   <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <dc-import name="TopBar" hint-size="100%,72px"></dc-import>
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
       <div><div style="font-size:13px;color:#4b5565">1 · Devices</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Calibration certificates · temperature sensors</h1></div>
       <div style="display:flex;gap:8px"><select style="height:40px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:14px;background:#ffffff;color:#0f172a"><option>All tenants</option><option>Test Lab</option><option>Demo Diagnostics</option><option>Apollo Pharmacy</option><option>Adroit Agencies</option></select><a href="P-Scan.dc.html" style="display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;background:#1d4ed8;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none">Calibrate a device (scan)</a></div>
@@ -63,6 +64,7 @@
         <div style="font-size:12px;color:#4b5565;line-height:18px">Points and tolerance per device type live in Reference data (Pro / HUB / Lite: 3 points, ±0.5 °C; frozen profile devices add −20 °C). The QC checklist's "temperature vs reference" step writes this certificate automatically.</div>
       </section>
     </div>
+    <dc-import name="StageNav" prev="Firmware.dc.html" prev-label="Firmware" hint-size="100%,82px"></dc-import>
   </main>
 </div>
 </x-dc>

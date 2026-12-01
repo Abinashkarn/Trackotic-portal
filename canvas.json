@@ -450,6 +450,66 @@
    "title": "Suspend / offboard a tenant",
    "expand": "fill",
    "is_interactive": true
+  },
+  "TopBar.dc.html": {
+   "x": 4400,
+   "y": 1500,
+   "w": 1280,
+   "h": 160,
+   "page": "flow",
+   "title": "Top bar (shared · search / scan anything · notifications)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "StageNav.dc.html": {
+   "x": 4400,
+   "y": 1760,
+   "w": 1280,
+   "h": 100,
+   "page": "flow",
+   "title": "Stage nav (shared · one Back / Next strip)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SIMPool.dc.html": {
+   "x": 0,
+   "y": 6000,
+   "w": 1280,
+   "h": 900,
+   "page": "floor",
+   "title": "SIM pool · SentinelX batch · 200 Airtel + 100 Jio · Excel upload",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Tickets.dc.html": {
+   "x": 0,
+   "y": 6300,
+   "w": 1280,
+   "h": 900,
+   "page": "tenants",
+   "title": "Support tickets (tenant) · device return only from here",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DataLink.dc.html": {
+   "x": 0,
+   "y": 3000,
+   "w": 1280,
+   "h": 900,
+   "page": "admin",
+   "title": "API keys & data link (per tenant webhook)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Billing.dc.html": {
+   "x": 1360,
+   "y": 3000,
+   "w": 1280,
+   "h": 900,
+   "page": "admin",
+   "title": "Contract & billing · overdue → offboarding",
+   "expand": "fill",
+   "is_interactive": true
   }
  },
  "order": [
@@ -458,12 +518,15 @@
   "Home-Admin.dc.html",
   "Home-Sales.dc.html",
   "Sidebar.dc.html",
+  "TopBar.dc.html",
+  "StageNav.dc.html",
   "Home-OpsAssembly.dc.html",
   "Home-OpsQC.dc.html",
   "Home-OpsSupport.dc.html",
   "Receive.dc.html",
   "QC.dc.html",
   "SIM.dc.html",
+  "SIMPool.dc.html",
   "Inventory.dc.html",
   "DeviceDetail.dc.html",
   "QRLabels.dc.html",
@@ -479,6 +542,7 @@
   "Profiles.dc.html",
   "Journeys.dc.html",
   "TenantDevices.dc.html",
+  "Tickets.dc.html",
   "ReportTemplate.dc.html",
   "Offboarding.dc.html",
   "Trips.dc.html",
@@ -490,6 +554,8 @@
   "RefData.dc.html",
   "Firmware.dc.html",
   "Calibration.dc.html",
+  "DataLink.dc.html",
+  "Billing.dc.html",
   "P-Login.dc.html",
   "P-Home.dc.html",
   "P-Scan.dc.html",
@@ -930,6 +996,75 @@
    "text": "Five steps, each with a reason + Approvals: 1 grace/reminder → 2 read-only → 3 suspended → 4 devices recalled → 5 closed. Payment overdue is the usual reason. Reversible until step 5; public report pages keep working; data retained 7 y / 5 y.",
    "fill": "yellow",
    "page": "tenants"
+  },
+  "s-topbar": {
+   "x": 4400,
+   "y": 1310,
+   "w": 620,
+   "text": "Shared top bar on every desk screen: one box to scan or type anything (TRK ID, serial, SIM, passport code, tenant, mobile, invoice) → jumps to the right page. Bell = in-portal notifications (approvals, fall-outs, tickets, SIM batches).",
+   "fill": "yellow",
+   "page": "flow"
+  },
+  "s-stagenav": {
+   "x": 5060,
+   "y": 1310,
+   "w": 620,
+   "text": "Shared Back / Next strip at the bottom of every desk screen, in the stage colour. Operators never hunt the sidebar: Receive → QC → SIM → SIM pool; Inventory → QR labels → Dispatch → Tenant devices → Tickets.",
+   "fill": "yellow",
+   "page": "flow"
+  },
+  "t-floor5": {
+   "x": 0,
+   "y": 5600,
+   "text": "SIM pool — every SIM we hold, where it is, when to reorder",
+   "kind": "title1",
+   "page": "floor"
+  },
+  "s-simpool": {
+   "x": 0,
+   "y": 5810,
+   "w": 620,
+   "text": "SIM pool: upload the provider's Excel as-is (SentinelX 27 Nov 2026 sheet: Sr. No · Sim Number · IMSI · Operator · Customer → 200 Airtel + 100 Jio), or paste / scan ICCIDs. Rows are checked (20-digit, unique, not already in pool) before saving; Operator sets the sub-pool. Fit SIM takes from unused. Reorder level 100. Undo 30 s.",
+   "fill": "yellow",
+   "page": "floor"
+  },
+  "t-ten5": {
+   "x": 0,
+   "y": 5900,
+   "text": "Support tickets — the only door to a device return / recall",
+   "kind": "title1",
+   "page": "tenants"
+  },
+  "s-tickets": {
+   "x": 0,
+   "y": 6110,
+   "w": 620,
+   "text": "Tenant raises or Support opens a ticket; the device and its last readings are attached. Actions: reply, fix remotely, send a swap, device return · recall (courier label, reason), escalate, resolve. A device never comes back without a ticket.",
+   "fill": "yellow",
+   "page": "tenants"
+  },
+  "t-admin3": {
+   "x": 0,
+   "y": 2600,
+   "text": "Data link and money — per tenant",
+   "kind": "title1",
+   "page": "admin"
+  },
+  "s-datalink": {
+   "x": 0,
+   "y": 2810,
+   "w": 620,
+   "text": "API keys & data link: one webhook URL per tenant, which events to push (heartbeat, excursion, lid, GRN…), send a test event, rotate / revoke keys, delivery log with retries. Lab \"device plan\" tenants have data push off by default.",
+   "fill": "yellow",
+   "page": "admin"
+  },
+  "s-billing": {
+   "x": 1360,
+   "y": 2810,
+   "w": 620,
+   "text": "Contract & billing: plan, seats, SMS/data quota, invoices. Mark paid stops a payment-issue offboarding; Undo 30 s. Prices are placeholders [AMOUNT] until Abinash fills the rate card.",
+   "fill": "yellow",
+   "page": "admin"
   }
  }
 }

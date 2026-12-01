@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — allocations record</title>
-<script src="./support.js?v=6"></script>
+<script src="./support.js?v=7"></script>
 </head>
 <body>
 <x-dc>
@@ -14,6 +14,7 @@
 <div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
   <dc-import name="Sidebar" role="admin" active="allocate" hint-size="240px,900px"></dc-import>
   <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+    <dc-import name="TopBar" hint-size="100%,72px"></dc-import>
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
       <div><div style="font-size:13px;color:#4b5565">3 · Sale &amp; supply</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Allocations · what QR labels wrote</h1></div>
       <div style="display:flex;gap:8px;align-items:center"><select style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:14px;background:#ffffff;color:#0f172a"><option>All tenants</option><option>Apollo Pharmacy</option><option>Adroit Agencies</option><option>Axis Bank</option><option>Test Lab</option></select><a href="QRLabels.dc.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:#047857;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none">Allocate = print QR labels ›</a></div>
@@ -40,6 +41,7 @@
       </div>
       <div style="padding:12px 16px;border-top:1px solid #e2e6ed;display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#4b5565"><span>Allocate by <strong>specific TRK IDs</strong>: pick them here, then print their labels on QR labels — the print is still what allocates.</span><span>De-allocation needs a reason; the device goes to Faults or back to 3 · ready.</span><span>Allocation needs: tenant has an admin · device is 3 · ready · device type is in the tenant's list.</span></div>
     </section>
+    <dc-import name="StageNav" prev="QRLabels.dc.html" prev-label="4 · QR labels" hint-size="100%,82px"></dc-import>
   </main>
 </div>
 </x-dc>

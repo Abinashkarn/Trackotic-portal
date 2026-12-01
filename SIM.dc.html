@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — 3 · Fit SIM</title>
-<script src="./support.js?v=6"></script>
+<script src="./support.js?v=7"></script>
 </head>
 <body>
 <x-dc>
@@ -14,6 +14,7 @@
 <div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
   <dc-import name="Sidebar" role="assembly" active="sim" hint-size="240px,900px"></dc-import>
   <main style="flex:999 1 560px;min-width:0;padding:0 0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+    <div style="padding:16px 28px 0"><dc-import name="TopBar" hint-size="100%,72px"></dc-import></div>
     <div style="background:#e8eefc;border-bottom:3px solid #1d4ed8;padding:20px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
       <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#1d4ed8;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:20px">3</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#1a43b8">STAGE 3 · SIM BOUND · BLUE</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Fit the M2M SIM and wait for the first heartbeat</h1></div></div>
       <div style="font-size:14px;color:#1a43b8">After this the device is <strong>ready · in stock</strong>. Next: <span style="padding:2px 8px;border-radius:9999px;background:#e6f6ef;color:#047857;font-weight:600">4 QR labels</span> for a tenant</div>
@@ -37,7 +38,7 @@
           <button onClick="{{bind}}" style="min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#1d4ed8;color:#ffffff;font-size:15px;font-weight:600;cursor:pointer">{{cta}}</button>
         </div>
         <sc-if value="{{bound}}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:#e8eefc;border:1px solid #c7d4fb"><span style="width:36px;height:36px;border-radius:9999px;background:#1d4ed8;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:18px">✓</span><div style="font-size:15px"><strong>{{trk}} is 3 · SIM bound · ready.</strong> Heartbeat 11:21:08 · 4.1 V · fix ok · SIM {{iccid}} marked used · audit #88322. Next device: scan again.</div></div>
+          <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:#e8eefc;border:1px solid #c7d4fb"><span style="width:36px;height:36px;border-radius:9999px;background:#1d4ed8;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:18px">✓</span><div style="font-size:15px"><strong>Done — {{trk}} has its SIM and is talking to us.</strong> It is ready stock now; put it in the blue bin and scan the next one.<span style="display:block;font-size:12px;color:#4b5565;margin-top:4px">heartbeat 11:21:08 · 4.1 V · fix ok · SIM {{iccid}} · audit #88322 · <a href="#" onClick="{{undo}}">Undo (30 s)</a></span></div></div>
         </sc-if>
         <div style="font-size:13px;color:#4b5565">No heartbeat in 3 minutes → the screen says what to check (SIM seated, antenna, power) and offers "Mark faulty". A device is never 'ready' without a heartbeat.</div>
       </section>
@@ -65,6 +66,7 @@
         </section>
       </div>
     </div>
+    <div style="padding:0 28px"><dc-import name="StageNav" prev="QC.dc.html" prev-label="2 · QC" next="SIMPool.dc.html" next-label="SIM pool" color="#1d4ed8" hint-size="100%,82px"></dc-import></div>
   </main>
 </div>
 </x-dc>
@@ -77,7 +79,7 @@ class Component extends DCLogic {
     return { trk: s.trk, iccid: s.iccid, bound: s.bound, s1: step(hasTrk, true), s2: step(hasSim, hasTrk), s3: step(s.bound, hasTrk && hasSim),
       hbText: s.bound ? 'Heartbeat received at 11:21:08' : 'Listening on mqttuat … device sends its first message within 2 minutes of power-on',
       cta: s.bound ? 'Bound ✓' : 'Bind SIM → wait for heartbeat',
-      setTrk: (e) => this.setState({ trk: e.target.value, bound: false }), setIccid: (e) => this.setState({ iccid: e.target.value, bound: false }), bind: () => this.setState({ bound: true }) };
+      setTrk: (e) => this.setState({ trk: e.target.value, bound: false }), setIccid: (e) => this.setState({ iccid: e.target.value, bound: false }), bind: () => this.setState({ bound: true }), undo: () => this.setState({ bound: false }) };
   }
 }
 </script>

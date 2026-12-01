@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sidebar — role-aware navigation</title>
-<script src="./support.js?v=6"></script>
+<script src="./support.js?v=7"></script>
 </head>
 <body>
 <x-dc>
@@ -34,12 +34,15 @@
 
   <sc-if value="{{desk}}" hint-placeholder-val="{{ true }}">
     <a href="{{homeHref}}" style="display:flex;align-items:center;height:36px;padding:0 10px;border-radius:8px;font-weight:500;background:{{bg.home}}">Home</a>
-    <sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
       <div style="padding:12px 10px 4px;font-size:11px;letter-spacing:0.08em;color:#a3adbf;font-weight:600">{{g.label}}</div>
       <sc-for list="{{g.items}}" as="i" hint-placeholder-count="3">
-        <a href="{{i.href}}" style="display:flex;align-items:center;gap:8px;height:34px;padding:0 10px 0 14px;border-radius:8px;background:{{i.bg}}"><span style="width:8px;height:8px;border-radius:9999px;background:{{i.dot}};flex:0 0 auto"></span><span style="flex:1 1 auto">{{i.label}}</span><sc-if value="{{i.badge}}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;padding:1px 7px;border-radius:9999px;background:{{i.badgeBg}};color:#ffffff">{{i.badge}}</span></sc-if></a>
+        <a href="{{i.href}}" style="display:flex;align-items:center;gap:8px;min-height:38px;padding:0 10px 0 14px;border-radius:8px;background:{{i.bg}}"><span style="width:8px;height:8px;border-radius:9999px;background:{{i.dot}};flex:0 0 auto"></span><span style="flex:1 1 auto">{{i.label}}</span><sc-if value="{{i.badge}}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;padding:1px 7px;border-radius:9999px;background:{{i.badgeBg}};color:#ffffff">{{i.badge}}</span></sc-if></a>
       </sc-for>
     </sc-for>
+    <sc-if value="{{hasSubs}}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:10px;padding:10px;border-radius:8px;background:#172036;border:1px solid #273149"><div style="font-size:11px;letter-spacing:0.08em;color:#a3adbf;font-weight:600;margin-bottom:6px">INSIDE {{subTitle}}</div><sc-for list="{{subs}}" as="sb" hint-placeholder-count="4"><a href="{{sb.href}}" style="display:block;padding:6px 8px;border-radius:6px;font-size:13px;background:{{sb.bg}};color:#eef2f8">{{sb.label}}</a></sc-for></div>
+    </sc-if>
   </sc-if>
 
   <div style="margin-top:auto;padding:12px 10px 0;border-top:1px solid #273149;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#a3adbf">
@@ -78,18 +81,24 @@ class Component extends DCLogic {
                   { n:'L', label:'Label requests', sub:'replace · reprint', count:'2', c:'amber', href:'Approvals.dc.html', key:'approvals' } ]
     };
     const tiles = (T[role] || []).map(t => ({ ...t, disc: C[t.c], bg: a === t.key ? '#1c2742' : '#172036', border: a === t.key ? C[t.c] : '#273149', countColor: t.count === '0' ? '#a3adbf' : '#ffffff' }));
-    const item = (key, label, href, c, badge, badgeBg) => ({ label, href, dot: C[c], bg: a === key ? '#1d4ed8' : 'transparent', badge: badge || false, badgeBg: badgeBg || '#ef4444' });
+    
+    // 12 desk items; every sub-page highlights its parent
+    const PARENT = { suppliers:'receive', firmware:'qc', calib:'qc', simpool:'sim', devicedetail:'inventory', allocate:'labels', passports:'labels', tcreate:'tenants', tdetail:'tenants', tusers:'tenants', report:'tenants', offboard:'tenants', journeys:'tenants', profiles:'tenants', tickets:'tdevices', trips:'ops', alerts:'ops', approvals:'ops', staff:'admin', reports:'admin', audit:'admin', ref:'admin', datalink:'admin', billing:'admin' };
+    const ak = PARENT[a] || a;
+    const item2 = (key, label, href, c, sub, badge, badgeBg) => ({ label, href, dot: C[c], bg: ak === key ? '#1d4ed8' : 'transparent', badge: badge || false, badgeBg: badgeBg || '#ef4444', sub });
     const all = [
-      { label:'1 · DEVICES', items:[ item('suppliers','Suppliers','Suppliers.dc.html','none'), item('receive','Receive','Receive.dc.html','grey'), item('qc','QC & firmware','QC.dc.html','amber'), item('sim','Fit SIM','SIM.dc.html','blue'), item('inventory','Inventory','Inventory.dc.html','none'), item('labels','QR labels = allocate','QRLabels.dc.html','green'), item('dispatch','Pack & dispatch','Dispatch.dc.html','green'), item('returns','Faulty & returned','Returns.dc.html','red'), item('firmware','Firmware · OTA','Firmware.dc.html','none'), item('calib','Calibration certificates','Calibration.dc.html','none') ] },
-      { label:'2 · TENANTS', items:[ item('tenants','Tenants','Tenants.dc.html','none'), item('tusers','Tenant users','TenantUsers.dc.html','none'), item('tdevices','Tenant devices · health','TenantDevices.dc.html','red'), item('journeys','Journey templates','Journeys.dc.html','none'), item('profiles','Temperature profiles','Profiles.dc.html','none'), item('report','Public report templates','ReportTemplate.dc.html','none'), item('offboard','Suspend / offboard','Offboarding.dc.html','amber') ] },
-      { label:'3 · SALE & SUPPLY', items:[ item('allocate','Allocations','Allocate.dc.html','none'), item('passports','Passport QRs & rolls','Passports.dc.html','none') ] },
-      { label:'4 · OPERATIONS', items:[ item('trips','Trips / duties','Trips.dc.html','none'), item('alerts','Alerts','Alerts.dc.html','red','34'), item('approvals','Approvals','Approvals.dc.html','none','2','#3b6cf0') ] },
-      { label:'5 · ADMIN', items:[ item('staff','Staff users','StaffUsers.dc.html','none'), item('reports','Reports','Reports.dc.html','none'), item('audit','Audit log','AuditLog.dc.html','none'), item('ref','Reference data','RefData.dc.html','none') ] }
+      { label:'DEVICES', items:[ item2('receive','Receive','Receive.dc.html','grey'), item2('qc','QC & firmware','QC.dc.html','amber'), item2('sim','Fit SIM · SIM pool','SIM.dc.html','blue'), item2('inventory','Inventory','Inventory.dc.html','none'), item2('labels','QR labels = allocate','QRLabels.dc.html','green'), item2('dispatch','Pack & dispatch','Dispatch.dc.html','green'), item2('returns','Faults & returns','Returns.dc.html','red') ] },
+      { label:'TENANTS', items:[ item2('tenants','Tenants','Tenants.dc.html','none'), item2('tdevices','Tenant devices & tickets','TenantDevices.dc.html','red','', '3') ] },
+      { label:'OPERATIONS', items:[ item2('ops','Queue · trips, alerts, approvals','Alerts.dc.html','none','', '36') ] },
+      { label:'ADMIN', items:[ item2('admin','Settings & reports','RefData.dc.html','none') ] }
     ];
-    const salesGroups = [ all[1], all[2], { label:'4 · OPERATIONS', items:[ all[3].items[2] ] }, { label:'5 · ADMIN', items:[ all[4].items[1] ] } ];
+    const salesGroups = [ all[1], { label:'OPERATIONS', items:[ item2('ops','Queue · approvals','Approvals.dc.html','none') ] }, { label:'ADMIN', items:[ item2('admin','Reports & billing','Reports.dc.html','none') ] } ];
     const isSales = role === 'sales' || role === 'saleshead' || role === 'salesscoped';
-    const groups = isSales ? salesGroups : role === 'opshead' ? all.slice(0, 5).map(g => g.label.startsWith('5') ? { label: g.label, items: g.items.slice(0, 3) } : g) : all;
-    return { floor, desk: !floor, tiles, groups, homeHref: r.home, bg: { home: a === 'home' ? '#1d4ed8' : 'transparent' },
+    const groups = isSales ? salesGroups : all;
+    const SUBS = { receive:[['receive','Receive a box','Receive.dc.html'],['suppliers','Suppliers','Suppliers.dc.html']], qc:[['qc','QC bench','QC.dc.html'],['firmware','Firmware · OTA','Firmware.dc.html'],['calib','Calibration certificates','Calibration.dc.html']], sim:[['sim','Fit SIM','SIM.dc.html'],['simpool','SIM pool','SIMPool.dc.html']], inventory:[['inventory','Stock by stage','Inventory.dc.html'],['devicedetail','Device page','DeviceDetail.dc.html']], labels:[['labels','QR labels','QRLabels.dc.html'],['allocate','Allocations record','Allocate.dc.html'],['passports','Passport QRs & rolls','Passports.dc.html']], tenants:[['tenants','All tenants','Tenants.dc.html'],['tcreate','Create tenant','TenantCreate.dc.html'],['tdetail','Tenant page','TenantDetail.dc.html'],['tusers','Tenant users','TenantUsers.dc.html'],['journeys','Journey templates','Journeys.dc.html'],['profiles','Temperature profiles','Profiles.dc.html'],['report','Public report templates','ReportTemplate.dc.html'],['offboard','Suspend / offboard','Offboarding.dc.html']], tdevices:[['tdevices','Tenant devices · health','TenantDevices.dc.html'],['tickets','Support tickets','Tickets.dc.html']], ops:[['alerts','Alerts','Alerts.dc.html'],['approvals','Approvals','Approvals.dc.html'],['trips','Trips / duties','Trips.dc.html']], admin:[['ref','Reference data','RefData.dc.html'],['staff','Staff users','StaffUsers.dc.html'],['reports','Reports','Reports.dc.html'],['audit','Audit log','AuditLog.dc.html'],['datalink','API keys & data link','DataLink.dc.html'],['billing','Contract & billing','Billing.dc.html']] };
+    const TITLES = { receive:'RECEIVE', qc:'QC & FIRMWARE', sim:'FIT SIM', inventory:'INVENTORY', labels:'QR LABELS', tenants:'TENANTS', tdevices:'TENANT DEVICES', ops:'THE QUEUE', admin:'SETTINGS & REPORTS' };
+    const subs = (SUBS[ak] || []).map(x => ({ label: x[1], href: x[2], bg: x[0] === a ? '#1c2742' : 'transparent' }));
+    return { floor, desk: !floor, tiles, groups, homeHref: r.home, hasSubs: subs.length > 1, subs, subTitle: TITLES[ak] || '', bg: { home: a === 'home' ? '#1d4ed8' : 'transparent' },
       roleName: r.name, userName: r.user, roleColor: r.color, roleInitials: r.user.split(' ').map(w => w[0]).join(''), ipNote: r.ip, logout: () => { try { localStorage.removeItem('t0role'); } catch (e) {} } };
   }
 }

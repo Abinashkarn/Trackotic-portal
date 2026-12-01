@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — trips and duties across tenants</title>
-<script src="./support.js?v=6"></script>
+<script src="./support.js?v=7"></script>
 </head>
 <body>
 <x-dc>
@@ -14,6 +14,7 @@
 <div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
   <dc-import name="Sidebar" role="opshead" active="trips" hint-size="240px,900px"></dc-import>
   <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+    <dc-import name="TopBar" hint-size="100%,72px"></dc-import>
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
       <div><div style="font-size:13px;color:#4b5565">4 · Operations</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Trips / duties · live across tenants</h1></div>
       <div style="display:flex;gap:8px"><select style="height:40px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:14px;background:#ffffff;color:#0f172a"><option>All tenants</option><option>Apollo Pharmacy</option><option>Adroit Agencies</option><option>Axis Bank</option><option>Test Lab</option></select><select style="height:40px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:14px;background:#ffffff;color:#0f172a"><option>Open now · 231</option><option>Closed today</option><option>With exceptions</option></select></div>
@@ -39,6 +40,7 @@
       </table>
       </div>
     </section>
+    <dc-import name="StageNav" next="Alerts.dc.html" next-label="Alerts" color="#b91c1c" hint-size="100%,82px"></dc-import>
   </main>
 </div>
 </x-dc>
