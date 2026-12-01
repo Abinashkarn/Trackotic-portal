@@ -1,515 +1,1095 @@
 {
  "v": 3,
- "createdOnFiles": {
-  "v": 1,
-  "at": "2026-11-26T05:45:00Z"
- },
- "title": "Track0tic Portal — Wireframes v2",
- "launch": {
-  "view": "canvas",
-  "page": "flow"
- },
- "pages": [
-  {
-   "id": "flow",
-   "name": "0 · Read me, roles, login"
-  },
-  {
-   "id": "floor",
-   "name": "1 · Operator floor (devices in → out)"
-  },
-  {
-   "id": "tenants",
-   "name": "2 · Tenants & sale"
-  },
-  {
-   "id": "ops",
-   "name": "3 · Operations"
-  },
-  {
-   "id": "admin",
-   "name": "4 · Admin"
-  },
-  {
-   "id": "phone",
-   "name": "5 · Phone scan screens"
-  }
- ],
- "designSystems": [
-  {
-   "title": "Track0tic Design System",
-   "namespace": "track0tic",
-   "artifact": "https://claude.ai/artifact/8Vp3xUyfhUvKn7Z24MNErw",
-   "version": "1792506653-0e66",
-   "copiedAt": "2026-11-26T05:45:00Z"
-  }
- ],
+ "attachments": {},
  "boards": {
-  "Main.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1920,
-   "h": 1080,
-   "page": "flow",
-   "title": "Read me · stage colours · roles · build order"
-  },
-  "Login.dc.html": {
-   "x": 0,
-   "y": 1500,
-   "w": 1280,
-   "h": 900,
-   "page": "flow",
-   "title": "Staff login",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Home-Admin.dc.html": {
-   "x": 1360,
-   "y": 1500,
-   "w": 1280,
-   "h": 900,
-   "page": "flow",
-   "title": "Home · Admin / Ops head",
-   "expand": "fill"
-  },
-  "Home-Sales.dc.html": {
-   "x": 2720,
-   "y": 1500,
-   "w": 1280,
-   "h": 900,
-   "page": "flow",
-   "title": "Home · Sales",
-   "expand": "fill"
-  },
-  "Sidebar.dc.html": {
-   "x": 4080,
-   "y": 1500,
-   "w": 240,
-   "h": 900,
-   "page": "flow",
-   "title": "Sidebar (shared · role-aware)"
-  },
-  "Home-OpsAssembly.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1280,
-   "h": 900,
-   "page": "floor",
-   "title": "Home · Ops – Assembly",
-   "expand": "fill"
-  },
-  "Home-OpsQC.dc.html": {
-   "x": 1360,
-   "y": 0,
-   "w": 1280,
-   "h": 900,
-   "page": "floor",
-   "title": "Home · Ops – QC",
-   "expand": "fill"
-  },
-  "Home-OpsSupport.dc.html": {
-   "x": 2720,
-   "y": 0,
-   "w": 1280,
-   "h": 900,
-   "page": "floor",
-   "title": "Home · Ops – Support",
-   "expand": "fill"
-  },
-  "Receive.dc.html": {
-   "x": 0,
-   "y": 1500,
-   "w": 1280,
-   "h": 900,
-   "page": "floor",
-   "title": "1 · Goods Receive Note (GRN) · devices from a registered supplier",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "QC.dc.html": {
-   "x": 1360,
-   "y": 1500,
-   "w": 1280,
-   "h": 900,
-   "page": "floor",
-   "title": "2 · QC & firmware",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "SIM.dc.html": {
-   "x": 2720,
-   "y": 1500,
-   "w": 1280,
-   "h": 900,
-   "page": "floor",
-   "title": "3 · Fit SIM",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Inventory.dc.html": {
-   "x": 0,
-   "y": 3000,
-   "w": 1280,
-   "h": 900,
-   "page": "floor",
-   "title": "Inventory (stage-coloured)",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "DeviceDetail.dc.html": {
-   "x": 1360,
-   "y": 3000,
-   "w": 1280,
-   "h": 900,
-   "page": "floor",
-   "title": "Device page · lifecycle",
-   "expand": "fill"
-  },
-  "QRLabels.dc.html": {
-   "x": 2720,
-   "y": 3000,
-   "w": 1280,
-   "h": 900,
-   "page": "floor",
-   "title": "4 · QR labels = allocate",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Dispatch.dc.html": {
-   "x": 0,
-   "y": 4500,
-   "w": 1280,
-   "h": 900,
-   "page": "floor",
-   "title": "5 · Pack & dispatch to tenant",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Suppliers.dc.html": {
-   "x": 1360,
-   "y": 4500,
-   "w": 1280,
-   "h": 900,
-   "page": "floor",
-   "title": "Supplier registration · first step",
-   "expand": "fill"
-  },
-  "Returns.dc.html": {
-   "x": 2720,
-   "y": 4500,
-   "w": 1280,
-   "h": 900,
-   "page": "floor",
-   "title": "Faulty & returned devices",
-   "expand": "fill"
-  },
-  "Tenants.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1280,
-   "h": 900,
-   "page": "tenants",
-   "title": "Tenants",
-   "expand": "fill"
-  },
-  "TenantCreate.dc.html": {
-   "x": 1360,
-   "y": 0,
-   "w": 1280,
-   "h": 1560,
-   "page": "tenants",
-   "title": "Create tenant · vertical → type → portal type",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "TenantDetail.dc.html": {
-   "x": 2720,
-   "y": 0,
-   "w": 1280,
-   "h": 900,
-   "page": "tenants",
-   "title": "Tenant page",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "TenantUsers.dc.html": {
-   "x": 0,
-   "y": 1800,
-   "w": 1280,
-   "h": 900,
-   "page": "tenants",
-   "title": "Tenant users & roles",
-   "expand": "fill"
-  },
-  "Allocate.dc.html": {
-   "x": 1360,
-   "y": 1800,
-   "w": 1280,
-   "h": 900,
-   "page": "tenants",
-   "title": "Allocations record",
-   "expand": "fill"
-  },
-  "Passports.dc.html": {
-   "x": 2720,
-   "y": 1800,
-   "w": 1280,
-   "h": 900,
-   "page": "tenants",
-   "title": "Passport QRs & label-roll orders",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Profiles.dc.html": {
-   "x": 0,
-   "y": 3300,
-   "w": 1280,
-   "h": 900,
-   "page": "tenants",
-   "title": "Temperature profiles (product-wise)",
-   "expand": "fill"
-  },
-  "Journeys.dc.html": {
-   "x": 1360,
-   "y": 3300,
-   "w": 1280,
-   "h": 900,
-   "page": "tenants",
-   "title": "Journey templates per portal type",
-   "expand": "fill"
-  },
-  "Trips.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1280,
-   "h": 900,
-   "page": "ops",
-   "title": "Trips / duties across tenants",
-   "expand": "fill"
-  },
   "Alerts.dc.html": {
-   "x": 1360,
-   "y": 0,
-   "w": 1280,
+   "expand": "fill",
    "h": 900,
    "page": "ops",
    "title": "Alerts",
-   "expand": "fill"
+   "w": 1280,
+   "x": 1360,
+   "y": 0
+  },
+  "Allocate.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "tenants",
+   "title": "Allocations record",
+   "w": 1280,
+   "x": 1360,
+   "y": 1800
   },
   "Approvals.dc.html": {
-   "x": 2720,
-   "y": 0,
-   "w": 1280,
+   "expand": "fill",
    "h": 900,
+   "is_interactive": true,
    "page": "ops",
    "title": "Approvals (two-person rule)",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "StaffUsers.dc.html": {
-   "x": 0,
-   "y": 0,
    "w": 1280,
-   "h": 900,
-   "page": "admin",
-   "title": "Staff users · 8 roles",
-   "expand": "fill"
-  },
-  "Reports.dc.html": {
-   "x": 1360,
-   "y": 0,
-   "w": 1280,
-   "h": 900,
-   "page": "admin",
-   "title": "Reports",
-   "expand": "fill"
+   "x": 2720,
+   "y": 0
   },
   "AuditLog.dc.html": {
-   "x": 2720,
-   "y": 0,
-   "w": 1280,
+   "expand": "fill",
    "h": 900,
    "page": "admin",
    "title": "Audit log",
-   "expand": "fill"
-  },
-  "RefData.dc.html": {
-   "x": 0,
-   "y": 1500,
    "w": 1280,
-   "h": 900,
-   "page": "admin",
-   "title": "Reference data · types, portal types, label sizes",
-   "expand": "fill"
-  },
-  "P-Login.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "page": "phone",
-   "title": "Phone · login by OTP",
-   "is_interactive": true
-  },
-  "P-Home.dc.html": {
-   "x": 470,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "page": "phone",
-   "title": "Phone · operator home"
-  },
-  "P-Scan.dc.html": {
-   "x": 940,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "page": "phone",
-   "title": "Phone · scan device QR"
-  },
-  "P-QC.dc.html": {
-   "x": 1410,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "page": "phone",
-   "title": "Phone · QC checklist",
-   "is_interactive": true
-  },
-  "P-SIM.dc.html": {
-   "x": 1880,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "page": "phone",
-   "title": "Phone · fit SIM",
-   "is_interactive": true
-  },
-  "P-LabelCheck.dc.html": {
-   "x": 2350,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "page": "phone",
-   "title": "Phone · label scan test"
-  },
-  "P-Pack.dc.html": {
-   "x": 2820,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "page": "phone",
-   "title": "Phone · pack carton for tenant",
-   "is_interactive": true
-  },
-  "TenantDevices.dc.html": {
    "x": 2720,
-   "y": 3300,
-   "w": 1280,
-   "h": 1000,
-   "page": "tenants",
-   "title": "Tenant devices · functionality, alerts, fall-outs",
-   "expand": "fill",
-   "is_interactive": true
+   "y": 0
   },
-  "Firmware.dc.html": {
-   "x": 1360,
-   "y": 1500,
-   "w": 1280,
-   "h": 900,
-   "page": "admin",
-   "title": "Firmware · approved builds, OTA rollouts",
+  "Billing.dc.html": {
    "expand": "fill",
-   "is_interactive": true
+   "h": 900,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Contract & billing · overdue → offboarding",
+   "w": 1280,
+   "x": 1360,
+   "y": 3000
   },
   "Calibration.dc.html": {
-   "x": 2720,
-   "y": 1500,
-   "w": 1280,
+   "expand": "fill",
    "h": 900,
    "page": "admin",
    "title": "Calibration certificates",
-   "expand": "fill"
-  },
-  "ReportTemplate.dc.html": {
-   "x": 0,
-   "y": 4800,
    "w": 1280,
-   "h": 900,
-   "page": "tenants",
-   "title": "Public report template per tenant",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Offboarding.dc.html": {
-   "x": 1360,
-   "y": 4800,
-   "w": 1280,
-   "h": 900,
-   "page": "tenants",
-   "title": "Suspend / offboard a tenant",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "TopBar.dc.html": {
-   "x": 4400,
-   "y": 1500,
-   "w": 1280,
-   "h": 160,
-   "page": "flow",
-   "title": "Top bar (shared · search / scan anything · notifications)",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "StageNav.dc.html": {
-   "x": 4400,
-   "y": 1760,
-   "w": 1280,
-   "h": 100,
-   "page": "flow",
-   "title": "Stage nav (shared · one Back / Next strip)",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "SIMPool.dc.html": {
-   "x": 0,
-   "y": 6000,
-   "w": 1280,
-   "h": 900,
-   "page": "floor",
-   "title": "SIM pool · SentinelX batch · 200 Airtel + 100 Jio · Excel upload",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Tickets.dc.html": {
-   "x": 0,
-   "y": 6300,
-   "w": 1280,
-   "h": 900,
-   "page": "tenants",
-   "title": "Support tickets (tenant) · device return only from here",
-   "expand": "fill",
-   "is_interactive": true
+   "x": 2720,
+   "y": 1500
   },
   "DataLink.dc.html": {
-   "x": 0,
-   "y": 3000,
-   "w": 1280,
+   "expand": "fill",
    "h": 900,
+   "is_interactive": true,
    "page": "admin",
    "title": "API keys & data link (per tenant webhook)",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Billing.dc.html": {
-   "x": 1360,
-   "y": 3000,
    "w": 1280,
+   "x": 0,
+   "y": 3000
+  },
+  "DeviceDetail.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "floor",
+   "title": "Device page · lifecycle",
+   "w": 1280,
+   "x": 1360,
+   "y": 3000
+  },
+  "Dispatch.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "floor",
+   "title": "5 · Pack & dispatch to tenant",
+   "w": 1280,
+   "x": 0,
+   "y": 4500
+  },
+  "Firmware.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Firmware · approved builds, OTA rollouts",
+   "w": 1280,
+   "x": 1360,
+   "y": 1500
+  },
+  "Home-Admin.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "flow",
+   "title": "Home · Admin / Ops head",
+   "w": 1280,
+   "x": 1360,
+   "y": 1500
+  },
+  "Home-OpsAssembly.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "floor",
+   "title": "Home · Ops – Assembly",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "Home-OpsQC.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "floor",
+   "title": "Home · Ops – QC",
+   "w": 1280,
+   "x": 1360,
+   "y": 0
+  },
+  "Home-OpsSupport.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "floor",
+   "title": "Home · Ops – Support",
+   "w": 1280,
+   "x": 2720,
+   "y": 0
+  },
+  "Home-Sales.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "flow",
+   "title": "Home · Sales",
+   "w": 1280,
+   "x": 2720,
+   "y": 1500
+  },
+  "Inventory.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "floor",
+   "title": "Inventory (stage-coloured)",
+   "w": 1280,
+   "x": 0,
+   "y": 3000
+  },
+  "Journeys.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "tenants",
+   "title": "Journey templates per portal type",
+   "w": 1280,
+   "x": 1360,
+   "y": 3300
+  },
+  "Login.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "flow",
+   "title": "Staff login",
+   "w": 1280,
+   "x": 0,
+   "y": 1500
+  },
+  "Main.dc.html": {
+   "h": 1080,
+   "page": "flow",
+   "title": "Read me · stage colours · roles · build order",
+   "w": 1920,
+   "x": 0,
+   "y": 0
+  },
+  "Offboarding.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "tenants",
+   "title": "Suspend / offboard a tenant",
+   "w": 1280,
+   "x": 1360,
+   "y": 4800
+  },
+  "P-Home.dc.html": {
+   "h": 844,
+   "page": "phone",
+   "title": "Phone · operator home",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "P-LabelCheck.dc.html": {
+   "h": 844,
+   "page": "phone",
+   "title": "Phone · label scan test",
+   "w": 390,
+   "x": 2350,
+   "y": 0
+  },
+  "P-Login.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "phone",
+   "title": "Phone · login by OTP",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "P-Pack.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "phone",
+   "title": "Phone · pack carton for tenant",
+   "w": 390,
+   "x": 2820,
+   "y": 0
+  },
+  "P-QC.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "phone",
+   "title": "Phone · QC checklist",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "P-SIM.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "phone",
+   "title": "Phone · fit SIM",
+   "w": 390,
+   "x": 1880,
+   "y": 0
+  },
+  "P-Scan.dc.html": {
+   "h": 844,
+   "page": "phone",
+   "title": "Phone · scan device QR",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "Passports.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "tenants",
+   "title": "Passport QRs & label-roll orders",
+   "w": 1280,
+   "x": 2720,
+   "y": 1800
+  },
+  "Profiles.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "tenants",
+   "title": "Temperature profiles (product-wise)",
+   "w": 1280,
+   "x": 0,
+   "y": 3300
+  },
+  "QC.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "floor",
+   "title": "2 · QC & firmware",
+   "w": 1280,
+   "x": 1360,
+   "y": 1500
+  },
+  "QRLabels.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "floor",
+   "title": "4 · QR labels = allocate",
+   "w": 1280,
+   "x": 2720,
+   "y": 3000
+  },
+  "Receive.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "floor",
+   "title": "1 · Goods Receive Note (GRN) · devices from a registered supplier",
+   "w": 1280,
+   "x": 0,
+   "y": 1500
+  },
+  "RefData.dc.html": {
+   "expand": "fill",
    "h": 900,
    "page": "admin",
-   "title": "Contract & billing · overdue → offboarding",
+   "title": "Reference data · types, portal types, label sizes",
+   "w": 1280,
+   "x": 0,
+   "y": 1500
+  },
+  "ReportTemplate.dc.html": {
    "expand": "fill",
-   "is_interactive": true
+   "h": 900,
+   "is_interactive": true,
+   "page": "tenants",
+   "title": "Public report template per tenant",
+   "w": 1280,
+   "x": 0,
+   "y": 4800
+  },
+  "Reports.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "admin",
+   "title": "Reports",
+   "w": 1280,
+   "x": 1360,
+   "y": 0
+  },
+  "Returns.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "floor",
+   "title": "Faulty & returned devices",
+   "w": 1280,
+   "x": 2720,
+   "y": 4500
+  },
+  "SIM.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "floor",
+   "title": "3 · Fit SIM",
+   "w": 1280,
+   "x": 2720,
+   "y": 1500
+  },
+  "SIMPool.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "floor",
+   "title": "SIM pool · SentinelX batch · 200 Airtel + 100 Jio · Excel upload",
+   "w": 1280,
+   "x": 0,
+   "y": 6000
+  },
+  "Sidebar.dc.html": {
+   "h": 900,
+   "page": "flow",
+   "title": "Sidebar (shared · role-aware)",
+   "w": 240,
+   "x": 4080,
+   "y": 1500
+  },
+  "StaffUsers.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "admin",
+   "title": "Staff users · 8 roles",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "StageNav.dc.html": {
+   "expand": "fill",
+   "h": 100,
+   "is_interactive": true,
+   "page": "flow",
+   "title": "Stage nav (shared · one Back / Next strip)",
+   "w": 1280,
+   "x": 4400,
+   "y": 1760
+  },
+  "Suppliers.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "floor",
+   "title": "Supplier registration · first step",
+   "w": 1280,
+   "x": 1360,
+   "y": 4500
+  },
+  "TenantCreate.dc.html": {
+   "expand": "fill",
+   "h": 1560,
+   "is_interactive": true,
+   "page": "tenants",
+   "title": "Create tenant · vertical → type → portal type",
+   "w": 1280,
+   "x": 1360,
+   "y": 0
+  },
+  "TenantDetail.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "tenants",
+   "title": "Tenant page",
+   "w": 1280,
+   "x": 2720,
+   "y": 0
+  },
+  "TenantDevices.dc.html": {
+   "expand": "fill",
+   "h": 1000,
+   "is_interactive": true,
+   "page": "tenants",
+   "title": "Tenant devices · functionality, alerts, fall-outs",
+   "w": 1280,
+   "x": 2720,
+   "y": 3300
+  },
+  "TenantUsers.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "tenants",
+   "title": "Tenant users & roles",
+   "w": 1280,
+   "x": 0,
+   "y": 1800
+  },
+  "Tenants.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "tenants",
+   "title": "Tenants",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "Tickets.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "tenants",
+   "title": "Support tickets (tenant) · device return only from here",
+   "w": 1280,
+   "x": 0,
+   "y": 6300
+  },
+  "TopBar.dc.html": {
+   "expand": "fill",
+   "h": 160,
+   "is_interactive": true,
+   "page": "flow",
+   "title": "Top bar (shared · search / scan anything · notifications)",
+   "w": 1280,
+   "x": 4400,
+   "y": 1500
+  },
+  "Trips.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "ops",
+   "title": "Trips / duties across tenants",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-11-26T05:45:00Z",
+  "v": 1
+ },
+ "designSystems": [
+  {
+   "artifact": "https://claude.ai/artifact/8Vp3xUyfhUvKn7Z24MNErw",
+   "copiedAt": "2026-11-26T05:45:00Z",
+   "namespace": "track0tic",
+   "title": "Track0tic Design System",
+   "version": "1792506653-0e66"
+  }
+ ],
+ "launch": {
+  "page": "flow",
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "t-flow",
+  "s-login",
+  "s-hadmin",
+  "s-hsales",
+  "s-side",
+  "t-floor1",
+  "s-hasm",
+  "s-hqc",
+  "s-hsup",
+  "t-floor2",
+  "s-recv",
+  "s-qc",
+  "s-sim",
+  "t-floor3",
+  "s-inv",
+  "s-dev",
+  "s-qr",
+  "t-floor4",
+  "s-disp",
+  "s-sup",
+  "s-ret",
+  "t-ten1",
+  "s-ten",
+  "s-tcreate",
+  "s-tdet",
+  "t-ten2",
+  "s-tusers",
+  "s-alloc",
+  "s-pass",
+  "t-ten3",
+  "s-prof",
+  "s-jour",
+  "t-ops",
+  "s-trips",
+  "s-alerts",
+  "s-appr",
+  "t-adm",
+  "s-staff",
+  "s-rep",
+  "s-audit",
+  "s-ref",
+  "t-phone",
+  "s-plog",
+  "s-phome",
+  "s-pscan",
+  "s-pqc",
+  "s-psim",
+  "s-plabel",
+  "s-ppack",
+  "s-tdev",
+  "s-fw",
+  "s-cal",
+  "t-ten4",
+  "s-off",
+  "s-topbar",
+  "s-stagenav",
+  "t-floor5",
+  "s-simpool",
+  "t-ten5",
+  "s-tickets",
+  "t-admin3",
+  "s-datalink",
+  "s-billing",
+  "t-api",
+  "s-api1",
+  "s-api2",
+  "s-api3",
+  "s-api4",
+  "s-api5",
+  "s-api6",
+  "s-api7"
+ ],
+ "notes": {
+  "s-alerts": {
+   "page": "ops",
+   "text": "Alerts: excursion, silent device, low battery, Lite not returned, tamper. Colour = severity word. Assign to Support, close with a note.",
+   "w": 620,
+   "x": 1360,
+   "y": -190
+  },
+  "s-alloc": {
+   "page": "tenants",
+   "text": "Allocations record: what QR labels wrote. Allocate by specific TRK IDs here when needed. De-allocate needs a reason.",
+   "w": 620,
+   "x": 1360,
+   "y": 1610
+  },
+  "s-appr": {
+   "page": "ops",
+   "text": "Two-person rule: tenant create/change, contract change, allocation above 50, passport batch above 10,000, label reprint, BFSI actions. Maker sees pending, checker approves with a reason.",
+   "w": 620,
+   "x": 2720,
+   "y": -190
+  },
+  "s-audit": {
+   "page": "admin",
+   "text": "Audit log: every write, including PRINT of a label and every approval, with who/when/reason. Filter by tenant, device, user.",
+   "w": 620,
+   "x": 2720,
+   "y": -190
+  },
+  "s-billing": {
+   "page": "admin",
+   "text": "Contract & billing: plan, seats, SMS/data quota, invoices. Mark paid stops a payment-issue offboarding; Undo 30 s. Prices are placeholders [AMOUNT] until Abinash fills the rate card.",
+   "w": 620,
+   "x": 1360,
+   "y": 2810
+  },
+  "s-cal": {
+   "page": "admin",
+   "text": "Calibration certificate per device: 3 points vs a NABL reference, deviation, valid 12 months. Issued at QC automatically, re-issued after repair. Tenant downloads from its portal; public report quotes the number; overdue → swap offered.",
+   "w": 620,
+   "x": 2720,
+   "y": 1310
+  },
+  "s-datalink": {
+   "page": "admin",
+   "text": "API keys & data link: one webhook URL per tenant, which events to push (heartbeat, excursion, lid, GRN…), send a test event, rotate / revoke keys, delivery log with retries. Lab \"device plan\" tenants have data push off by default.",
+   "w": 620,
+   "x": 0,
+   "y": 2810
+  },
+  "s-dev": {
+   "page": "floor",
+   "text": "Device page: lifecycle timeline in stage colours, identity (serial, IMEI, SIM, TRK), QR label state, tenant, last heartbeat, events. Staff actions: reprint (approval), recall, mark faulty.",
+   "w": 620,
+   "x": 1360,
+   "y": 2810
+  },
+  "s-disp": {
+   "page": "floor",
+   "text": "Stage 5 · DISPATCHED. Pack allocated devices into cartons (phone scan), delivery note, courier AWB. Tenant sees 'sent · GRN pending' by category until its ops does the GRN.",
+   "w": 620,
+   "x": 0,
+   "y": 4310
+  },
+  "s-fw": {
+   "page": "admin",
+   "text": "Firmware: one approved build per model (what QC flashes) + OTA rollouts to a tenant / site / device, staged 10 → 50 → all, only when idle, auto-rollback if no heartbeat in 10 min. Tenant rollouts → Approvals; BFSI told 24 h before.",
+   "w": 620,
+   "x": 1360,
+   "y": 1310
+  },
+  "s-hadmin": {
+   "page": "flow",
+   "text": "Admin / Ops head home: the whole floor in one strip (stage counts in stage colours), approvals waiting, alerts, tenants needing attention. Full sidebar.",
+   "w": 620,
+   "x": 1360,
+   "y": 1310
+  },
+  "s-hasm": {
+   "page": "floor",
+   "text": "Assembly operator: three tiles only — Receive (grey), Fit SIM (blue), Pack & dispatch (green) — each with its queue count. Scan button always top-right. Nothing else in the menu.",
+   "w": 620,
+   "x": 0,
+   "y": -190
+  },
+  "s-hqc": {
+   "page": "floor",
+   "text": "QC operator: one tile — the QC bench queue (amber) — plus faults (red). Phone scan opens the checklist for the device on the bench.",
+   "w": 620,
+   "x": 1360,
+   "y": -190
+  },
+  "s-hsales": {
+   "page": "flow",
+   "text": "Sales home: my tenants, open label-roll and device requests, allocations this month. Sales never touches devices on the floor.",
+   "w": 620,
+   "x": 2720,
+   "y": 1310
+  },
+  "s-hsup": {
+   "page": "floor",
+   "text": "Support: alerts, tenant users (OTP resend, unlock), label replacement requests, approvals it raised. No stock actions.",
+   "w": 620,
+   "x": 2720,
+   "y": -190
+  },
+  "s-inv": {
+   "page": "floor",
+   "text": "Inventory: one row per device, stage pill in stage colour, filters are the stage chips. Counts by model × stage at the top.",
+   "w": 620,
+   "x": 0,
+   "y": 2810
+  },
+  "s-jour": {
+   "page": "tenants",
+   "text": "Journey templates per portal type: DC→store→customer, depot→pharmacy, home→lab, lab→lab, duty/run, custody. Chains are dynamic; carton legs inherited.",
+   "w": 620,
+   "x": 1360,
+   "y": 3110
+  },
+  "s-login": {
+   "page": "flow",
+   "text": "Staff login. Email + password or mobile OTP. Office roles (Admin, Ops head, QC, Assembly, Sales head) only from an allowed IP; Support and Sales field from anywhere. Lands on the home of the user's role.",
+   "w": 620,
+   "x": 0,
+   "y": 1310
+  },
+  "s-off": {
+   "page": "tenants",
+   "text": "Five steps, each with a reason + Approvals: 1 grace/reminder → 2 read-only → 3 suspended → 4 devices recalled → 5 closed. Payment overdue is the usual reason. Reversible until step 5; public report pages keep working; data retained 7 y / 5 y.",
+   "w": 620,
+   "x": 1360,
+   "y": 4610
+  },
+  "s-pass": {
+   "page": "tenants",
+   "text": "Passport QRs: books per tenant, who printed, label sizes; label-roll orders from tenant portals land here as an order to fulfil (print here + courier) or confirm (tenant prints).",
+   "w": 620,
+   "x": 2720,
+   "y": 1610
+  },
+  "s-phome": {
+   "page": "phone",
+   "text": "Big Scan button; the three stage tiles with counts.",
+   "w": 390,
+   "x": 470,
+   "y": -190
+  },
+  "s-plabel": {
+   "page": "phone",
+   "text": "After printing: scan the sticker; it must open this page = pass.",
+   "w": 390,
+   "x": 2350,
+   "y": -190
+  },
+  "s-plog": {
+   "page": "phone",
+   "text": "Mobile OTP login. Role decides the home.",
+   "w": 390,
+   "x": 0,
+   "y": -190
+  },
+  "s-ppack": {
+   "page": "phone",
+   "text": "Scan devices into a carton for the tenant; count matches the delivery note.",
+   "w": 390,
+   "x": 2820,
+   "y": -190
+  },
+  "s-pqc": {
+   "page": "phone",
+   "text": "Checklist per model, one tap per check. Pass mints the TRK ID.",
+   "w": 390,
+   "x": 1410,
+   "y": -190
+  },
+  "s-prof": {
+   "page": "tenants",
+   "text": "Temperature profiles are product-wise and dynamic (2–8, −20, ambient…). A tenant gets a default; the pharmacy chain picks per product at bind.",
+   "w": 620,
+   "x": 0,
+   "y": 3110
+  },
+  "s-pscan": {
+   "page": "phone",
+   "text": "Camera. Device QR, SIM barcode, or carton QR — the app knows which.",
+   "w": 390,
+   "x": 940,
+   "y": -190
+  },
+  "s-psim": {
+   "page": "phone",
+   "text": "Scan device → scan SIM → wait for heartbeat → bound (blue).",
+   "w": 390,
+   "x": 1880,
+   "y": -190
+  },
+  "s-qc": {
+   "page": "floor",
+   "text": "Stage 2 · QC (amber). Bench queue, checklist per model, firmware flash, pass → TRK ID is minted; fail → red, goes to Returns. Each check is a tap, not a form.",
+   "w": 620,
+   "x": 1360,
+   "y": 1310
+  },
+  "s-qr": {
+   "page": "floor",
+   "text": "Stage 4 · LABELLED = ALLOCATED (green). One flow: tenant → device type + qty → print device QRs (that is the allocation) → passport QR qty + size → print here or tenant prints. No sale type, no cartons here.",
+   "w": 620,
+   "x": 2720,
+   "y": 2810
+  },
+  "s-recv": {
+   "page": "floor",
+   "text": "Stage 1 · RECEIVED (grey). Supplier + PO + model + serial/IMEI list (paste or CSV). Creates devices inactive · no TRK ID yet. Short count vs invoice is shown, partial receive allowed.",
+   "w": 620,
+   "x": 0,
+   "y": 1310
+  },
+  "s-ref": {
+   "page": "admin",
+   "text": "Reference data: device types (HUB, Pro, Lite, Lockbox, Tracker), verticals, customer types, portal types, label sizes, SIM providers, warranty terms, approval thresholds.",
+   "w": 620,
+   "x": 0,
+   "y": 1310
+  },
+  "s-rep": {
+   "page": "tenants",
+   "text": "What a scan shows, per tenant: header/logo/accent, languages, which fields, scan behaviour. Fixed forever: the six states, anonymised chain, Powered by Track0tic™. Never remarks, prices, staff names.",
+   "w": 620,
+   "x": 0,
+   "y": 4610
+  },
+  "s-ret": {
+   "page": "floor",
+   "text": "Faulty & returned (red): QC fails, field returns, recalls. Repair → back to QC queue; scrap → wiped, label voided. Phase-2 label replacement lives here.",
+   "w": 620,
+   "x": 2720,
+   "y": 4310
+  },
+  "s-side": {
+   "page": "flow",
+   "text": "One sidebar, role prop decides what shows. Operators get stage tiles, not a menu.",
+   "w": 240,
+   "x": 4080,
+   "y": 1310
+  },
+  "s-sim": {
+   "page": "floor",
+   "text": "Stage 3 · SIM BOUND (blue). Scan device, scan SIM barcode, first heartbeat confirms. Device is now 'ready · in stock'. M2M SIM pool shown.",
+   "w": 620,
+   "x": 2720,
+   "y": 1310
+  },
+  "s-simpool": {
+   "page": "floor",
+   "text": "SIM pool: upload the provider's Excel as-is (SentinelX 27 Nov 2026 sheet: Sr. No · Sim Number · IMSI · Operator · Customer → 200 Airtel + 100 Jio), or paste / scan ICCIDs. Rows are checked (20-digit, unique, not already in pool) before saving; Operator sets the sub-pool. Fit SIM takes from unused. Reorder level 100. Undo 30 s.",
+   "w": 620,
+   "x": 0,
+   "y": 5810
+  },
+  "s-staff": {
+   "page": "admin",
+   "text": "Staff users: 8 roles (Admin, Ops head, Ops–Assembly, Ops–QC, Ops–Support, Sales head, Sales scoped head, Sales field); IP-required flag per role; who may create whom.",
+   "w": 620,
+   "x": 0,
+   "y": -190
+  },
+  "s-stagenav": {
+   "page": "flow",
+   "text": "Shared Back / Next strip at the bottom of every desk screen, in the stage colour. Operators never hunt the sidebar: Receive → QC → SIM → SIM pool; Inventory → QR labels → Dispatch → Tenant devices → Tickets.",
+   "w": 620,
+   "x": 5060,
+   "y": 1310
+  },
+  "s-sup": {
+   "page": "floor",
+   "text": "Suppliers: factory / in-house assembly, contact, warranty months (12/24/36), models supplied. Picked on Receive.",
+   "w": 620,
+   "x": 1360,
+   "y": 4310
+  },
+  "s-tcreate": {
+   "page": "tenants",
+   "text": "Company → vertical → customer type → PORTAL TYPE (pharmacy chain / distributor / device only / lab device-only / full lab / cash-van / lockbox) → devices in use → defaults. Buttons fill the Apollo, Axis, Lab cases.",
+   "w": 620,
+   "x": 1360,
+   "y": -190
+  },
+  "s-tdet": {
+   "page": "tenants",
+   "text": "Tenant page: amber banner until the first admin exists. Setup shows portal type, devices in use, login methods, branding, data-push. Tabs: devices, passports, users, settings.",
+   "w": 620,
+   "x": 2720,
+   "y": -190
+  },
+  "s-tdev": {
+   "page": "tenants",
+   "text": "Tenant-wise view of every device's functionality (heartbeat, battery, temp sensor, GPS, lid/bag, SIM) with colour + word per cell. Working / Attention / Fallen out / Returning. Click a device → manage the fall-out: call site, raise to tenant admin, send a swap (= allocate from stock), recall, snooze, close. Every action = audit row + shows on the tenant's alert.",
+   "w": 620,
+   "x": 2720,
+   "y": 3110
+  },
+  "s-ten": {
+   "page": "tenants",
+   "text": "Tenant list with vertical · type, portal type, hosted on, users, devices by category, status. Amber row = created but no admin yet.",
+   "w": 620,
+   "x": 0,
+   "y": -190
+  },
+  "s-tickets": {
+   "page": "tenants",
+   "text": "Tenant raises or Support opens a ticket; the device and its last readings are attached. Actions: reply, fix remotely, send a swap, device return · recall (courier label, reason), escalate, resolve. A device never comes back without a ticket.",
+   "w": 620,
+   "x": 0,
+   "y": 6110
+  },
+  "s-topbar": {
+   "page": "flow",
+   "text": "Shared top bar on every desk screen: one box to scan or type anything (TRK ID, serial, SIM, passport code, tenant, mobile, invoice) → jumps to the right page. Bell = in-portal notifications (approvals, fall-outs, tickets, SIM batches).",
+   "w": 620,
+   "x": 4400,
+   "y": 1310
+  },
+  "s-trips": {
+   "page": "ops",
+   "text": "Trips / duties across tenants: open legs, by portal type (pharmacy journeys, cash-van duties, lockbox pickups). Read-only for staff except exceptions.",
+   "w": 620,
+   "x": 0,
+   "y": -190
+  },
+  "s-tusers": {
+   "page": "tenants",
+   "text": "Tenant users: staff ADMIN / Support may add, resend OTP, unlock; roles come from the tenant's templates. Seat count vs limit.",
+   "w": 620,
+   "x": 0,
+   "y": 1610
+  },
+  "t-adm": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "admin",
+   "text": "Admin",
+   "w": 240,
+   "x": 0,
+   "y": -420
+  },
+  "t-admin3": {
+   "kind": "title1",
+   "page": "admin",
+   "text": "Data link and money — per tenant",
+   "w": 240,
+   "x": 0,
+   "y": 2600
+  },
+  "t-floor1": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "floor",
+   "text": "Operator homes — one tile per job, stage colour, big targets",
+   "w": 240,
+   "x": 0,
+   "y": -420
+  },
+  "t-floor2": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "floor",
+   "text": "Devices in — stage 1 grey · stage 2 amber · stage 3 blue",
+   "w": 240,
+   "x": 0,
+   "y": 1080
+  },
+  "t-floor3": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "floor",
+   "text": "Stock · device page · stage 4 green = labelled and allocated",
+   "w": 240,
+   "x": 0,
+   "y": 2580
+  },
+  "t-floor4": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "floor",
+   "text": "Out the door · suppliers · faults",
+   "w": 240,
+   "x": 0,
+   "y": 4080
+  },
+  "t-floor5": {
+   "kind": "title1",
+   "page": "floor",
+   "text": "SIM pool — every SIM we hold, where it is, when to reorder",
+   "w": 240,
+   "x": 0,
+   "y": 5600
+  },
+  "t-flow": {
+   "kind": "title1",
+   "maxW": 4320,
+   "page": "flow",
+   "text": "Roles · login · the three homes that are not on the floor",
+   "w": 240,
+   "x": 0,
+   "y": 1080
+  },
+  "t-ops": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "ops",
+   "text": "Operations — across all tenants",
+   "w": 240,
+   "x": 0,
+   "y": -420
+  },
+  "t-phone": {
+   "kind": "title1",
+   "maxW": 3210,
+   "page": "phone",
+   "text": "Phone scan screens — the operator's phone on the floor (390 wide)",
+   "w": 240,
+   "x": 0,
+   "y": -420
+  },
+  "t-ten1": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "tenants",
+   "text": "Tenants — created here, portal type decided here",
+   "w": 240,
+   "x": 0,
+   "y": -420
+  },
+  "t-ten2": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "tenants",
+   "text": "Users · allocations · passports",
+   "w": 240,
+   "x": 0,
+   "y": 1380
+  },
+  "t-ten3": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "tenants",
+   "text": "Defaults a tenant inherits",
+   "w": 240,
+   "x": 0,
+   "y": 2880
+  },
+  "t-ten4": {
+   "kind": "title1",
+   "maxW": 2640,
+   "page": "tenants",
+   "text": "Public report template · suspend / offboard",
+   "w": 240,
+   "x": 0,
+   "y": 4380
+  },
+  "t-ten5": {
+   "kind": "title1",
+   "page": "tenants",
+   "text": "Support tickets — the only door to a device return / recall",
+   "w": 240,
+   "x": 0,
+   "y": 5900
+  },
+  "t-api": {
+   "x": 0,
+   "y": 2700,
+   "text": "Device ↔ portal — from the firmware handover (P3-20261201b, 1 Dec 2026)",
+   "kind": "title1",
+   "page": "flow"
+  },
+  "s-api1": {
+   "x": 0,
+   "y": 2910,
+   "w": 620,
+   "text": "IDENTITY · module_sn = hardware serial printed on the sticker (e.g. MPN26EJ080515060P), alphanumeric, not scannable. Typed or Excel-uploaded at the GRN. The device sends it in every message and uses it as its MQTT client ID. IMEI only in the provisioning POST.",
+   "fill": "yellow",
+   "page": "flow"
+  },
+  "s-api2": {
+   "x": 680,
+   "y": 2910,
+   "w": 620,
+   "text": "QC · power on → device publishes device/status → portal matches the GRN row. Readings: firmware_ver, battery (only valid while vbus=0), temp_c (humidity reads 0 — known), lat/lon + gnss_sats_max / gnss_cnr_max, tamper_state via extra device/poll. Pass → TRK ID + TRK QR sticker printed.",
+   "fill": "yellow",
+   "page": "flow"
+  },
+  "s-api3": {
+   "x": 1360,
+   "y": 2910,
+   "w": 620,
+   "text": "FIT SIM · bound only when device/status.sim_number == scanned ICCID. FALL-OUT · silent > 6 × poll_interval (min 6 h). Poll 10–3600 s, default 60. Device stores 30 records in an outage, replays 5 per cycle.",
+   "fill": "yellow",
+   "page": "flow"
+  },
+  "s-api4": {
+   "x": 2040,
+   "y": 2910,
+   "w": 620,
+   "text": "COMMANDS · status · configure (poll_interval as a string, tare, calibrate_grams, provisioning_url — no ack, confirm with status) · unlock (lockbox: ≤2 s pulse, 10 s cooldown, retries ≥14 s) · factory_reset · shutdown = IRREVERSIBLE, only the power button restarts → always behind an approval. Commands are at-most-once: resend after the next poll.",
+   "fill": "yellow",
+   "page": "flow"
+  },
+  "s-api5": {
+   "x": 2720,
+   "y": 2910,
+   "w": 620,
+   "text": "OTA · planned, refused today (QC flashes by cable). When live: package ≤200 KB, pre-signed URL ≥30 min, CBC cipher kept, device/ota/status RECEIVED → IN_PROGRESS → SUCCESS (after reboot) / FAILED + error code.",
+   "fill": "yellow",
+   "page": "flow"
+  },
+  "s-api6": {
+   "x": 3400,
+   "y": 2910,
+   "w": 620,
+   "text": "DECISION NEEDED (firmware §10) · every unit carries the same TLS client certificate → one recovered unit could unlock any other. Choose per-device certs via /devices/register, AWS IoT JIT provisioning, or certs at manufacture + per-unit topic policy + unlock audit trail. Before the lockbox ships.",
+   "fill": "pink",
+   "page": "flow"
+  },
+  "s-api7": {
+   "x": 4080,
+   "y": 2910,
+   "w": 620,
+   "text": "SERVER RULES · address every command by module_sn · de-dup on (module_sn, sequence), a drop in sequence = reset · store by timestamp not arrival · ≤4 queued / ≤1024 B · ignore battery while vbus=1 · lat/lon 0,0 = no fix · timestamp 0 = clock not set.",
+   "fill": "yellow",
+   "page": "flow"
   }
  },
  "order": [
@@ -564,507 +1144,31 @@
   "P-LabelCheck.dc.html",
   "P-Pack.dc.html"
  ],
- "notes": {
-  "t-flow": {
-   "x": 0,
-   "y": 1080,
-   "text": "Roles · login · the three homes that are not on the floor",
-   "kind": "title1",
-   "maxW": 4320,
-   "page": "flow"
+ "pages": [
+  {
+   "id": "flow",
+   "name": "0 · Read me, roles, login"
   },
-  "s-login": {
-   "x": 0,
-   "y": 1310,
-   "w": 620,
-   "text": "Staff login. Email + password or mobile OTP. Office roles (Admin, Ops head, QC, Assembly, Sales head) only from an allowed IP; Support and Sales field from anywhere. Lands on the home of the user's role.",
-   "fill": "yellow",
-   "page": "flow"
+  {
+   "id": "floor",
+   "name": "1 · Operator floor (devices in → out)"
   },
-  "s-hadmin": {
-   "x": 1360,
-   "y": 1310,
-   "w": 620,
-   "text": "Admin / Ops head home: the whole floor in one strip (stage counts in stage colours), approvals waiting, alerts, tenants needing attention. Full sidebar.",
-   "fill": "yellow",
-   "page": "flow"
+  {
+   "id": "tenants",
+   "name": "2 · Tenants & sale"
   },
-  "s-hsales": {
-   "x": 2720,
-   "y": 1310,
-   "w": 620,
-   "text": "Sales home: my tenants, open label-roll and device requests, allocations this month. Sales never touches devices on the floor.",
-   "fill": "yellow",
-   "page": "flow"
+  {
+   "id": "ops",
+   "name": "3 · Operations"
   },
-  "s-side": {
-   "x": 4080,
-   "y": 1310,
-   "w": 240,
-   "text": "One sidebar, role prop decides what shows. Operators get stage tiles, not a menu.",
-   "fill": "yellow",
-   "page": "flow"
+  {
+   "id": "admin",
+   "name": "4 · Admin"
   },
-  "t-floor1": {
-   "x": 0,
-   "y": -420,
-   "text": "Operator homes — one tile per job, stage colour, big targets",
-   "kind": "title1",
-   "maxW": 4000,
-   "page": "floor"
-  },
-  "s-hasm": {
-   "x": 0,
-   "y": -190,
-   "w": 620,
-   "text": "Assembly operator: three tiles only — Receive (grey), Fit SIM (blue), Pack & dispatch (green) — each with its queue count. Scan button always top-right. Nothing else in the menu.",
-   "fill": "yellow",
-   "page": "floor"
-  },
-  "s-hqc": {
-   "x": 1360,
-   "y": -190,
-   "w": 620,
-   "text": "QC operator: one tile — the QC bench queue (amber) — plus faults (red). Phone scan opens the checklist for the device on the bench.",
-   "fill": "yellow",
-   "page": "floor"
-  },
-  "s-hsup": {
-   "x": 2720,
-   "y": -190,
-   "w": 620,
-   "text": "Support: alerts, tenant users (OTP resend, unlock), label replacement requests, approvals it raised. No stock actions.",
-   "fill": "yellow",
-   "page": "floor"
-  },
-  "t-floor2": {
-   "x": 0,
-   "y": 1080,
-   "text": "Devices in — stage 1 grey · stage 2 amber · stage 3 blue",
-   "kind": "title1",
-   "maxW": 4000,
-   "page": "floor"
-  },
-  "s-recv": {
-   "x": 0,
-   "y": 1310,
-   "w": 620,
-   "text": "Stage 1 · RECEIVED (grey). Supplier + PO + model + serial/IMEI list (paste or CSV). Creates devices inactive · no TRK ID yet. Short count vs invoice is shown, partial receive allowed.",
-   "fill": "yellow",
-   "page": "floor"
-  },
-  "s-qc": {
-   "x": 1360,
-   "y": 1310,
-   "w": 620,
-   "text": "Stage 2 · QC (amber). Bench queue, checklist per model, firmware flash, pass → TRK ID is minted; fail → red, goes to Returns. Each check is a tap, not a form.",
-   "fill": "yellow",
-   "page": "floor"
-  },
-  "s-sim": {
-   "x": 2720,
-   "y": 1310,
-   "w": 620,
-   "text": "Stage 3 · SIM BOUND (blue). Scan device, scan SIM barcode, first heartbeat confirms. Device is now 'ready · in stock'. M2M SIM pool shown.",
-   "fill": "yellow",
-   "page": "floor"
-  },
-  "t-floor3": {
-   "x": 0,
-   "y": 2580,
-   "text": "Stock · device page · stage 4 green = labelled and allocated",
-   "kind": "title1",
-   "maxW": 4000,
-   "page": "floor"
-  },
-  "s-inv": {
-   "x": 0,
-   "y": 2810,
-   "w": 620,
-   "text": "Inventory: one row per device, stage pill in stage colour, filters are the stage chips. Counts by model × stage at the top.",
-   "fill": "yellow",
-   "page": "floor"
-  },
-  "s-dev": {
-   "x": 1360,
-   "y": 2810,
-   "w": 620,
-   "text": "Device page: lifecycle timeline in stage colours, identity (serial, IMEI, SIM, TRK), QR label state, tenant, last heartbeat, events. Staff actions: reprint (approval), recall, mark faulty.",
-   "fill": "yellow",
-   "page": "floor"
-  },
-  "s-qr": {
-   "x": 2720,
-   "y": 2810,
-   "w": 620,
-   "text": "Stage 4 · LABELLED = ALLOCATED (green). One flow: tenant → device type + qty → print device QRs (that is the allocation) → passport QR qty + size → print here or tenant prints. No sale type, no cartons here.",
-   "fill": "yellow",
-   "page": "floor"
-  },
-  "t-floor4": {
-   "x": 0,
-   "y": 4080,
-   "text": "Out the door · suppliers · faults",
-   "kind": "title1",
-   "maxW": 4000,
-   "page": "floor"
-  },
-  "s-disp": {
-   "x": 0,
-   "y": 4310,
-   "w": 620,
-   "text": "Stage 5 · DISPATCHED. Pack allocated devices into cartons (phone scan), delivery note, courier AWB. Tenant sees 'sent · GRN pending' by category until its ops does the GRN.",
-   "fill": "yellow",
-   "page": "floor"
-  },
-  "s-sup": {
-   "x": 1360,
-   "y": 4310,
-   "w": 620,
-   "text": "Suppliers: factory / in-house assembly, contact, warranty months (12/24/36), models supplied. Picked on Receive.",
-   "fill": "yellow",
-   "page": "floor"
-  },
-  "s-ret": {
-   "x": 2720,
-   "y": 4310,
-   "w": 620,
-   "text": "Faulty & returned (red): QC fails, field returns, recalls. Repair → back to QC queue; scrap → wiped, label voided. Phase-2 label replacement lives here.",
-   "fill": "yellow",
-   "page": "floor"
-  },
-  "t-ten1": {
-   "x": 0,
-   "y": -420,
-   "text": "Tenants — created here, portal type decided here",
-   "kind": "title1",
-   "maxW": 4000,
-   "page": "tenants"
-  },
-  "s-ten": {
-   "x": 0,
-   "y": -190,
-   "w": 620,
-   "text": "Tenant list with vertical · type, portal type, hosted on, users, devices by category, status. Amber row = created but no admin yet.",
-   "fill": "yellow",
-   "page": "tenants"
-  },
-  "s-tcreate": {
-   "x": 1360,
-   "y": -190,
-   "w": 620,
-   "text": "Company → vertical → customer type → PORTAL TYPE (pharmacy chain / distributor / device only / lab device-only / full lab / cash-van / lockbox) → devices in use → defaults. Buttons fill the Apollo, Axis, Lab cases.",
-   "fill": "yellow",
-   "page": "tenants"
-  },
-  "s-tdet": {
-   "x": 2720,
-   "y": -190,
-   "w": 620,
-   "text": "Tenant page: amber banner until the first admin exists. Setup shows portal type, devices in use, login methods, branding, data-push. Tabs: devices, passports, users, settings.",
-   "fill": "yellow",
-   "page": "tenants"
-  },
-  "t-ten2": {
-   "x": 0,
-   "y": 1380,
-   "text": "Users · allocations · passports",
-   "kind": "title1",
-   "maxW": 4000,
-   "page": "tenants"
-  },
-  "s-tusers": {
-   "x": 0,
-   "y": 1610,
-   "w": 620,
-   "text": "Tenant users: staff ADMIN / Support may add, resend OTP, unlock; roles come from the tenant's templates. Seat count vs limit.",
-   "fill": "yellow",
-   "page": "tenants"
-  },
-  "s-alloc": {
-   "x": 1360,
-   "y": 1610,
-   "w": 620,
-   "text": "Allocations record: what QR labels wrote. Allocate by specific TRK IDs here when needed. De-allocate needs a reason.",
-   "fill": "yellow",
-   "page": "tenants"
-  },
-  "s-pass": {
-   "x": 2720,
-   "y": 1610,
-   "w": 620,
-   "text": "Passport QRs: books per tenant, who printed, label sizes; label-roll orders from tenant portals land here as an order to fulfil (print here + courier) or confirm (tenant prints).",
-   "fill": "yellow",
-   "page": "tenants"
-  },
-  "t-ten3": {
-   "x": 0,
-   "y": 2880,
-   "text": "Defaults a tenant inherits",
-   "kind": "title1",
-   "maxW": 4000,
-   "page": "tenants"
-  },
-  "s-prof": {
-   "x": 0,
-   "y": 3110,
-   "w": 620,
-   "text": "Temperature profiles are product-wise and dynamic (2–8, −20, ambient…). A tenant gets a default; the pharmacy chain picks per product at bind.",
-   "fill": "yellow",
-   "page": "tenants"
-  },
-  "s-jour": {
-   "x": 1360,
-   "y": 3110,
-   "w": 620,
-   "text": "Journey templates per portal type: DC→store→customer, depot→pharmacy, home→lab, lab→lab, duty/run, custody. Chains are dynamic; carton legs inherited.",
-   "fill": "yellow",
-   "page": "tenants"
-  },
-  "t-ops": {
-   "x": 0,
-   "y": -420,
-   "text": "Operations — across all tenants",
-   "kind": "title1",
-   "maxW": 4000,
-   "page": "ops"
-  },
-  "s-trips": {
-   "x": 0,
-   "y": -190,
-   "w": 620,
-   "text": "Trips / duties across tenants: open legs, by portal type (pharmacy journeys, cash-van duties, lockbox pickups). Read-only for staff except exceptions.",
-   "fill": "yellow",
-   "page": "ops"
-  },
-  "s-alerts": {
-   "x": 1360,
-   "y": -190,
-   "w": 620,
-   "text": "Alerts: excursion, silent device, low battery, Lite not returned, tamper. Colour = severity word. Assign to Support, close with a note.",
-   "fill": "yellow",
-   "page": "ops"
-  },
-  "s-appr": {
-   "x": 2720,
-   "y": -190,
-   "w": 620,
-   "text": "Two-person rule: tenant create/change, contract change, allocation above 50, passport batch above 10,000, label reprint, BFSI actions. Maker sees pending, checker approves with a reason.",
-   "fill": "yellow",
-   "page": "ops"
-  },
-  "t-adm": {
-   "x": 0,
-   "y": -420,
-   "text": "Admin",
-   "kind": "title1",
-   "maxW": 4000,
-   "page": "admin"
-  },
-  "s-staff": {
-   "x": 0,
-   "y": -190,
-   "w": 620,
-   "text": "Staff users: 8 roles (Admin, Ops head, Ops–Assembly, Ops–QC, Ops–Support, Sales head, Sales scoped head, Sales field); IP-required flag per role; who may create whom.",
-   "fill": "yellow",
-   "page": "admin"
-  },
-  "s-rep": {
-   "x": 0,
-   "y": 4610,
-   "w": 620,
-   "text": "What a scan shows, per tenant: header/logo/accent, languages, which fields, scan behaviour. Fixed forever: the six states, anonymised chain, Powered by Track0tic™. Never remarks, prices, staff names.",
-   "fill": "yellow",
-   "page": "tenants"
-  },
-  "s-audit": {
-   "x": 2720,
-   "y": -190,
-   "w": 620,
-   "text": "Audit log: every write, including PRINT of a label and every approval, with who/when/reason. Filter by tenant, device, user.",
-   "fill": "yellow",
-   "page": "admin"
-  },
-  "s-ref": {
-   "x": 0,
-   "y": 1310,
-   "w": 620,
-   "text": "Reference data: device types (HUB, Pro, Lite, Lockbox, Tracker), verticals, customer types, portal types, label sizes, SIM providers, warranty terms, approval thresholds.",
-   "fill": "yellow",
-   "page": "admin"
-  },
-  "t-phone": {
-   "x": 0,
-   "y": -420,
-   "text": "Phone scan screens — the operator's phone on the floor (390 wide)",
-   "kind": "title1",
-   "maxW": 3210,
-   "page": "phone"
-  },
-  "s-plog": {
-   "x": 0,
-   "y": -190,
-   "w": 390,
-   "text": "Mobile OTP login. Role decides the home.",
-   "fill": "yellow",
-   "page": "phone"
-  },
-  "s-phome": {
-   "x": 470,
-   "y": -190,
-   "w": 390,
-   "text": "Big Scan button; the three stage tiles with counts.",
-   "fill": "yellow",
-   "page": "phone"
-  },
-  "s-pscan": {
-   "x": 940,
-   "y": -190,
-   "w": 390,
-   "text": "Camera. Device QR, SIM barcode, or carton QR — the app knows which.",
-   "fill": "yellow",
-   "page": "phone"
-  },
-  "s-pqc": {
-   "x": 1410,
-   "y": -190,
-   "w": 390,
-   "text": "Checklist per model, one tap per check. Pass mints the TRK ID.",
-   "fill": "yellow",
-   "page": "phone"
-  },
-  "s-psim": {
-   "x": 1880,
-   "y": -190,
-   "w": 390,
-   "text": "Scan device → scan SIM → wait for heartbeat → bound (blue).",
-   "fill": "yellow",
-   "page": "phone"
-  },
-  "s-plabel": {
-   "x": 2350,
-   "y": -190,
-   "w": 390,
-   "text": "After printing: scan the sticker; it must open this page = pass.",
-   "fill": "yellow",
-   "page": "phone"
-  },
-  "s-ppack": {
-   "x": 2820,
-   "y": -190,
-   "w": 390,
-   "text": "Scan devices into a carton for the tenant; count matches the delivery note.",
-   "fill": "yellow",
-   "page": "phone"
-  },
-  "s-tdev": {
-   "x": 2720,
-   "y": 3110,
-   "w": 620,
-   "text": "Tenant-wise view of every device's functionality (heartbeat, battery, temp sensor, GPS, lid/bag, SIM) with colour + word per cell. Working / Attention / Fallen out / Returning. Click a device → manage the fall-out: call site, raise to tenant admin, send a swap (= allocate from stock), recall, snooze, close. Every action = audit row + shows on the tenant's alert.",
-   "fill": "yellow",
-   "page": "tenants"
-  },
-  "s-fw": {
-   "x": 1360,
-   "y": 1310,
-   "w": 620,
-   "text": "Firmware: one approved build per model (what QC flashes) + OTA rollouts to a tenant / site / device, staged 10 → 50 → all, only when idle, auto-rollback if no heartbeat in 10 min. Tenant rollouts → Approvals; BFSI told 24 h before.",
-   "fill": "yellow",
-   "page": "admin"
-  },
-  "s-cal": {
-   "x": 2720,
-   "y": 1310,
-   "w": 620,
-   "text": "Calibration certificate per device: 3 points vs a NABL reference, deviation, valid 12 months. Issued at QC automatically, re-issued after repair. Tenant downloads from its portal; public report quotes the number; overdue → swap offered.",
-   "fill": "yellow",
-   "page": "admin"
-  },
-  "t-ten4": {
-   "x": 0,
-   "y": 4380,
-   "text": "Public report template · suspend / offboard",
-   "kind": "title1",
-   "maxW": 2640,
-   "page": "tenants"
-  },
-  "s-off": {
-   "x": 1360,
-   "y": 4610,
-   "w": 620,
-   "text": "Five steps, each with a reason + Approvals: 1 grace/reminder → 2 read-only → 3 suspended → 4 devices recalled → 5 closed. Payment overdue is the usual reason. Reversible until step 5; public report pages keep working; data retained 7 y / 5 y.",
-   "fill": "yellow",
-   "page": "tenants"
-  },
-  "s-topbar": {
-   "x": 4400,
-   "y": 1310,
-   "w": 620,
-   "text": "Shared top bar on every desk screen: one box to scan or type anything (TRK ID, serial, SIM, passport code, tenant, mobile, invoice) → jumps to the right page. Bell = in-portal notifications (approvals, fall-outs, tickets, SIM batches).",
-   "fill": "yellow",
-   "page": "flow"
-  },
-  "s-stagenav": {
-   "x": 5060,
-   "y": 1310,
-   "w": 620,
-   "text": "Shared Back / Next strip at the bottom of every desk screen, in the stage colour. Operators never hunt the sidebar: Receive → QC → SIM → SIM pool; Inventory → QR labels → Dispatch → Tenant devices → Tickets.",
-   "fill": "yellow",
-   "page": "flow"
-  },
-  "t-floor5": {
-   "x": 0,
-   "y": 5600,
-   "text": "SIM pool — every SIM we hold, where it is, when to reorder",
-   "kind": "title1",
-   "page": "floor"
-  },
-  "s-simpool": {
-   "x": 0,
-   "y": 5810,
-   "w": 620,
-   "text": "SIM pool: upload the provider's Excel as-is (SentinelX 27 Nov 2026 sheet: Sr. No · Sim Number · IMSI · Operator · Customer → 200 Airtel + 100 Jio), or paste / scan ICCIDs. Rows are checked (20-digit, unique, not already in pool) before saving; Operator sets the sub-pool. Fit SIM takes from unused. Reorder level 100. Undo 30 s.",
-   "fill": "yellow",
-   "page": "floor"
-  },
-  "t-ten5": {
-   "x": 0,
-   "y": 5900,
-   "text": "Support tickets — the only door to a device return / recall",
-   "kind": "title1",
-   "page": "tenants"
-  },
-  "s-tickets": {
-   "x": 0,
-   "y": 6110,
-   "w": 620,
-   "text": "Tenant raises or Support opens a ticket; the device and its last readings are attached. Actions: reply, fix remotely, send a swap, device return · recall (courier label, reason), escalate, resolve. A device never comes back without a ticket.",
-   "fill": "yellow",
-   "page": "tenants"
-  },
-  "t-admin3": {
-   "x": 0,
-   "y": 2600,
-   "text": "Data link and money — per tenant",
-   "kind": "title1",
-   "page": "admin"
-  },
-  "s-datalink": {
-   "x": 0,
-   "y": 2810,
-   "w": 620,
-   "text": "API keys & data link: one webhook URL per tenant, which events to push (heartbeat, excursion, lid, GRN…), send a test event, rotate / revoke keys, delivery log with retries. Lab \"device plan\" tenants have data push off by default.",
-   "fill": "yellow",
-   "page": "admin"
-  },
-  "s-billing": {
-   "x": 1360,
-   "y": 2810,
-   "w": 620,
-   "text": "Contract & billing: plan, seats, SMS/data quota, invoices. Mark paid stops a payment-issue offboarding; Undo 30 s. Prices are placeholders [AMOUNT] until Abinash fills the rate card.",
-   "fill": "yellow",
-   "page": "admin"
+  {
+   "id": "phone",
+   "name": "5 · Phone scan screens"
   }
- }
+ ],
+ "title": "Track0tic Portal — Wireframes v2"
 }
