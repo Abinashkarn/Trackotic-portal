@@ -25,7 +25,7 @@
   </div>
   <div style="display:flex;flex-direction:column;gap:8px">
     <div style="font-size:13px;color:#a3adbf;text-align:center">{{t.cant}}</div>
-    <div style="display:flex;gap:8px"><input type="text" placeholder="TRK-PRO-… or serial" style="flex:1 1 auto;height:56px;border:1px solid #6b7a90;border-radius:8px;padding:0 14px;font-size:18px;font-family:'IBM Plex Mono',monospace;background:#0f172a;color:#ffffff"><a href="P-QC.dc.html" style="display:inline-flex;align-items:center;justify-content:center;min-width:80px;min-height:56px;border-radius:8px;background:#3b6cf0;color:#ffffff;font-size:16px;font-weight:600">{{t.go}}</a></div>
+    <div style="display:flex;gap:8px"><input type="text" placeholder="TRK-PRO-…, IMEI or serial" style="flex:1 1 auto;height:56px;border:1px solid #6b7a90;border-radius:8px;padding:0 14px;font-size:18px;font-family:'IBM Plex Mono',monospace;background:#0f172a;color:#ffffff"><a href="P-QC.dc.html" style="display:inline-flex;align-items:center;justify-content:center;min-width:80px;min-height:56px;border-radius:8px;background:#3b6cf0;color:#ffffff;font-size:16px;font-weight:600">{{t.go}}</a></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px;font-size:13px;text-align:center;color:#a3adbf">
     <div style="padding:10px 6px;border-radius:8px;background:#172036"><div style="color:#ffffff;font-weight:600">{{t.d1}}</div>{{t.d1s}}</div>
@@ -41,7 +41,7 @@ class Component extends DCLogic { renderVals() {
     const L = (en, h) => hi ? h : en;
     const langBtn = hi ? 'English' : 'हिंदी';
     const toggleLang = () => { const v = !hi; try { localStorage.setItem('t0lang', v ? 'hi' : 'en'); } catch (e) {} this.setState({ langSet: v }); };
-    return { langBtn, toggleLang, t: { title: L('Scan','स्कैन'), back: L('‹ Back','‹ वापस'), point: L('Point at the device QR, the SIM barcode or a carton QR.','डिवाइस QR, SIM बारकोड या कार्टन QR पर कैमरा रखें।'), knows: L('The app knows which one it is.','ऐप खुद पहचान लेगा कि कौन सा है।'), cant: L("Can't scan? Type the code",'स्कैन नहीं हो रहा? कोड टाइप करें'), go: L('Go','जाएँ'), d1: L('Device QR','डिवाइस QR'), d1s: L('opens its page: QC, SIM, label test, pack','उसका पेज खुलेगा: QC, SIM, लेबल जाँच, पैक'), d2: L('SIM barcode','SIM बारकोड'), d2s: L('only inside Fit SIM, step B','सिर्फ़ SIM लगाएँ, स्टेप B में'), d3: L('Carton QR','कार्टन QR'), d3s: L('opens the carton for packing','पैकिंग के लिए कार्टन खुलेगा') } }; } }
+    return { langBtn, toggleLang, t: { title: L('Scan','स्कैन'), back: L('‹ Back','‹ वापस'), point: L('Point at the device QR — or the factory IMEI barcode on a new unit — the SIM barcode or a carton QR.','डिवाइस QR — नए यूनिट पर फ़ैक्ट्री IMEI बारकोड — SIM बारकोड या कार्टन QR पर कैमरा रखें।'), knows: L('The app knows which one it is.','ऐप खुद पहचान लेगा कि कौन सा है।'), cant: L("Can't scan? Type the code",'स्कैन नहीं हो रहा? कोड टाइप करें'), go: L('Go','जाएँ'), d1: L('Device QR','डिवाइस QR'), d1s: L('or factory IMEI barcode before our label · opens its page: QC, SIM, label test, pack','या लेबल से पहले फ़ैक्ट्री IMEI बारकोड · उसका पेज खुलेगा: QC, SIM, लेबल जाँच, पैक'), d2: L('SIM barcode','SIM बारकोड'), d2s: L('only inside Fit SIM, step B','सिर्फ़ SIM लगाएँ, स्टेप B में'), d3: L('Carton QR','कार्टन QR'), d3s: L('opens the carton for packing','पैकिंग के लिए कार्टन खुलेगा') } }; } }
 </script>
 </body>
 </html>
