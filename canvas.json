@@ -411,6 +411,45 @@
    "title": "Tenant devices · functionality, alerts, fall-outs",
    "expand": "fill",
    "is_interactive": true
+  },
+  "Firmware.dc.html": {
+   "x": 1360,
+   "y": 1500,
+   "w": 1280,
+   "h": 900,
+   "page": "admin",
+   "title": "Firmware · approved builds, OTA rollouts",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Calibration.dc.html": {
+   "x": 2720,
+   "y": 1500,
+   "w": 1280,
+   "h": 900,
+   "page": "admin",
+   "title": "Calibration certificates",
+   "expand": "fill"
+  },
+  "ReportTemplate.dc.html": {
+   "x": 0,
+   "y": 4800,
+   "w": 1280,
+   "h": 900,
+   "page": "tenants",
+   "title": "Public report template per tenant",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Offboarding.dc.html": {
+   "x": 1360,
+   "y": 4800,
+   "w": 1280,
+   "h": 900,
+   "page": "tenants",
+   "title": "Suspend / offboard a tenant",
+   "expand": "fill",
+   "is_interactive": true
   }
  },
  "order": [
@@ -440,6 +479,8 @@
   "Profiles.dc.html",
   "Journeys.dc.html",
   "TenantDevices.dc.html",
+  "ReportTemplate.dc.html",
+  "Offboarding.dc.html",
   "Trips.dc.html",
   "Alerts.dc.html",
   "Approvals.dc.html",
@@ -447,6 +488,8 @@
   "Reports.dc.html",
   "AuditLog.dc.html",
   "RefData.dc.html",
+  "Firmware.dc.html",
+  "Calibration.dc.html",
   "P-Login.dc.html",
   "P-Home.dc.html",
   "P-Scan.dc.html",
@@ -761,12 +804,12 @@
    "page": "admin"
   },
   "s-rep": {
-   "x": 1360,
-   "y": -190,
+   "x": 0,
+   "y": 4610,
    "w": 620,
-   "text": "Reports: stock by stage, devices per tenant, passports issued/used, SLA of the floor (days from receive to dispatch), alerts per tenant. Excel / CSV / PDF.",
+   "text": "What a scan shows, per tenant: header/logo/accent, languages, which fields, scan behaviour. Fixed forever: the six states, anonymised chain, Powered by Track0tic™. Never remarks, prices, staff names.",
    "fill": "yellow",
-   "page": "admin"
+   "page": "tenants"
   },
   "s-audit": {
    "x": 2720,
@@ -853,6 +896,38 @@
    "y": 3110,
    "w": 620,
    "text": "Tenant-wise view of every device's functionality (heartbeat, battery, temp sensor, GPS, lid/bag, SIM) with colour + word per cell. Working / Attention / Fallen out / Returning. Click a device → manage the fall-out: call site, raise to tenant admin, send a swap (= allocate from stock), recall, snooze, close. Every action = audit row + shows on the tenant's alert.",
+   "fill": "yellow",
+   "page": "tenants"
+  },
+  "s-fw": {
+   "x": 1360,
+   "y": 1310,
+   "w": 620,
+   "text": "Firmware: one approved build per model (what QC flashes) + OTA rollouts to a tenant / site / device, staged 10 → 50 → all, only when idle, auto-rollback if no heartbeat in 10 min. Tenant rollouts → Approvals; BFSI told 24 h before.",
+   "fill": "yellow",
+   "page": "admin"
+  },
+  "s-cal": {
+   "x": 2720,
+   "y": 1310,
+   "w": 620,
+   "text": "Calibration certificate per device: 3 points vs a NABL reference, deviation, valid 12 months. Issued at QC automatically, re-issued after repair. Tenant downloads from its portal; public report quotes the number; overdue → swap offered.",
+   "fill": "yellow",
+   "page": "admin"
+  },
+  "t-ten4": {
+   "x": 0,
+   "y": 4380,
+   "text": "Public report template · suspend / offboard",
+   "kind": "title1",
+   "maxW": 2640,
+   "page": "tenants"
+  },
+  "s-off": {
+   "x": 1360,
+   "y": 4610,
+   "w": 620,
+   "text": "Five steps, each with a reason + Approvals: 1 grace/reminder → 2 read-only → 3 suspended → 4 devices recalled → 5 closed. Payment overdue is the usual reason. Reversible until step 5; public report pages keep working; data retained 7 y / 5 y.",
    "fill": "yellow",
    "page": "tenants"
   }

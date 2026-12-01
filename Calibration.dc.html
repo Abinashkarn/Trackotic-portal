@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Track0tic portal — calibration certificates</title>
+<script src="./support.js?v=6"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>body{margin:0}a{color:#1a43b8}a:hover{color:#0f2f8a}table{border-collapse:collapse}button,input,select{font-family:inherit}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
+  <dc-import name="Sidebar" role="qc" active="calib" hint-size="240px,900px"></dc-import>
+  <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
+      <div><div style="font-size:13px;color:#4b5565">1 · Devices</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Calibration certificates · temperature sensors</h1></div>
+      <div style="display:flex;gap:8px"><select style="height:40px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:14px;background:#ffffff;color:#0f172a"><option>All tenants</option><option>Test Lab</option><option>Demo Diagnostics</option><option>Apollo Pharmacy</option><option>Adroit Agencies</option></select><a href="P-Scan.dc.html" style="display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;background:#1d4ed8;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none">Calibrate a device (scan)</a></div>
+    </div>
+    <div style="padding:12px 14px;border-radius:12px;background:#e8eefc;border:1px solid #c7d4fb;font-size:13px;line-height:19px;color:#1e3a8a">Labs (NABL) and pharma QA ask for a <strong>calibration certificate per device</strong>: the sensor checked against a reference thermometer at 3 points, with the deviation and the next due date. Track0tic issues the certificate at QC (stage 2) and again every <strong>12 months</strong> or after a repair. The tenant downloads the PDF from its own portal (Device plan → Calibration); the public report quotes the certificate number. Due-soon and overdue devices show on the tenant's device cards and here.</div>
+
+    <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px">
+      <div style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:12px"><div style="font-size:12px;color:#4b5565">Devices with a valid certificate</div><div style="font-size:24px;font-weight:600">1,004</div><div style="font-size:12px;color:#4b5565">of 1,012 in the field</div></div>
+      <div style="background:#fef3e2;border:1px solid #f0c48a;border-radius:12px;padding:12px"><div style="font-size:12px;font-weight:600;color:#92400e">DUE IN 30 DAYS</div><div style="font-size:24px;font-weight:600">6</div><div style="font-size:12px;color:#92400e">Adroit 4 · Test Lab 2</div></div>
+      <div style="background:#fdecec;border:1px solid #f3b4b4;border-radius:12px;padding:12px"><div style="font-size:12px;font-weight:600;color:#a61b1b">OVERDUE</div><div style="font-size:24px;font-weight:600">2</div><div style="font-size:12px;color:#a61b1b">Adroit · TRK-PRO-900003, 900007</div></div>
+      <div style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:12px"><div style="font-size:12px;color:#4b5565">Reference thermometer</div><div style="font-size:16px;font-weight:600">Fluke 1523 · SN 4471</div><div style="font-size:12px;color:#4b5565">NABL cert valid to 14 Mar 2027</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0, 1.3fr) minmax(0, 1fr);gap:16px;align-items:start">
+      <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
+        <div style="padding:12px 16px;border-bottom:1px solid #e2e6ed;font-size:16px;font-weight:600">Certificates · due first</div>
+        <div style="overflow-x:auto">
+        <table style="width:100%;font-size:13px;min-width:720px">
+          <thead><tr style="text-align:left;color:#4b5565;font-size:12px"><th style="padding:8px 16px;font-weight:500">Device</th><th style="padding:8px 6px;font-weight:500">Tenant · where</th><th style="padding:8px 6px;font-weight:500">Certificate</th><th style="padding:8px 6px;font-weight:500">Max deviation</th><th style="padding:8px 6px;font-weight:500">Due</th><th style="padding:8px 16px;font-weight:500;text-align:right">State</th></tr></thead>
+          <tbody>
+            <tr style="border-top:1px solid #e2e6ed;background:#fdecec"><td style="padding:9px 16px;font-family:'IBM Plex Mono',monospace;font-weight:600">TRK-PRO-900003</td><td style="padding:9px 6px">Adroit · Okhla depot</td><td style="padding:9px 6px;font-family:'IBM Plex Mono',monospace">CAL-2025-0188</td><td style="padding:9px 6px">+0.3 °C</td><td style="padding:9px 6px;color:#a61b1b;font-weight:600">18 Nov 2026</td><td style="padding:9px 16px;text-align:right"><span style="padding:2px 8px;border-radius:9999px;background:#b91c1c;color:#ffffff;font-size:12px;font-weight:600">overdue 13 d</span></td></tr>
+            <tr style="border-top:1px solid #e2e6ed;background:#fef3e2"><td style="padding:9px 16px;font-family:'IBM Plex Mono',monospace;font-weight:600">TL-P4</td><td style="padding:9px 6px">Test Lab · pickup bag</td><td style="padding:9px 6px;font-family:'IBM Plex Mono',monospace">CAL-2025-0241</td><td style="padding:9px 6px">−0.2 °C</td><td style="padding:9px 6px;color:#92400e;font-weight:600">20 Dec 2026</td><td style="padding:9px 16px;text-align:right"><span style="padding:2px 8px;border-radius:9999px;background:#fef3e2;color:#92400e;font-size:12px;font-weight:600;border:1px solid #f0c48a">due 19 d · swap offered</span></td></tr>
+            <tr style="border-top:1px solid #e2e6ed"><td style="padding:9px 16px;font-family:'IBM Plex Mono',monospace;font-weight:600">11207A</td><td style="padding:9px 6px">Apollo · store 11207 fridge</td><td style="padding:9px 6px;font-family:'IBM Plex Mono',monospace">CAL-2026-0412</td><td style="padding:9px 6px">+0.1 °C</td><td style="padding:9px 6px">17 Nov 2027</td><td style="padding:9px 16px;text-align:right"><span style="padding:2px 8px;border-radius:9999px;background:#e6f6ef;color:#047857;font-size:12px;font-weight:600">valid</span></td></tr>
+            <tr style="border-top:1px solid #e2e6ed"><td style="padding:9px 16px;font-family:'IBM Plex Mono',monospace;font-weight:600">TRK-PRO-900402</td><td style="padding:9px 6px">in stock · 3 ready</td><td style="padding:9px 6px;font-family:'IBM Plex Mono',monospace">CAL-2026-0458</td><td style="padding:9px 6px">+0.2 °C</td><td style="padding:9px 6px">26 Nov 2027</td><td style="padding:9px 16px;text-align:right"><span style="padding:2px 8px;border-radius:9999px;background:#e6f6ef;color:#047857;font-size:12px;font-weight:600">issued at QC</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div style="padding:10px 16px;border-top:1px solid #e2e6ed;font-size:12px;color:#4b5565">Overdue in the field: the device keeps working, the public report shows "calibration overdue" on that leg, and a swap is offered to the tenant (Tenant devices → Send a swap). Recalibration on return goes through QC.</div>
+      </section>
+
+      <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px">
+        <h2 style="margin:0;font-size:16px;font-weight:600">Certificate · CAL-2026-0458</h2>
+        <div style="border:1px dashed #7a8696;border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:13px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;font-weight:600">Track<span style="color:#ff5a66">0</span>tic<sup style="font-size:0.6em">TM</sup> · Calibration certificate</span><span style="font-family:'IBM Plex Mono',monospace">CAL-2026-0458</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#4b5565">Device</span><span style="font-family:'IBM Plex Mono',monospace">TRK-PRO-900402 · Pro · SN 867530041122331</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#4b5565">Reference</span><span>Fluke 1523 · SN 4471 · NABL to 14 Mar 2027</span></div>
+          <table style="width:100%;font-size:12px"><thead><tr style="color:#4b5565;text-align:left"><th style="padding:4px 0;font-weight:500">Point</th><th style="padding:4px;font-weight:500">Reference</th><th style="padding:4px;font-weight:500">Device</th><th style="padding:4px 0;font-weight:500;text-align:right">Deviation</th></tr></thead><tbody>
+            <tr style="border-top:1px solid #e2e6ed"><td style="padding:4px 0">Low</td><td style="padding:4px">2.0 °C</td><td style="padding:4px">2.2 °C</td><td style="padding:4px 0;text-align:right">+0.2</td></tr>
+            <tr style="border-top:1px solid #e2e6ed"><td style="padding:4px 0">Mid</td><td style="padding:4px">8.0 °C</td><td style="padding:4px">8.1 °C</td><td style="padding:4px 0;text-align:right">+0.1</td></tr>
+            <tr style="border-top:1px solid #e2e6ed"><td style="padding:4px 0">High</td><td style="padding:4px">25.0 °C</td><td style="padding:4px">25.1 °C</td><td style="padding:4px 0;text-align:right">+0.1</td></tr></tbody></table>
+          <div style="display:flex;justify-content:space-between"><span style="color:#4b5565">Result</span><span style="color:#047857;font-weight:600">PASS · within ±0.5 °C</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#4b5565">Calibrated by · date</span><span>Meena T · 26 Nov 2026 · bench 2</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#4b5565">Valid until</span><span style="font-weight:600">26 Nov 2027</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#4b5565">Verify</span><span style="width:36px;height:36px;background:repeating-conic-gradient(#0f172a 0 25%, #ffffff 0 50%) 0 0 / 6px 6px" role="img" aria-label="QR to verify certificate"></span></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#1d4ed8;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer">Download PDF</button><button style="min-height:40px;padding:0 14px;border:1px solid #7a8696;border-radius:8px;background:#ffffff;font-size:13px;font-weight:500;cursor:pointer;color:#0f172a">Send to tenant</button><button style="min-height:40px;padding:0 14px;border:1px solid #7a8696;border-radius:8px;background:#ffffff;font-size:13px;font-weight:500;cursor:pointer;color:#0f172a">Recalibrate (QC)</button></div>
+        <div style="font-size:12px;color:#4b5565;line-height:18px">Points and tolerance per device type live in Reference data (Pro / HUB / Lite: 3 points, ±0.5 °C; frozen profile devices add −20 °C). The QC checklist's "temperature vs reference" step writes this certificate automatically.</div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

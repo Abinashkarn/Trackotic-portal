@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Track0tic portal — public report template per tenant</title>
+<script src="./support.js?v=6"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>body{margin:0}a{color:#1a43b8}a:hover{color:#0f2f8a}table{border-collapse:collapse}button,input,select{font-family:inherit}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
+  <dc-import name="Sidebar" role="admin" active="report" hint-size="240px,900px"></dc-import>
+  <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
+      <div><div style="font-size:13px;color:#4b5565">2 · Tenants</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Public report template · what a scan shows</h1></div>
+      <select onChange="{{setTenant}}" style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:14px;background:#ffffff;color:#0f172a"><option value="apollo">Apollo Pharmacy · pharmacy chain</option><option value="adroit">Adroit Agencies · distributor</option><option value="testlab">Test Lab · lab device plan</option></select>
+    </div>
+    <div style="padding:12px 14px;border-radius:12px;background:#e8eefc;border:1px solid #c7d4fb;font-size:13px;line-height:19px;color:#1e3a8a">The page a doctor, patient, auditor or lab receives when they scan a passport QR. Served by Track0tic, branded for the tenant. Fixed and never switchable: the six states (COMPLIANT · NOT COMPLIANT leg n · COMPLIANT WHERE MONITORED · JOURNEY IN PROGRESS with generation time · NOT YET IN A JOURNEY · VOIDED), the whole chain anonymised, and <strong>Powered by Track<span style="color:#ff5a66">0</span>tic<sup style="font-size:0.7em">TM</sup></strong>. Everything else below is per tenant.</div>
+
+    <div style="display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);gap:16px;align-items:start">
+      <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-size:16px;font-weight:600">Settings · {{t.name}}</h2>
+        <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Header · left<input type="text" value="{{t.header}}" style="height:40px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:13px;color:#0f172a"></label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Header · right<select style="height:40px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:13px;background:#ffffff;color:#0f172a"><option>The passport QR</option><option>Nothing</option></select></label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Logo<div style="display:flex;gap:8px;align-items:center;height:40px"><span style="width:40px;height:40px;border:1px dashed #7a8696;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#4b5565">logo</span><button style="min-height:34px;padding:0 10px;border:1px solid #7a8696;border-radius:8px;background:#ffffff;font-size:12px;cursor:pointer;color:#0f172a">Replace</button></div></label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Accent colour<div style="display:flex;gap:6px;align-items:center;height:40px"><span style="width:28px;height:28px;border-radius:6px;background:{{t.accent}};border:1px solid #e2e6ed"></span><input type="text" value="{{t.accent}}" style="width:110px;height:40px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:13px;font-family:'IBM Plex Mono',monospace;color:#0f172a"></div></label>
+        </div>
+        <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:#4b5565">LANGUAGES</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{t.langs}}" as="l" hint-placeholder-count="3"><span style="padding:6px 12px;border-radius:9999px;border:1px solid {{l.border}};background:{{l.bg}};color:{{l.fg}};font-size:13px;font-weight:600">{{l.name}}</span></sc-for></div>
+        <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:#4b5565">WHAT THE PAGE SHOWS</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <sc-for list="{{t.fields}}" as="f" hint-placeholder-count="8"><label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" checked="{{f.on}}" disabled="{{f.fixed}}" style="margin:0;width:16px;height:16px"><span style="flex:1 1 auto">{{f.label}}</span><sc-if value="{{f.fixed}}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;color:#4b5565">fixed</span></sc-if></label></sc-for>
+        </div>
+        <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:#4b5565">SCAN BEHAVIOUR</div>
+        <div style="font-size:13px;line-height:19px;color:#4b5565">{{t.scan}}</div>
+        <div style="display:flex;gap:8px;align-items:center"><button style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#1d4ed8;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer">Save template (reason · audit)</button><a href="#" style="font-size:13px">Preview as PDF</a></div>
+      </section>
+
+      <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px">
+        <h2 style="margin:0;font-size:16px;font-weight:600">Preview · phone</h2>
+        <div style="width:300px;margin:0 auto;border:1px solid #e2e6ed;border-radius:16px;overflow:hidden;background:#ffffff;font-size:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:3px solid {{t.accent}}"><span style="font-weight:600;font-size:14px">{{t.header}}</span><span style="width:34px;height:34px;background:repeating-conic-gradient(#0f172a 0 25%, #ffffff 0 50%) 0 0 / 6px 6px" role="img" aria-label="passport QR"></span></div>
+          <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+            <div style="padding:10px;border-radius:10px;background:#e6f6ef;border:1px solid #9fd8bd"><div style="font-size:15px;font-weight:600;color:#047857">COMPLIANT</div><div style="color:#047857">{{t.line}}</div></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:#4b5565">Passport</span><span style="font-family:'IBM Plex Mono',monospace">097FQYD7</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:#4b5565">Allowed range</span><span>2–8 °C · {{t.profile}}</span></div>
+            <div style="display:flex;gap:3px;align-items:flex-end;height:46px;padding:6px;border-radius:8px;background:#f3f5f9" role="img" aria-label="temperature chart"><span style="flex:1;height:50%;background:#1d4ed8;border-radius:2px"></span><span style="flex:1;height:55%;background:#1d4ed8;border-radius:2px"></span><span style="flex:1;height:48%;background:#1d4ed8;border-radius:2px"></span><span style="flex:1;height:52%;background:#1d4ed8;border-radius:2px"></span><span style="flex:1;height:58%;background:#1d4ed8;border-radius:2px"></span><span style="flex:1;height:50%;background:#1d4ed8;border-radius:2px"></span><span style="flex:1;height:47%;background:#1d4ed8;border-radius:2px"></span><span style="flex:1;height:53%;background:#1d4ed8;border-radius:2px"></span></div>
+            <div style="color:#4b5565">Legs: {{t.legs}}</div>
+            <sc-if value="{{t.showCal}}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between"><span style="color:#4b5565">Calibration</span><span>CAL-2026-0412 · valid</span></div></sc-if>
+            <div style="display:flex;gap:6px"><span style="flex:1;padding:8px;border-radius:8px;background:{{t.accent}};color:#ffffff;text-align:center;font-weight:600">Download PDF</span><span style="padding:8px 10px;border-radius:8px;border:1px solid #7a8696;text-align:center">{{t.toggle}}</span></div>
+            <div style="text-align:center;color:#4b5565;padding-top:4px">Powered by <strong style="color:#0f172a">Track<span style="color:#ff5a66">0</span>tic<sup style="font-size:0.6em">TM</sup></strong> · generated {{t.gen}}</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#4b5565;line-height:18px">Never on this page: return / failed-delivery remarks, item prices, names of staff, exact addresses — the chain is anonymised (DC → store → you). Hindi is a full translation, not a label swap.</div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tenant: 'apollo' }; }
+  renderVals() {
+    const L = (name, on) => ({ name, border: on ? '#1d4ed8' : '#7a8696', bg: on ? '#e8eefc' : '#ffffff', fg: on ? '#1a43b8' : '#4b5565' });
+    const F = (label, on, fixed) => ({ label, on, fixed: !!fixed });
+    const T = {
+      apollo: { name:'Apollo Pharmacy', header:'Apollo Pharmacy', accent:'#0a7a3c', langs:[L('English',true),L('हिंदी',true),L('Tamil',false)], fields:[F('Compliance state + reason',true,true),F('Temperature graph of the last leg',true),F('Earlier legs as a list (anonymised)',true),F('Allowed range and profile name',true,true),F('Calibration certificate number',false),F('Device type (HUB / Pro) per leg',true),F('Time generated (in-progress journeys)',true,true),F('Report PDF download',true,true)], scan:'Scan → Report sits above Login; a phone already logged in skips the choice. Unregistered mobile on Login → "contact your Apollo admin".', line:'Kept between 2 and 8 °C from the DC to you', profile:'Cold chain', legs:'DC 11001 → store 11207 → home delivery', showCal:false, toggle:'हिंदी', gen:'26 Nov 11:40' },
+      adroit: { name:'Adroit Agencies', header:'Adroit Agencies', accent:'#1d4ed8', langs:[L('English',true),L('हिंदी',true)], fields:[F('Compliance state + reason',true,true),F('Temperature graph of the last leg',true),F('Earlier legs as a list (anonymised)',true),F('Allowed range and profile name',true,true),F('Calibration certificate number',false),F('Device type per leg',false),F('Time generated',true,true),F('Report PDF download',true,true)], scan:'Scan → report straight away (no login choice on the public page); staff link at the bottom.', line:'Kept between 2 and 8 °C from the depot to the pharmacy', profile:'Cold chain', legs:'depot → Pro → pharmacy', showCal:false, toggle:'हिंदी', gen:'26 Nov 11:40' },
+      testlab: { name:'Test Lab', header:'Test Lab · sample report', accent:'#0a5e53', langs:[L('English',true),L('हिंदी',false)], fields:[F('Compliance state + reason',true,true),F('Temperature graph of the last leg',true),F('Earlier legs as a list (anonymised)',false),F('Allowed range and profile name',true,true),F('Calibration certificate number',true),F('Device type per leg',true),F('Time generated',true,true),F('Report PDF download',true,true)], scan:'Scan → report for the referring doctor; lab staff open the same code inside the Device plan portal.', line:'Kept between 2 and 8 °C · 3 h 12 of 4 h limit', profile:'Lab samples · 4 h', legs:'home collection → Pro bag → lab', showCal:true, toggle:'EN', gen:'26 Nov 11:40' }
+    };
+    return { t: T[this.state.tenant], setTenant: (e) => this.setState({ tenant: e.target.value }) };
+  }
+}
+</script>
+</body>
+</html>

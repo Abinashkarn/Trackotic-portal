@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Track0tic portal — suspend and offboard a tenant</title>
+<script src="./support.js?v=6"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>body{margin:0}a{color:#1a43b8}a:hover{color:#0f2f8a}table{border-collapse:collapse}button,input,select,textarea{font-family:inherit}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
+  <dc-import name="Sidebar" role="admin" active="offboard" hint-size="240px,900px"></dc-import>
+  <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
+      <div><div style="font-size:13px;color:#4b5565">2 · Tenants</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Suspend / offboard a tenant · step by step, reversible until the last step</h1></div>
+      <select style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:14px;background:#ffffff;color:#0f172a"><option>Max Pharmacy · distributor · 2 HUB · 8 Pro · 340 passports</option><option>Adroit Agencies</option><option>Test Lab</option></select>
+    </div>
+    <div style="padding:12px 14px;border-radius:12px;background:#fef3e2;border:1px solid #f0c48a;font-size:13px;line-height:19px;color:#92400e"><strong>Why a tenant is suspended:</strong> payment overdue (the usual one) · contract ended · tenant asks to leave · misuse. Each step is a separate decision with a reason, goes through Approvals (Sales head + Admin), and tells the tenant admin by SMS + email + a banner in their portal. <strong>Patients and doctors are never punished</strong>: public report pages for passports already in a journey keep working at every step.</div>
+
+    <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Max Pharmacy · invoice INV-2026-0912 overdue 47 days · ₹ [AMOUNT]</h2><span style="font-size:13px;color:#4b5565">current step: <strong>{{curLabel}}</strong></span></div>
+      <div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:8px">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+          <button onClick="{{s.pick}}" style="text-align:left;display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:12px;border:2px solid {{s.border}};background:{{s.bg}};cursor:pointer;color:#0f172a;min-height:150px">
+            <span style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:9999px;background:{{s.disc}};color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">{{s.n}}</span><span style="font-size:13px;font-weight:600">{{s.label}}</span></span>
+            <span style="font-size:12px;line-height:17px;color:#4b5565">{{s.what}}</span>
+            <span style="font-size:11px;font-weight:600;color:{{s.fg}};margin-top:auto">{{s.when}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <div style="display:grid;grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr);gap:16px;align-items:start">
+      <section style="background:#ffffff;border:2px solid {{cur.border}};border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-size:16px;font-weight:600">Step {{cur.n}} · {{cur.label}}</h2>
+        <table style="width:100%;font-size:13px">
+          <tbody>
+            <tr style="border-top:1px solid #e2e6ed"><td style="padding:8px 0;color:#4b5565;width:160px">Tenant portal</td><td style="padding:8px 0">{{cur.portal}}</td></tr>
+            <tr style="border-top:1px solid #e2e6ed"><td style="padding:8px 0;color:#4b5565">Devices (2 HUB · 8 Pro)</td><td style="padding:8px 0">{{cur.devices}}</td></tr>
+            <tr style="border-top:1px solid #e2e6ed"><td style="padding:8px 0;color:#4b5565">Passports (340 · 212 unused)</td><td style="padding:8px 0">{{cur.passports}}</td></tr>
+            <tr style="border-top:1px solid #e2e6ed"><td style="padding:8px 0;color:#4b5565">Public report pages</td><td style="padding:8px 0">{{cur.public}}</td></tr>
+            <tr style="border-top:1px solid #e2e6ed"><td style="padding:8px 0;color:#4b5565">Alerts</td><td style="padding:8px 0">{{cur.alerts}}</td></tr>
+            <tr style="border-top:1px solid #e2e6ed"><td style="padding:8px 0;color:#4b5565">Data</td><td style="padding:8px 0">{{cur.data}}</td></tr>
+            <tr style="border-top:1px solid #e2e6ed"><td style="padding:8px 0;color:#4b5565">Tenant is told</td><td style="padding:8px 0">{{cur.told}}</td></tr>
+          </tbody>
+        </table>
+        <div style="display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1.4fr);gap:10px">
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Reason<select style="height:40px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:13px;background:#ffffff;color:#0f172a"><option>Payment overdue</option><option>Contract ended</option><option>Tenant asked to leave</option><option>Misuse of the platform</option></select></label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Note (shown to the tenant)<input type="text" value="INV-2026-0912 unpaid 47 days · pay to restore within 24 h" style="height:40px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:13px;color:#0f172a"></label>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button onClick="{{advance}}" style="min-height:44px;padding:0 16px;border:0;border-radius:10px;background:{{cur.ctaBg}};color:#ffffff;font-size:14px;font-weight:600;cursor:pointer">{{cur.cta}}</button>
+          <button onClick="{{restore}}" style="min-height:44px;padding:0 16px;border:1px solid #047857;border-radius:10px;background:#ffffff;color:#047857;font-size:14px;font-weight:600;cursor:pointer">Payment received → restore</button>
+          <span style="font-size:12px;color:#4b5565">{{cur.note}}</span>
+        </div>
+        <sc-if value="{{msg}}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;border-radius:8px;background:#e8eefc;border:1px solid #c7d4fb;font-size:13px;color:#1e3a8a">{{msg}}</div></sc-if>
+      </section>
+
+      <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;font-size:13px">
+        <h2 style="margin:0;font-size:16px;font-weight:600">Rules that never change</h2>
+        <div style="display:flex;gap:8px"><span style="color:#047857;font-weight:600">✓</span><span>Restoring at any step before 5 brings everything back within minutes — nothing is deleted until step 5.</span></div>
+        <div style="display:flex;gap:8px"><span style="color:#047857;font-weight:600">✓</span><span>Public report pages for passports already bound keep working through steps 1–4; after step 5 they show "report retained by Track0tic · tenant closed" with the compliance state only.</span></div>
+        <div style="display:flex;gap:8px"><span style="color:#047857;font-weight:600">✓</span><span>Device data and audit rows are kept 7 years (pharma) / 5 years (BFSI, encrypted) even after closure; the tenant can ask for an export (CSV + PDFs) up to step 5.</span></div>
+        <div style="display:flex;gap:8px"><span style="color:#047857;font-weight:600">✓</span><span>Devices recalled at step 4 come back through Pack &amp; dispatch in reverse → Returns → QC → stock; their old labels are voided, new ones printed for the next tenant.</span></div>
+        <div style="display:flex;gap:8px"><span style="color:#047857;font-weight:600">✓</span><span>Unused passport QRs are voided at step 5 — a voided code says so when scanned, it never shows another tenant's data.</span></div>
+        <div style="display:flex;gap:8px"><span style="color:#a61b1b;font-weight:600">!</span><span>A tenant with an open BFSI duty or a pharmacy journey in progress cannot go past step 2 until it closes — safety first.</span></div>
+        <div style="padding:10px 12px;border-radius:8px;background:#f3f5f9;color:#4b5565;line-height:18px">Timings in Reference data: grace 7 days after due date · read-only at 15 · suspended at 30 · recall at 60 · close at 90. Sales head can extend any step once with a reason.</div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { cur: 2, done: 1, msg: '' }; }
+  renderVals() {
+    const S = [
+      { n:'1', label:'Grace · reminder', what:'Everything works. Banner in the tenant portal, SMS + email to admin.', when:'day 7 after due', portal:'works · banner "invoice overdue"', devices:'work', passports:'usable', public:'work', alerts:'all', data:'untouched', told:'SMS + email + banner', cta:'Send reminder (step 1)', note:'Automatic from Reference data timings; Sales can send again.' },
+      { n:'2', label:'Read-only', what:'Tenant can see everything, cannot create work orders, bind new passports or add users.', when:'day 15', portal:'read-only · banner with pay link', devices:'work · alerts still go out', passports:'no new binds', public:'work', alerts:'all', data:'untouched', told:'SMS + email + banner · Sales calls', cta:'Make read-only (step 2) → Approvals', note:'Open journeys and duties finish normally.' },
+      { n:'3', label:'Suspended', what:'Tenant logins blocked. Devices keep reporting; Track0tic Support watches alerts.', when:'day 30', portal:'login blocked · "contact Track0tic"', devices:'work · alerts to Track0tic Support only', passports:'no new binds', public:'work', alerts:'to Track0tic', data:'untouched', told:'SMS + email · letter', cta:'Suspend (step 3) → Approvals', note:'Blocked only when no journey or duty is open.' },
+      { n:'4', label:'Devices recalled', what:'Courier booked to collect devices; labels stay valid until they are back.', when:'day 60', portal:'login blocked', devices:'recall → Returns → QC → stock', passports:'frozen', public:'work (history)', alerts:'off once device is back', data:'untouched', told:'email + courier notice', cta:'Recall devices (step 4) → Approvals', note:'Pack & dispatch in reverse; delivery note "return".' },
+      { n:'5', label:'Closed', what:'Tenant closed. Users removed, unused passports voided, data retained per law, export given.', when:'day 90', portal:'closed', devices:'all back in stock', passports:'unused voided', public:'compliance state only · "tenant closed"', alerts:'none', data:'retained 7 y · export handed over', told:'closure letter + export', cta:'Close tenant (step 5) → Approvals · irreversible', note:'Only Admin + Sales head together.' }
+    ];
+    const s = this.state; const C = { done:'#047857', cur:'#b45309', next:'#7a8696' };
+    const steps = S.map((x, i) => { const k = i < s.done ? 'done' : i === s.cur ? 'cur' : 'next'; return { ...x, pick: () => this.setState({ cur: i, msg: '' }), border: i === s.cur ? '#b45309' : i < s.done ? '#9fd8bd' : '#e2e6ed', bg: i < s.done ? '#e6f6ef' : i === s.cur ? '#fef3e2' : '#ffffff', disc: C[k], fg: i < s.done ? '#047857' : i === s.cur ? '#92400e' : '#4b5565', when: i < s.done ? 'done · ' + x.when : x.when }; });
+    const cur = { ...S[s.cur], border: s.cur === 4 ? '#b91c1c' : '#b45309', ctaBg: s.cur === 4 ? '#b91c1c' : '#b45309' };
+    return { steps, cur, curLabel: 'step ' + S[s.done - 1 >= 0 ? s.done - 1 : 0].n + ' · ' + S[s.done - 1 >= 0 ? s.done - 1 : 0].label, msg: s.msg,
+      advance: () => this.setState({ done: Math.max(s.done, s.cur + 1), msg: 'Step ' + S[s.cur].n + ' sent to Approvals · tenant admin notified · audit #88510' }),
+      restore: () => this.setState({ done: 0, cur: 0, msg: 'Payment received → restored: portal, binds and users back within minutes · tenant told · audit #88511' }) };
+  }
+}
+</script>
+</body>
+</html>
