@@ -122,7 +122,7 @@
    "w": 1280,
    "h": 900,
    "page": "floor",
-   "title": "1 · Receive devices",
+   "title": "1 · Goods Receive Note (GRN) · devices from a registered supplier",
    "expand": "fill",
    "is_interactive": true
   },
@@ -191,7 +191,7 @@
    "w": 1280,
    "h": 900,
    "page": "floor",
-   "title": "Suppliers / factories",
+   "title": "Supplier registration · first step",
    "expand": "fill"
   },
   "Returns.dc.html": {
@@ -523,6 +523,7 @@
   "Home-OpsAssembly.dc.html",
   "Home-OpsQC.dc.html",
   "Home-OpsSupport.dc.html",
+  "Suppliers.dc.html",
   "Receive.dc.html",
   "QC.dc.html",
   "SIM.dc.html",
@@ -531,7 +532,6 @@
   "DeviceDetail.dc.html",
   "QRLabels.dc.html",
   "Dispatch.dc.html",
-  "Suppliers.dc.html",
   "Returns.dc.html",
   "Tenants.dc.html",
   "TenantCreate.dc.html",
