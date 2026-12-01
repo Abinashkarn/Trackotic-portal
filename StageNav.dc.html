@@ -19,7 +19,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"prev":{"editor":"text","default":""},"prevLabel":{"editor":"text","default":""},"next":{"editor":"text","default":""},"nextLabel":{"editor":"text","default":""},"hint":{"editor":"text","default":"The next step is always the last thing on the page."},"color":{"editor":"color","default":"#047857"},"$preview":{"width":1000,"height":82}}'>
 class Component extends DCLogic {
-  renderVals() { const p = this.props; return { prev: p.prev || '#', prevLabel: p.prevLabel || '', hasPrev: !!p.prev, next: p.next || '#', nextLabel: p.nextLabel || '', hasNext: !!p.next, hint: p.hint ?? 'The next step is always the last thing on the page.', color: p.color ?? '#047857' }; }
+  renderVals() { const p = this.props; return { prev: p.prev || '#', prevLabel: p.prevLabel || p['prev-label'] || '', hasPrev: !!p.prev, next: p.next || '#', nextLabel: p.nextLabel || p['next-label'] || '', hasNext: !!p.next, hint: p.hint ?? 'The next step is always the last thing on the page.', color: p.color ?? '#047857' }; }
 }
 </script>
 </body>
