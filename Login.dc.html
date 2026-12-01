@@ -42,11 +42,11 @@
       <a href="{{homeHref}}" onClick="{{pickCur}}" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#1d4ed8;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none">{{cta}}</a>
       <div style="display:flex;justify-content:space-between;font-size:13px"><a href="#" style="color:#1a43b8">Forgot password</a><span style="color:#4b5565">Lands on the home of your role</span></div>
       <div style="padding-top:6px;border-top:1px solid #e2e6ed;display:flex;flex-direction:column;gap:8px">
-        <div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#4b5565">DEMO · SIGN IN AS ANY ROLE</div>
-        <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
-          <sc-for list="{{roles}}" as="r" hint-placeholder-count="8"><a href="{{r.home}}" onClick="{{r.pick}}" style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;border:1px solid #e2e6ed;background:#f8fafc;text-decoration:none;color:#0f172a"><span style="font-size:13px;font-weight:600">{{r.name}}</span><span style="font-size:12px;color:#4b5565">{{r.user}} · {{r.cred}}</span></a></sc-for>
+        <div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#4b5565">DEMO · ONE LOGIN TODAY: ADMIN</div>
+        <div style="display:grid;grid-template-columns:1fr;gap:6px">
+          <sc-for list="{{roles}}" as="r" hint-placeholder-count="1"><a href="{{r.home}}" onClick="{{r.pick}}" style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;border:1px solid #e2e6ed;background:#f8fafc;text-decoration:none;color:#0f172a"><span style="font-size:13px;font-weight:600">{{r.name}}</span><span style="font-size:12px;color:#4b5565">{{r.user}} · {{r.cred}}</span></a></sc-for>
         </div>
-        <div style="font-size:12px;color:#4b5565">Demo credentials are fixed: password <span style="font-family:'IBM Plex Mono',monospace">Track0tic#2026</span>, OTP <span style="font-family:'IBM Plex Mono',monospace">482917</span>. The role you pick stays for the whole demo (sidebar, homes) until you log out.</div>
+        <div style="font-size:12px;color:#4b5565">Demo credentials are fixed: password <span style="font-family:'IBM Plex Mono',monospace">Track0tic#2026</span>, OTP <span style="font-family:'IBM Plex Mono',monospace">482917</span>. Only Admin exists today and can do every ops step and every function. Other users are created later in <strong>Admin → Staff users</strong>, each given a role by function; the floor roles, sales roles and the phone sign-in switch on at that point.</div>
       </div>
       <div style="margin-top:auto;padding:12px 14px;border-radius:12px;background:#fef3e2;border:1px solid #f0c48a;font-size:13px;line-height:19px;color:#92400e"><strong>Office roles sign in only from an allowed IP.</strong> Admin, Ops head, QC, Assembly and Sales head from the office network; Support and Sales field from anywhere. A wrong network shows "Sign in from the office network or ask Admin to add this IP", never a blank error.</div>
     </section>
@@ -58,7 +58,7 @@ class Component extends DCLogic {
   constructor(p){ super(p); this.state = { mode: 'email', role: 'qc' }; }
   renderVals() {
     const m = this.state.mode;
-    const R = [ ['admin','Admin','Abinash K','email'], ['opshead','Ops head','Vikram S','email'], ['assembly','Ops – Assembly','Sunil R','mobile OTP'], ['qc','Ops – QC','Meena T','mobile OTP'], ['support','Ops – Support','Rahul D','email or OTP'], ['saleshead','Sales head','Neha G','email'], ['salesscoped','Sales scoped head','Pooja M','email or OTP'], ['sales','Sales (field)','Karan V','mobile OTP'] ];
+    const R = [ ['admin','Admin — does every ops and function','Abinash K','email · Track0tic#2026'] ];
     const HOME = { admin:'Home-Admin.dc.html', opshead:'Home-Admin.dc.html', assembly:'Home-OpsAssembly.dc.html', qc:'Home-OpsQC.dc.html', support:'Home-OpsSupport.dc.html', saleshead:'Home-Sales.dc.html', salesscoped:'Home-Sales.dc.html', sales:'Home-Sales.dc.html' };
     const set = (k) => () => { try { localStorage.setItem('t0role', k); } catch (e) {} };
     const roles = R.map(r => ({ code: r[0], name: r[1], user: r[2], cred: r[3], home: HOME[r[0]], pick: set(r[0]) }));
