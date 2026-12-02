@@ -477,6 +477,16 @@
    "title": "Search anything · name · tenant · mobile · device ID · SIM · invoice · ticket",
    "expand": "fill",
    "is_interactive": true
+  },
+  "StageStrip.dc.html": {
+   "x": 4400,
+   "y": 1860,
+   "w": 1280,
+   "h": 56,
+   "page": "flow",
+   "title": "Stage stepper (shared · 1 → 5 · you are here)",
+   "expand": "fill",
+   "is_interactive": true
   }
  },
  "createdOnFiles": {
@@ -572,7 +582,8 @@
   "t-uatmap",
   "s-uatmap",
   "t-dec1202",
-  "s-dec1202"
+  "s-dec1202",
+  "s-stagestrip"
  ],
  "notes": {
   "s-alerts": {
@@ -1143,6 +1154,14 @@
    "text": "Decisions 2 Dec — the build follows these",
    "kind": "title1",
    "page": "flow"
+  },
+  "s-stagestrip": {
+   "x": 5740,
+   "y": 1860,
+   "w": 520,
+   "text": "STAGE STEPPER · on every device screen under the top bar: 1 GRN · 2 Fit SIM · 3 QC · 4 QR labels · 5 Dispatch · ! Faults, current step in its stage colour and \"you are here\". Clicking a step goes there. Together with the Back / Next strip at the bottom, an operator never needs the sidebar.",
+   "fill": "yellow",
+   "page": "flow"
   }
  },
  "order": [
@@ -1154,6 +1173,7 @@
   "TopBar.dc.html",
   "Search.dc.html",
   "StageNav.dc.html",
+  "StageStrip.dc.html",
   "Home-OpsAssembly.dc.html",
   "Home-OpsQC.dc.html",
   "Home-OpsSupport.dc.html",

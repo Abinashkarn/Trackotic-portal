@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shared — stage stepper 1 → 5 (where am I in the device flow)</title>
+<script src="./support.js?v=7"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}a{text-decoration:none}</style>
+</helmet>
+<div style="width:100%;box-sizing:border-box;font-family:'Noto Sans',system-ui,sans-serif;color:#0f172a;display:flex;align-items:stretch;gap:0;background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
+  <sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
+    <a href="{{s.href}}" title="{{s.title}}" style="flex:1 1 0;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 12px;background:{{s.bg}};border-right:1px solid #e2e6ed;color:{{s.fg}}">
+      <span style="width:30px;height:30px;border-radius:9999px;background:{{s.disc}};color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:0 0 auto">{{s.n}}</span>
+      <span style="display:flex;flex-direction:column;min-width:0"><span style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{s.label}}</span><span style="font-size:11px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{s.sub}}</span></span>
+    </a>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":"1","$preview":{"width":1000,"height":56}}'>
+class Component extends DCLogic { renderVals() {
+  const p = this.props || {}; const a = String(p.active || '1');
+  const S = [
+    { n:'1', key:'1', label:'GRN', sub:'devices received', href:'Receive.dc.html', c:'#4b5565', bg:'#eef1f6', fg:'#4b5565' },
+    { n:'2', key:'2', label:'Fit SIM', sub:'TRK ID given', href:'SIM.dc.html', c:'#1d4ed8', bg:'#e8eefc', fg:'#1a43b8' },
+    { n:'3', key:'3', label:'QC bench', sub:'telemetry on AWS', href:'QC.dc.html', c:'#b45309', bg:'#fef3e2', fg:'#92400e' },
+    { n:'4', key:'4', label:'QR labels', sub:'= allocated', href:'QRLabels.dc.html', c:'#047857', bg:'#e6f6ef', fg:'#047857' },
+    { n:'5', key:'5', label:'Dispatch', sub:'to the tenant', href:'Dispatch.dc.html', c:'#047857', bg:'#e6f6ef', fg:'#047857' },
+    { n:'!', key:'!', label:'Faults', sub:'returns · scrap', href:'Returns.dc.html', c:'#b91c1c', bg:'#fdecec', fg:'#a61b1b' } ];
+  const steps = S.map(s => { const on = s.key === a; return { n: s.n, label: s.label, sub: on ? 'you are here' : s.sub, href: s.href, title: s.label + ' · ' + s.sub, disc: on ? s.c : '#c0c7d2', bg: on ? s.bg : '#ffffff', fg: on ? s.fg : '#4b5565' }; });
+  return { steps };
+} }
+</script>
+</body>
+</html>
