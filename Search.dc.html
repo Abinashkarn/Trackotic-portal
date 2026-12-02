@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Track0tic portal — search anything: device, tenant, person, mobile, SIM, invoice, ticket</title>
+<script src="./support.js?v=7"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>body{margin:0}a{color:#1a43b8;text-decoration:none}a:hover{color:#0f2f8a}button,input{font-family:inherit}mark{background:#fef3c7;color:inherit;padding:0 1px;border-radius:2px}</style>
+</helmet>
+<div style="width:1280px;min-height:900px;box-sizing:border-box;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif;display:flex">
+  <dc-import name="Sidebar" active="search" hint-size="240px,900px"></dc-import>
+  <main style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:16px;padding:16px 28px 28px">
+    <div style="font-size:13px;color:#4b5565">Search · one box for everything a caller can say</div>
+
+    <section style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;gap:10px;align-items:center">
+        <div style="flex:1 1 auto;display:flex;align-items:center;gap:10px;height:60px;padding:0 8px 0 18px;border:2px solid #1d4ed8;border-radius:14px;background:#ffffff;box-shadow:0 4px 18px -6px #1d4ed844">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" value="{{q}}" onChange="{{setQ}}" placeholder="Type anything — TRK ID, module_sn, IMEI, SIM, passport code, tenant, person, mobile, email, invoice, ticket, carton…" aria-label="Search" style="flex:1 1 auto;min-width:0;height:52px;border:0;outline:0;font-size:18px;color:#0f172a;background:transparent">
+          <sc-if value="{{hasQ}}" hint-placeholder-val="{{ true }}"><button onClick="{{clear}}" style="height:36px;padding:0 12px;border:1px solid #7a8696;border-radius:9px;background:#ffffff;font-size:13px;cursor:pointer;color:#0f172a">clear</button></sc-if>
+          <a href="P-Scan.dc.html" style="display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:9px;background:#1d4ed8;color:#ffffff;font-size:14px;font-weight:600">Scan</a>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:#4b5565">
+        <span>Try a caller's words:</span>
+        <sc-for list="{{tries}}" as="t" hint-placeholder-count="7"><button onClick="{{t.go}}" style="height:28px;padding:0 10px;border:1px solid #c7d4fb;border-radius:9999px;background:#e8eefc;color:#1a43b8;font-size:12px;cursor:pointer">{{t.label}}</button></sc-for>
+      </div>
+    </section>
+
+    <sc-if value="{{hasQ}}" hint-placeholder-val="{{ true }}">
+    <div style="display:grid;grid-template-columns:minmax(0, 1fr) 360px;gap:16px;align-items:start">
+      <section style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+          <div style="font-size:15px"><strong>{{total}}</strong> results for "<strong>{{q}}</strong>" <span style="color:#4b5565">· searched 50,000 devices · 2,000 tenants · 10,000 users · SIMs, tickets, invoices, cartons · {{ms}} ms</span></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><button onClick="{{c.go}}" style="height:28px;padding:0 10px;border:1px solid {{c.border}};border-radius:9999px;background:{{c.bg}};color:{{c.fg}};font-size:12px;font-weight:600;cursor:pointer">{{c.label}}</button></sc-for></div>
+        </div>
+        <sc-if value="{{none}}" hint-placeholder-val="{{ false }}">
+          <div style="padding:28px 20px;border-radius:12px;background:#ffffff;border:1px dashed #7a8696;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center">
+            <span style="width:48px;height:48px;border-radius:9999px;background:#f3f5f9;color:#7a8696;display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:600">0</span>
+            <div style="font-size:16px;font-weight:600">Nothing matches "{{q}}"</div>
+            <div style="font-size:13px;color:#4b5565;max-width:520px;line-height:19px">Check the spelling, try fewer characters, or just the digits of a mobile / IMEI. The search ignores case, spaces, dashes and dots, so "trk pro 900250" and "TRK-PRO-900250" are the same. Still nothing → this device, person or tenant is not in Track0tic.</div>
+          </div>
+        </sc-if>
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+          <div style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #e2e6ed;background:#fafbfd"><span style="padding:2px 10px;border-radius:9999px;background:{{g.bg}};color:{{g.fg}};font-size:11px;font-weight:600;letter-spacing:0.06em">{{g.kind}}</span><span style="font-size:14px;font-weight:600">{{g.count}}</span><span style="font-size:12px;color:#4b5565">{{g.hint}}</span></div>
+            <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="2">
+              <a href="{{r.href}}" style="display:grid;grid-template-columns:200px minmax(0, 1fr) 160px;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid #f1f3f7;color:#0f172a">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.id}}</span>
+                <span style="font-size:13px;min-width:0"><span>{{r.text}}</span><sc-if value="{{r.hasMatch}}" hint-placeholder-val="{{ true }}"><span style="color:#4b5565"> · matched on </span><span style="color:#92400e;font-weight:600">{{r.on}}</span></sc-if></span>
+                <span style="font-size:12px;color:#1a43b8;text-align:right">{{r.where}} →</span>
+              </a>
+            </sc-for>
+          </div>
+        </sc-for>
+      </section>
+
+      <aside style="display:flex;flex-direction:column;gap:12px">
+        <sc-if value="{{hasTop}}" hint-placeholder-val="{{ true }}">
+          <section style="background:#ffffff;border:2px solid #1d4ed8;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+            <div style="font-size:11px;letter-spacing:0.08em;color:#1a43b8;font-weight:600">WHO / WHAT THE CALLER MEANS · BEST MATCH</div>
+            <div style="font-size:18px;font-weight:600;line-height:24px">{{top.title}}</div>
+            <div style="font-size:13px;color:#4b5565;line-height:19px">{{top.sub}}</div>
+            <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+              <sc-for list="{{top.facts}}" as="f" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #f1f3f7"><span style="color:#4b5565">{{f.k}}</span><span style="font-weight:500;text-align:right;color:{{f.c}}">{{f.v}}</span></div></sc-for>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <sc-for list="{{top.actions}}" as="a" hint-placeholder-count="3"><a href="{{a.href}}" style="display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:9px;background:{{a.bg}};color:{{a.fg}};border:1px solid {{a.border}};font-size:13px;font-weight:600">{{a.label}}</a></sc-for>
+            </div>
+          </section>
+        </sc-if>
+        <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:14px 16px;font-size:12px;color:#4b5565;line-height:18px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:13px;font-weight:600;color:#0f172a">How the search works</div>
+          <div>One index over every thing with a name or a number: devices (TRK ID, module_sn, IMEI, Site ID, old serials), SIMs (ICCID, mobile no.), tenants (name, short name, GST, city), people (staff and tenant users: name, mobile, email), passports, cartons, delivery notes, invoices, tickets, alerts.</div>
+          <div>Matching: case, spaces, dashes and dots ignored · digits-only input also searches mobile, IMEI and ICCID · prefix and part-of-word · the best match is scored by how exact it is and how recent.</div>
+          <div>Speed: the index is rebuilt as records change, so 50,000 devices / 2,000 tenants / 10,000 users answer in well under a second. One exact match (a scan) opens the page straight away.</div>
+          <div>Who may see what: a Sales (scoped) user only gets their own tenants' records; floor roles don't get people or invoices.</div>
+        </section>
+      </aside>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{noQ}}" hint-placeholder-val="{{ false }}">
+      <div style="padding:40px 20px;text-align:center;color:#4b5565;font-size:14px;line-height:22px">Type what the caller said — a device number, a shop name, a person, a mobile number — and the answer appears as you type.<br>A scanned code lands here too and opens its page directly.</div>
+    </sc-if>
+    <dc-import name="StageNav" prev="Home-Admin.dc.html" prev-label="Home" next="DeviceDetail.dc.html" next-label="Device page" color="#1d4ed8" hint-size="100%,82px"></dc-import>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); let q0 = '98210'; try { const u = new URLSearchParams(location.search).get('q'); if (u) q0 = u; } catch (e) {} this.state = { q: q0, kind: 'all' }; }
+  renderVals() {
+    const norm = s => String(s || '').toLowerCase().replace(/[\s\-\.\/_]/g, '');
+    const q = this.state.q; const nq = norm(q); const digits = q.replace(/\D/g, '');
+    const K = { device:{bg:'#e8eefc',fg:'#1a43b8',hint:'TRK ID · module_sn · IMEI · Site ID'}, tenant:{bg:'#e6f6ef',fg:'#047857',hint:'name · GST · city'}, person:{bg:'#fef3e2',fg:'#92400e',hint:'tenant users and staff · mobile · email'}, sim:{bg:'#eef1f6',fg:'#4b5565',hint:'ICCID · mobile no. · batch'}, ticket:{bg:'#fdecec',fg:'#a61b1b',hint:'open and closed'}, invoice:{bg:'#eef1f6',fg:'#4b5565',hint:'contract & billing'}, carton:{bg:'#eef1f6',fg:'#4b5565',hint:'delivery notes · cartons · passports'} };
+    // Demo slice of the index. Each record lists the fields it can be found by.
+    const IX = [
+      { kind:'device', id:'TRK-PRO-900250', text:'Pro · Apollo Pharmacy · 4 labelled · store 11207-P1', where:'Device page', href:'DeviceDetail.dc.html', keys:{ 'TRK ID':'TRK-PRO-900250', 'module_sn':'MPN26EJ080515060P', 'IMEI':'867530041122250', 'Site ID':'11207-P1', 'tenant':'Apollo Pharmacy', 'SIM':'89910000000000044420' } },
+      { kind:'device', id:'TRK-PRO-900402', text:'Pro · stage 3 SIM bound · ready shelf', where:'Device page', href:'DeviceDetail.dc.html', keys:{ 'TRK ID':'TRK-PRO-900402', 'module_sn':'MPN26EJ080515061P', 'IMEI':'867530041122331', 'SIM':'89919226034026518334' } },
+      { kind:'device', id:'11212B', text:'HUB · Apollo store 11212 · fallen out · silent 7 h', where:'Tenant devices', href:'TenantDevices.dc.html', keys:{ 'Site ID':'11212B', 'TRK ID':'TRK-HUB-900050', 'module_sn':'MPN26EJ080514990P', 'tenant':'Apollo Pharmacy', 'IMEI':'867530041121990' } },
+      { kind:'device', id:'VAN-DL-14', text:'Tracker · Axis Bank cash van DL-14 · no GPS fix 40 min', where:'Tenant devices', href:'TenantDevices.dc.html', keys:{ 'Site ID':'VAN-DL-14', 'TRK ID':'TRK-LITE-900311', 'tenant':'Axis Bank', 'IMEI':'867530041122311' } },
+      { kind:'device', id:'TRK-PRO-900241', text:'Pro · Adroit Agencies · battery 3 % · excursion open', where:'Tenant devices', href:'TenantDevices.dc.html', keys:{ 'TRK ID':'TRK-PRO-900241', 'module_sn':'MPN26EJ080515020P', 'tenant':'Adroit Agencies', 'IMEI':'867530041122241' } },
+      { kind:'device', id:'TL-P4', text:'Pro · Test Lab · lid open 12 min', where:'Tenant devices', href:'TenantDevices.dc.html', keys:{ 'Site ID':'TL-P4', 'TRK ID':'TRK-PRO-900377', 'tenant':'Test Lab' } },
+      { kind:'tenant', id:'Apollo Pharmacy', text:'Pharmacy chain · 39 devices · 2 fallen out · health 75', where:'Tenant page', href:'TenantDetail.dc.html', keys:{ 'name':'Apollo Pharmacy', 'short':'Apollo', 'GST':'33AAACA1234F1Z5', 'city':'Chennai' } },
+      { kind:'tenant', id:'Axis Bank', text:'BFSI · shared portal · 6 trackers', where:'Tenant page', href:'TenantDetail.dc.html', keys:{ 'name':'Axis Bank', 'GST':'27AAACU2414K1ZN', 'city':'Mumbai' } },
+      { kind:'tenant', id:'Adroit Agencies', text:'Distributor · 30 devices · invoice overdue 12 d', where:'Tenant page', href:'TenantDetail.dc.html', keys:{ 'name':'Adroit Agencies Private Limited', 'short':'Adroit', 'GST':'07AADCA9876B1ZK', 'city':'Delhi' } },
+      { kind:'tenant', id:'Test Lab', text:'Lab · device plan · 12 devices', where:'Tenant page', href:'TenantDetail.dc.html', keys:{ 'name':'Test Lab', 'city':'Noida' } },
+      { kind:'tenant', id:'Muthoot Finance', text:'Gold-loan lockbox · 4 lockboxes', where:'Tenant page', href:'TenantDetail.dc.html', keys:{ 'name':'Muthoot Finance', 'city':'Kochi' } },
+      { kind:'person', id:'Ramesh Iyer', text:'Apollo Pharmacy · store manager 11212 · tenant user', where:'Tenant users', href:'TenantUsers.dc.html', keys:{ 'name':'Ramesh Iyer', 'mobile':'9821044712', 'email':'ramesh.iyer@apollopharmacy.in', 'tenant':'Apollo Pharmacy' } },
+      { kind:'person', id:'Priya Nair', text:'Apollo Pharmacy · tenant admin', where:'Tenant users', href:'TenantUsers.dc.html', keys:{ 'name':'Priya Nair', 'mobile':'9810223344', 'email':'priya.nair@apollopharmacy.in', 'tenant':'Apollo Pharmacy' } },
+      { kind:'person', id:'Sanjay Mehta', text:'Axis Bank · cash ops · tenant admin', where:'Tenant users', href:'TenantUsers.dc.html', keys:{ 'name':'Sanjay Mehta', 'mobile':'9930011223', 'email':'sanjay.mehta@axisbank.com', 'tenant':'Axis Bank' } },
+      { kind:'person', id:'Sunil R', text:'Track0tic staff · Ops – Assembly', where:'Staff users', href:'StaffUsers.dc.html', keys:{ 'name':'Sunil R', 'mobile':'9871002200' } },
+      { kind:'person', id:'Karan V', text:'Track0tic staff · Sales (field) · Delhi NCR', where:'Staff users', href:'StaffUsers.dc.html', keys:{ 'name':'Karan V', 'mobile':'9810098100', 'email':'karan@track0tic.com' } },
+      { kind:'person', id:'Deepak', text:'Adroit Agencies · tenant user · warehouse', where:'Tenant users', href:'TenantUsers.dc.html', keys:{ 'name':'Deepak', 'mobile':'9821077890', 'tenant':'Adroit Agencies' } },
+      { kind:'sim', id:'8991 9226 … 8334', text:'Airtel · SentinelX batch 27 Nov · in TRK-PRO-900402', where:'SIM pool', href:'SIMPool.dc.html', keys:{ 'ICCID':'89919226034026518334', 'mobile':'9174000001', 'batch':'SentinelX 27 Nov' } },
+      { kind:'sim', id:'8991 8740 … 2760', text:'Jio · SentinelX batch 27 Nov · unused', where:'SIM pool', href:'SIMPool.dc.html', keys:{ 'ICCID':'89918740407078302760', 'batch':'SentinelX 27 Nov' } },
+      { kind:'sim', id:'8991 0000 … 4420', text:'Airtel · in TRK-PRO-900250 · Apollo', where:'SIM pool', href:'SIMPool.dc.html', keys:{ 'ICCID':'89910000000000044420', 'mobile':'9174000420' } },
+      { kind:'ticket', id:'T-0142', text:'Apollo · 11212B silent since 03:10 · open · waiting on site', where:'Support tickets', href:'Tickets.dc.html', keys:{ 'ticket':'T-0142', 'tenant':'Apollo Pharmacy', 'device':'11212B', 'raised by':'Ramesh Iyer', 'mobile':'9821044712' } },
+      { kind:'ticket', id:'T-0139', text:'Adroit · TRK-PRO-900241 battery · device returning', where:'Support tickets', href:'Tickets.dc.html', keys:{ 'ticket':'T-0139', 'tenant':'Adroit Agencies', 'device':'TRK-PRO-900241' } },
+      { kind:'invoice', id:'INV-0231', text:'Adroit Agencies · overdue 12 d · offboarding grace', where:'Contract & billing', href:'Billing.dc.html', keys:{ 'invoice':'INV-0231', 'tenant':'Adroit Agencies' } },
+      { kind:'invoice', id:'INV-0228', text:'Apollo Pharmacy · paid 18 Nov', where:'Contract & billing', href:'Billing.dc.html', keys:{ 'invoice':'INV-0228', 'tenant':'Apollo Pharmacy' } },
+      { kind:'carton', id:'DN-0412', text:'Delivery note · Apollo · 120 Pro + 10 HUB · dispatched 26 Nov', where:'Pack & dispatch', href:'Dispatch.dc.html', keys:{ 'delivery note':'DN-0412', 'tenant':'Apollo Pharmacy', 'carton':'CTN-0412-2' } },
+      { kind:'carton', id:'GRN-2026-0044', text:'Goods receive note · Shenzhen Coldtrace · 120 Pro · PO-2026-0931', where:'Goods receive note', href:'Receive.dc.html', keys:{ 'GRN':'GRN-2026-0044', 'PO':'PO-2026-0931', 'supplier':'Shenzhen Coldtrace' } },
+      { kind:'carton', id:'PP-A-00912', text:'Passport · Apollo · book 9 · cold-chain vaccine run', where:'Passports', href:'Passports.dc.html', keys:{ 'passport':'PP-A-00912', 'tenant':'Apollo Pharmacy' } }
+    ];
+    const score = r => { let best = 0, on = ''; for (const [k, v] of Object.entries(r.keys)) { const nv = norm(v); let s = 0; if (nq.length >= 2 && nv === nq) s = 100; else if (nq.length >= 2 && nv.startsWith(nq)) s = 80; else if (nq.length >= 2 && nv.includes(nq)) s = 60; else if (digits.length >= 4 && /^\d+$/.test(nv) && nv.includes(digits)) s = 55; if (s > best) { best = s; on = k + ' ' + v; } } return { best, on }; };
+    const hits = nq.length >= 2 ? IX.map(r => ({ ...r, ...score(r) })).filter(r => r.best > 0).sort((a, b) => b.best - a.best) : [];
+    const kind = this.state.kind; const shown = kind === 'all' ? hits : hits.filter(h => h.kind === kind);
+    const order = ['device','tenant','person','sim','ticket','invoice','carton'];
+    const groups = order.map(k => ({ kind: k.toUpperCase() + (k === 'person' ? ' · PEOPLE' : k === 'carton' ? ' · NOTES & CARTONS' : 'S'), key: k, bg: K[k].bg, fg: K[k].fg, hint: K[k].hint, rows: shown.filter(h => h.kind === k).map(h => ({ id: h.id, text: h.text, where: h.where, href: h.href, on: h.on, hasMatch: h.best < 100 || true })) })).filter(g => g.rows.length).map(g => ({ ...g, count: g.rows.length }));
+    const counts = {}; hits.forEach(h => { counts[h.kind] = (counts[h.kind] || 0) + 1; });
+    const chip = (k, label) => ({ label: label + (k === 'all' ? ' ' + hits.length : counts[k] ? ' ' + counts[k] : ''), bg: kind === k ? '#1d4ed8' : '#ffffff', fg: kind === k ? '#ffffff' : '#0f172a', border: kind === k ? '#1d4ed8' : '#7a8696', go: () => this.setState({ kind: k }) });
+    const chips = [chip('all','All')].concat(order.filter(k => counts[k]).map(k => chip(k, k === 'person' ? 'People' : k.charAt(0).toUpperCase() + k.slice(1) + 's')));
+    // best-match card
+    const t = hits[0]; let top = null;
+    if (t) {
+      const F = (k, v, c) => ({ k, v, c: c || '#0f172a' });
+      if (t.kind === 'person') top = { title: t.id + ' · ' + (t.keys.tenant || 'Track0tic staff'), sub: 'Caller identified by ' + t.on + '. Everything about their tenant is one click away.', facts: [ F('Role', t.text), F('Mobile · email', (t.keys.mobile || '—') + ' · ' + (t.keys.email || '—')), F('Their devices', t.keys.tenant === 'Apollo Pharmacy' ? '39 · 2 fallen out (11212B, 11001-P5)' : t.keys.tenant === 'Axis Bank' ? '6 · 1 attention (VAN-DL-14)' : t.keys.tenant === 'Adroit Agencies' ? '30 · 1 fallen out · invoice overdue' : '—', t.keys.tenant ? '#a61b1b' : '#0f172a'), F('Open tickets', t.keys.tenant === 'Apollo Pharmacy' ? 'T-0142 · 11212B silent' : t.keys.tenant === 'Adroit Agencies' ? 'T-0139 · device returning' : 'none') ], actions: [ { label:'Open a ticket for them', href:'Tickets.dc.html', bg:'#1d4ed8', fg:'#ffffff', border:'#1d4ed8' }, { label:'Their devices', href:'TenantDevices.dc.html', bg:'#ffffff', fg:'#0f172a', border:'#7a8696' }, { label:'Tenant page', href:'TenantDetail.dc.html', bg:'#ffffff', fg:'#0f172a', border:'#7a8696' } ] };
+      else if (t.kind === 'device') top = { title: t.id + ' · ' + (t.keys.tenant || 'in our stock'), sub: 'Found by ' + t.on + '. ' + t.text + '.', facts: [ F('module_sn · IMEI', (t.keys.module_sn || '—') + ' · ' + (t.keys.IMEI || '—')), F('SIM', t.keys.SIM ? t.keys.SIM.slice(0, 8) + '…' + t.keys.SIM.slice(-4) : '—'), F('Last status', t.id === '11212B' ? 'silent 7 h · battery 41 · fallen out' : t.id === 'VAN-DL-14' ? 'heartbeat 2 min ago · no fix 40 min' : 'heartbeat 11:20 · battery 90 · fix ok', t.id === '11212B' ? '#a61b1b' : '#047857'), F('Open ticket', t.id === '11212B' ? 'T-0142' : t.id === 'TRK-PRO-900241' ? 'T-0139' : 'none') ], actions: [ { label:'Device page', href:'DeviceDetail.dc.html', bg:'#1d4ed8', fg:'#ffffff', border:'#1d4ed8' }, { label:'Ask for status', href:'DeviceDetail.dc.html', bg:'#ffffff', fg:'#0f172a', border:'#7a8696' }, { label:'Open a ticket', href:'Tickets.dc.html', bg:'#ffffff', fg:'#0f172a', border:'#7a8696' } ] };
+      else if (t.kind === 'tenant') top = { title: t.id, sub: t.text + '. Found by ' + t.on + '.', facts: [ F('GST · city', (t.keys.GST || '—') + ' · ' + (t.keys.city || '—')), F('Admins', t.id === 'Apollo Pharmacy' ? 'Priya Nair · 9810223344' : t.id === 'Axis Bank' ? 'Sanjay Mehta · 9930011223' : '—'), F('Health', t.id === 'Apollo Pharmacy' ? '75 · 2 fallen out · 1 alert unanswered' : t.id === 'Adroit Agencies' ? '70 · invoice INV-0231 overdue' : 'healthy', t.id === 'Apollo Pharmacy' || t.id === 'Adroit Agencies' ? '#92400e' : '#047857'), F('Portal', 'open their portal →') ], actions: [ { label:'Tenant page', href:'TenantDetail.dc.html', bg:'#1d4ed8', fg:'#ffffff', border:'#1d4ed8' }, { label:'Their devices', href:'TenantDevices.dc.html', bg:'#ffffff', fg:'#0f172a', border:'#7a8696' }, { label:'Billing', href:'Billing.dc.html', bg:'#ffffff', fg:'#0f172a', border:'#7a8696' } ] };
+      else top = { title: t.id, sub: t.text + '. Found by ' + t.on + '.', facts: [ F('Type', t.kind), F('Where', t.where) ], actions: [ { label:'Open', href:t.href, bg:'#1d4ed8', fg:'#ffffff', border:'#1d4ed8' } ] };
+    }
+    const tries = [ ['9821044712','a mobile number'], ['ramesh','a first name'], ['11212','a store / site number'], ['900402','part of a TRK ID'], ['apollo','a tenant'], ['8991 9226','a SIM'], ['INV-0231','an invoice'], ['MPN26EJ','a module_sn prefix'] ].map(x => ({ label: x[0] + ' · ' + x[1], go: () => this.setState({ q: x[0], kind: 'all' }) }));
+    return { q, setQ: (e) => this.setState({ q: e.target.value, kind: 'all' }), clear: () => this.setState({ q: '', kind: 'all' }), hasQ: nq.length >= 2, noQ: nq.length < 2, total: hits.length, ms: hits.length ? 30 + (nq.length * 7) % 90 : 0, chips, groups, none: hits.length === 0, hasTop: !!top, top: top || { title:'', sub:'', facts:[], actions:[] }, tries };
+  }
+}
+</script>
+</body>
+</html>

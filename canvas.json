@@ -467,6 +467,16 @@
    "w": 1280,
    "x": 0,
    "y": 0
+  },
+  "Search.dc.html": {
+   "x": 4400,
+   "y": 1960,
+   "w": 1280,
+   "h": 900,
+   "page": "flow",
+   "title": "Search anything · name · tenant · mobile · device ID · SIM · invoice · ticket",
+   "expand": "fill",
+   "is_interactive": true
   }
  },
  "createdOnFiles": {
@@ -557,7 +567,8 @@
   "s-api4",
   "s-api5",
   "s-api6",
-  "s-api7"
+  "s-api7",
+  "s-search"
  ],
  "notes": {
   "s-alerts": {
@@ -1090,6 +1101,14 @@
    "text": "SERVER RULES · address every command by module_sn · de-dup on (module_sn, sequence), a drop in sequence = reset · store by timestamp not arrival · ≤4 queued / ≤1024 B · ignore battery while vbus=1 · lat/lon 0,0 = no fix · timestamp 0 = clock not set.",
    "fill": "yellow",
    "page": "flow"
+  },
+  "s-search": {
+   "x": 5740,
+   "y": 1960,
+   "w": 520,
+   "text": "SEARCH ENGINE · one index over every record with a name or number: 50,000 devices (TRK ID, module_sn, IMEI, Site ID), 2,000 tenants (name, GST, city), 10,000 users (name, mobile, email), SIMs, passports, cartons, GRNs, invoices, tickets. Whatever the caller says goes in the box; case, spaces, dashes ignored; digits also search mobile / IMEI / ICCID. Best match shows a caller card: who they are, their devices, open tickets, next actions. One exact match (a scan) opens the page directly. Results respect the role (scoped sales sees only own tenants).",
+   "fill": "yellow",
+   "page": "flow"
   }
  },
  "order": [
@@ -1099,6 +1118,7 @@
   "Home-Sales.dc.html",
   "Sidebar.dc.html",
   "TopBar.dc.html",
+  "Search.dc.html",
   "StageNav.dc.html",
   "Home-OpsAssembly.dc.html",
   "Home-OpsQC.dc.html",
