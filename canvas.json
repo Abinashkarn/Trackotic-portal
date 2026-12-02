@@ -293,7 +293,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "floor",
-   "title": "1 · Goods Receive Note (GRN) · devices from a registered supplier",
+   "title": "1 · Goods Receive Note (GRN) · devices from a registered manufacturer",
    "w": 1280,
    "x": 0,
    "y": 1500
@@ -386,7 +386,7 @@
    "expand": "fill",
    "h": 900,
    "page": "floor",
-   "title": "Supplier registration · first step",
+   "title": "Manufacturer registration · 2–3 factories · first step",
    "w": 1280,
    "x": 1360,
    "y": 4500

@@ -17,7 +17,7 @@
     <div style="padding:16px 28px 0"><dc-import name="TopBar" hint-size="100%,72px"></dc-import>
     <dc-import name="StageStrip" active="1" hint-size="100%,56px"></dc-import></div>
     <div style="background:#eef1f6;border-bottom:3px solid #4b5565;padding:20px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
-      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#4b5565;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:20px">1</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#4b5565">STAGE 1 · RECEIVED · GREY</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Goods Receive Note — devices from a registered supplier</h1><div style="font-size:13px;color:#4b5565;margin-top:4px">Order of work: <strong>1 register the supplier</strong> → <strong>2 make the GRN</strong> against their invoice / PO → <strong>3 the devices</strong> on it become stage-1 rows → Fit SIM (TRK ID) → QC.</div></div></div>
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#4b5565;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:20px">1</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#4b5565">STAGE 1 · RECEIVED · GREY</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Goods Receive Note — devices from a registered manufacturer</h1><div style="font-size:13px;color:#4b5565;margin-top:4px">Order of work: <strong>1 register the manufacturer</strong> → <strong>2 make the GRN</strong> against their invoice / PO → <strong>3 the devices</strong> on it become stage-1 rows → Fit SIM (TRK ID) → QC.</div></div></div>
       <div style="font-size:14px;color:#4b5565">Next: <span style="padding:2px 8px;border-radius:9999px;background:#fef3e2;color:#92400e;font-weight:600">2 QC</span> tests them · no TRK ID until QC passes</div>
     </div>
 
@@ -25,9 +25,9 @@
       <section style="background:#ffffff;border:2px solid #4b5565;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px">
         <h2 style="margin:0;font-size:18px;font-weight:600">What arrived</h2>
         <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px">
-          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Supplier<select style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:15px;background:#ffffff;color:#0f172a"><option>Shenzhen Coldtrace Ltd · 36-month warranty</option><option>In-house assembly · Noida</option><option>+ register a new supplier first (Suppliers page)…</option></select></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Manufacturer (which factory this box came from)<select style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:15px;background:#ffffff;color:#0f172a"><option>Shenzhen Coldtrace Ltd · China · 36-month warranty</option><option>SentinelX · Faridabad · 24-month warranty</option><option>Teltonika via importer · 24-month warranty · SIM fitted</option><option>+ register a new manufacturer first…</option></select></label>
           <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">GRN no. · auto<input type="text" value="GRN-2026-0044" readonly style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:15px;font-family:'IBM Plex Mono',monospace;color:#4b5565;background:#f3f5f9"></label>
-          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Supplier invoice / PO<input type="text" value="PO-2026-0931" style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:15px;font-family:'IBM Plex Mono',monospace;color:#0f172a"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Manufacturer invoice / PO<input type="text" value="PO-2026-0931" style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:15px;font-family:'IBM Plex Mono',monospace;color:#0f172a"></label>
           <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Model<select style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:15px;background:#ffffff;color:#0f172a"><option>Pro · running, GPS</option><option>HUB · static, mains</option><option>Lite · running, sent out</option><option>Lockbox · BFSI</option><option>Tracker · van, fixed</option></select></label>
           <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Quantity on invoice<input type="text" value="120" style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:15px;color:#0f172a"></label>
         </div>
@@ -59,7 +59,7 @@ MPN26EJ080515062P  867530041122333</textarea>
       <div style="display:flex;flex-direction:column;gap:16px">
         <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px">
           <h2 style="margin:0;font-size:18px;font-weight:600">Boxes waiting to be opened</h2>
-          <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#eef1f6;border:1px solid #e2e6ed"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600">PO-2026-0931</span><span style="flex:1 1 auto;font-size:14px">Shenzhen Coldtrace · 120 Pro · courier delivered 09:40</span><span style="padding:2px 8px;border-radius:9999px;background:#ffffff;color:#4b5565;font-size:12px;font-weight:600;border:1px solid #cbd2dc">this form</span></div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#eef1f6;border:1px solid #e2e6ed"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600">PO-2026-0931</span><span style="flex:1 1 auto;font-size:14px">Shenzhen Coldtrace (China) · 120 Pro · courier delivered 09:40</span><span style="padding:2px 8px;border-radius:9999px;background:#ffffff;color:#4b5565;font-size:12px;font-weight:600;border:1px solid #cbd2dc">this form</span></div>
           <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#eef1f6;border:1px solid #e2e6ed"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600">IH-2026-118</span><span style="flex:1 1 auto;font-size:14px">In-house Noida · 40 HUB · brought in yesterday</span><a href="#" style="font-size:13px;font-weight:500">open ›</a></div>
         </section>
         <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;overflow:hidden">
@@ -75,7 +75,7 @@ MPN26EJ080515062P  867530041122333</textarea>
         </section>
       </div>
     </div>
-    <div style="padding:0 28px"><dc-import name="StageNav" prev="Suppliers.dc.html" prev-label="Suppliers · register first" next="SIM.dc.html" next-label="2 · Fit SIM" color="#1d4ed8" hint-size="100%,82px"></dc-import></div>
+    <div style="padding:0 28px"><dc-import name="StageNav" prev="Suppliers.dc.html" prev-label="Manufacturers · register first" next="SIM.dc.html" next-label="2 · Fit SIM" color="#1d4ed8" hint-size="100%,82px"></dc-import></div>
   </main>
 </div>
 </x-dc>
