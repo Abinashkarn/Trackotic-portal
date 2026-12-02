@@ -57,7 +57,18 @@
       </div>
       <div style="padding:10px 16px;font-size:13px;color:#4b5565;border-top:1px solid #e2e6ed">Devices with tenants (1,012) are listed under each tenant, not here — Inventory is Track0tic's stock only.</div>
     </section>
-    <dc-import name="StageNav" prev="SIM.dc.html" prev-label="3 · Fit SIM" next="QRLabels.dc.html" next-label="4 · QR labels" color="#047857" hint-size="100%,82px"></dc-import>
+        <section style="background:#ffffff;border:1px solid #c7d4fb;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Change model · reclassify stock</h2><span style="font-size:12px;color:#4b5565">today one hardware serves as Pro / HUB / Lite / Tracker — the model is a Track0tic decision, not a factory fact</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;font-size:13px">
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:500">Devices<input type="text" value="TRK-PRO-900410 … 900429 (20 selected)" readonly style="height:40px;width:300px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:13px;background:#f3f5f9;font-family:'IBM Plex Mono',monospace"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:500">From<input type="text" value="Pro" readonly style="height:40px;width:90px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:13px;background:#f3f5f9"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:500">To<select style="height:40px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:13px;background:#ffffff"><option>HUB · static, mains</option><option>Lite · running, sent out</option><option>Tracker · van, fixed</option><option>Lockbox · BFSI</option></select></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:500">Reason<input type="text" placeholder="e.g. Apollo order needs 20 HUB" style="height:40px;width:260px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:13px"></label>
+        <button style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#1d4ed8;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Change 20 devices → HUB</button>
+      </div>
+      <div style="font-size:12px;color:#4b5565">Allowed in stages 1–3 only (not once labelled for a tenant). TRK ID keeps its number but the prefix follows the model (TRK-PRO-900410 → TRK-HUB-900410); QC checklist re-evaluates for the new model; firmware target changes with the model; audit-logged with the reason; Undo 30 s. When the factory ships distinct hardware later, the model comes from the GRN and this box is used only for exceptions.</div>
+    </section>
+    <dc-import name="StageNav" prev="QC.dc.html" prev-label="3 · QC bench" next="QRLabels.dc.html" next-label="4 · QR labels" color="#047857" hint-size="100%,82px"></dc-import>
   </main>
 </div>
 </x-dc>
@@ -65,7 +76,7 @@
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { f: 'all' }; }
   renderVals() {
-    const C = { '1': { disc:'#4b5565', bg:'#eef1f6', fg:'#4b5565', label:'Received' }, '2': { disc:'#b45309', bg:'#fef3e2', fg:'#92400e', label:'QC' }, '3': { disc:'#1d4ed8', bg:'#e8eefc', fg:'#1a43b8', label:'SIM bound · ready' }, '4': { disc:'#047857', bg:'#e6f6ef', fg:'#047857', label:'Labelled · allocated' }, '5': { disc:'#047857', bg:'#e6f6ef', fg:'#047857', label:'Dispatched · GRN pending' }, '!': { disc:'#b91c1c', bg:'#fdecec', fg:'#a61b1b', label:'Fault' } };
+    const C = { '1': { disc:'#4b5565', bg:'#eef1f6', fg:'#4b5565', label:'Received' }, '2': { disc:'#1d4ed8', bg:'#e8eefc', fg:'#1a43b8', label:'SIM fitted · TRK ID · QC next' }, '3': { disc:'#b45309', bg:'#fef3e2', fg:'#92400e', label:'QC passed · ready' }, '4': { disc:'#047857', bg:'#e6f6ef', fg:'#047857', label:'Labelled · allocated' }, '5': { disc:'#047857', bg:'#e6f6ef', fg:'#047857', label:'Dispatched · GRN pending' }, '!': { disc:'#b91c1c', bg:'#fdecec', fg:'#a61b1b', label:'Fault' } };
     const ALL = [
       { n:'1', trk:'—', model:'Pro', serial:'867530041122340', sim:'—', tenant:'—', hb:'never', age:'3 d' },
       { n:'2', trk:'—', model:'Pro', serial:'867530041122331', sim:'—', tenant:'—', hb:'never', age:'on bench' },

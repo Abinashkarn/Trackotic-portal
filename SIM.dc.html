@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Track0tic portal — 3 · Fit SIM</title>
+<title>Track0tic portal — 2 · Fit SIM · TRK ID</title>
 <script src="./support.js?v=7"></script>
 </head>
 <body>
@@ -16,15 +16,15 @@
   <main style="flex:999 1 560px;min-width:0;padding:0 0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
     <div style="padding:16px 28px 0"><dc-import name="TopBar" hint-size="100%,72px"></dc-import></div>
     <div style="background:#e8eefc;border-bottom:3px solid #1d4ed8;padding:20px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
-      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#1d4ed8;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:20px">3</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#1a43b8">STAGE 3 · SIM BOUND · BLUE</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Fit the M2M SIM and wait for the first heartbeat</h1></div></div>
-      <div style="font-size:14px;color:#1a43b8">After this the device is <strong>ready · in stock</strong>. Next: <span style="padding:2px 8px;border-radius:9999px;background:#e6f6ef;color:#047857;font-weight:600">4 QR labels</span> for a tenant</div>
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#1d4ed8;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:20px">2</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#1a43b8">STAGE 2 · SIM FITTED · TRK ID GIVEN · BLUE</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Fit the M2M SIM — the TRK ID is given here</h1></div></div>
+      <div style="font-size:14px;color:#1a43b8">After this the device has its <strong>TRK ID and TRK sticker</strong>. Next: <span style="padding:2px 8px;border-radius:9999px;background:#fef3e2;color:#92400e;font-weight:600">3 QC bench</span> — the tech confirms its telemetry on AWS</div>
     </div>
 
     <div style="padding:0 28px;display:grid;grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr);gap:16px;align-items:start">
       <section style="background:#ffffff;border:2px solid #1d4ed8;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:18px">
         <div style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:12px;border:1px solid {{s1.border}};background:{{s1.bg}}">
           <span style="width:36px;height:36px;border-radius:9999px;background:{{s1.disc}};color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:16px">A</span>
-          <div style="flex:1 1 auto"><div style="font-size:16px;font-weight:600">Scan the TRK sticker put on at QC (or type the TRK ID)</div><div style="font-size:14px;color:#4b5565">Must be stage 2 · passed. Anything else is refused with the reason.</div></div>
+          <div style="flex:1 1 auto"><div style="font-size:16px;font-weight:600">Type the hardware serial (module_sn) from the GRN row, or scan if it already has a sticker</div><div style="font-size:14px;color:#4b5565">Must be stage 1 · received. Anything else is refused with the reason.</div></div>
           <input type="text" value="{{trk}}" onChange="{{setTrk}}" style="width:200px;height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:16px;font-family:'IBM Plex Mono',monospace;color:#0f172a">
         </div>
         <div style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:12px;border:1px solid {{s2.border}};background:{{s2.bg}}">
@@ -34,20 +34,20 @@
         </div>
         <div style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:12px;border:1px solid {{s3.border}};background:{{s3.bg}}">
           <span style="width:36px;height:36px;border-radius:9999px;background:{{s3.disc}};color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:16px">C</span>
-          <div style="flex:1 1 auto"><div style="font-size:16px;font-weight:600">Power on · wait for the first heartbeat</div><div style="font-size:14px;color:#4b5565">{{hbText}}</div></div>
+          <div style="flex:1 1 auto"><div style="font-size:16px;font-weight:600">Fit the SIM · give the TRK ID</div><div style="font-size:14px;color:#4b5565">{{hbText}}</div></div>
           <button onClick="{{bind}}" style="min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#1d4ed8;color:#ffffff;font-size:15px;font-weight:600;cursor:pointer">{{cta}}</button>
         </div>
         <sc-if value="{{bound}}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:#e8eefc;border:1px solid #c7d4fb"><span style="width:36px;height:36px;border-radius:9999px;background:#1d4ed8;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:18px">✓</span><div style="font-size:15px"><strong>Done — {{trk}} has its SIM and is talking to us.</strong> It is ready stock now; put it in the blue bin and scan the next one.<span style="display:block;font-size:12px;color:#4b5565;margin-top:4px">device/status 11:21:08 · sim_number = scanned ICCID ✓ · battery 90 · fix ok · SIM {{iccid}} · audit #88322 · <a href="#" onClick="{{undo}}">Undo (30 s)</a></span></div></div>
+          <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:#e8eefc;border:1px solid #c7d4fb"><span style="width:36px;height:36px;border-radius:9999px;background:#1d4ed8;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:18px">✓</span><div style="font-size:15px"><strong>Done — {{trk}} has its SIM and is talking to us.</strong> It is ready stock now; put it in the blue bin and scan the next one.<span style="display:block;font-size:12px;color:#4b5565;margin-top:4px">TRK ID given · TRK sticker printed · SIM {{iccid}} fitted · next: QC bench confirms telemetry · audit #88322 · <a href="#" onClick="{{undo}}">Undo (30 s)</a></span></div></div>
         </sc-if>
-        <div style="font-size:13px;color:#4b5565">The bind is confirmed only when the unit’s own <span style="font-family:'IBM Plex Mono',monospace">device/status.sim_number</span> equals the ICCID you scanned — a different number means the wrong SIM went in. No status in 3 minutes → the screen says what to check (SIM seated, antenna, power) and offers "Mark faulty". A device is never 'ready' without its own report.</div>
+        <div style="font-size:13px;color:#4b5565">Fitting the SIM <strong>gives the device its TRK ID</strong> and prints the small TRK QR sticker (TRK ID · Track0tic™) — stick it on; the device is scannable from now on. The bind itself is confirmed at the next step: the QC bench powers the unit on and the tech checks the telemetry on AWS — <span style="font-family:'IBM Plex Mono',monospace">device/status.sim_number</span> must equal the ICCID fitted here; a different number means the wrong SIM went in.</div>
       </section>
 
       <div style="display:flex;flex-direction:column;gap:16px">
         <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px">
           <h2 style="margin:0;font-size:18px;font-weight:600">Waiting for a SIM · 38</h2>
           <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:14px"><span style="padding:6px 12px;border-radius:9999px;background:#fef3e2;color:#92400e;font-weight:600">34 Pro</span><span style="padding:6px 12px;border-radius:9999px;background:#fef3e2;color:#92400e;font-weight:600">4 HUB</span><span style="padding:6px 12px;border-radius:9999px;background:#eef1f6;color:#4b5565;font-weight:600">oldest 2 d</span></div>
-          <div style="font-size:14px;color:#4b5565">All passed QC today or yesterday. Trackers and Lockboxes come with the SIM fitted at the factory — they skip this stage.</div>
+          <div style="font-size:14px;color:#4b5565">Received on a GRN, no SIM yet. Trackers and Lockboxes come with the SIM fitted at the factory — they skip this stage.</div>
         </section>
         <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px">
           <h2 style="margin:0;font-size:18px;font-weight:600">SIM pool · Airtel M2M</h2>
@@ -66,19 +66,19 @@
         </section>
       </div>
     </div>
-    <div style="padding:0 28px"><dc-import name="StageNav" prev="QC.dc.html" prev-label="2 · QC" next="SIMPool.dc.html" next-label="SIM pool" color="#1d4ed8" hint-size="100%,82px"></dc-import></div>
+    <div style="padding:0 28px"><dc-import name="StageNav" prev="Receive.dc.html" prev-label="1 · GRN" next="QC.dc.html" next-label="3 · QC bench" color="#b45309" hint-size="100%,82px"></dc-import></div>
   </main>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { trk: 'TRK-PRO-900402', iccid: '89910000000000044721', bound: false }; }
+  constructor(p){ super(p); this.state = { trk: 'MPN26EJ080515060P', iccid: '89910000000000044721', bound: false }; }
   renderVals() {
     const s = this.state; const hasTrk = s.trk.length > 6; const hasSim = s.iccid.length > 10;
     const step = (ok, active) => ({ border: ok ? '#c7d4fb' : active ? '#1d4ed8' : '#e2e6ed', bg: ok ? '#e8eefc' : '#ffffff', disc: ok ? '#1d4ed8' : active ? '#1d4ed8' : '#7a8696' });
     return { trk: s.trk, iccid: s.iccid, bound: s.bound, s1: step(hasTrk, true), s2: step(hasSim, hasTrk), s3: step(s.bound, hasTrk && hasSim),
-      hbText: s.bound ? 'Heartbeat received at 11:21:08' : 'Listening on mqttuat … device sends its first message within 2 minutes of power-on',
-      cta: s.bound ? 'Bound ✓' : 'Bind SIM → wait for heartbeat',
+      hbText: s.bound ? 'TRK-PRO-900402 given · sticker printed 11:21' : 'Insert the SIM, close the tray. The TRK ID is minted and the small TRK sticker prints on the desk printer.',
+      cta: s.bound ? 'Done ✓' : 'Fit SIM → TRK ID → QC bench',
       setTrk: (e) => this.setState({ trk: e.target.value, bound: false }), setIccid: (e) => this.setState({ iccid: e.target.value, bound: false }), bind: () => this.setState({ bound: true }), undo: () => this.setState({ bound: false }) };
   }
 }

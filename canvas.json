@@ -273,7 +273,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "floor",
-   "title": "2 · QC & firmware",
+   "title": "3 · QC bench · tech confirms telemetry on AWS (amber)",
    "w": 1280,
    "x": 1360,
    "y": 1500
@@ -340,7 +340,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "floor",
-   "title": "3 · Fit SIM",
+   "title": "2 · Fit SIM · TRK ID given here (blue)",
    "w": 1280,
    "x": 2720,
    "y": 1500
@@ -570,7 +570,9 @@
   "s-api7",
   "s-search",
   "t-uatmap",
-  "s-uatmap"
+  "s-uatmap",
+  "t-dec1202",
+  "s-dec1202"
  ],
  "notes": {
   "s-alerts": {
@@ -841,7 +843,7 @@
   },
   "s-stagenav": {
    "page": "flow",
-   "text": "Shared Back / Next strip at the bottom of every desk screen, in the stage colour. Operators never hunt the sidebar: Receive → QC → SIM → SIM pool; Inventory → QR labels → Dispatch → Tenant devices → Tickets.",
+   "text": "Shared Back / Next strip at the bottom of every desk screen, in the stage colour. Operators never hunt the sidebar: Receive → Fit SIM → QC → SIM pool; Inventory → QR labels → Dispatch → Tenant devices → Tickets.",
    "w": 620,
    "x": 5060,
    "y": 1310
@@ -1126,6 +1128,21 @@
    "text": "Current UAT build → wireframe: keep · replace · add",
    "kind": "title1",
    "page": "flow"
+  },
+  "s-dec1202": {
+   "x": 0,
+   "y": 4270,
+   "w": 1300,
+   "text": "DECISIONS 2 Dec 2026 (after UAT test) · 1 Search only from the top-bar box, no menu item · 2 one hardware serves Pro/HUB/Lite/Tracker today → Inventory has \"Change model\" (stages 1–3, reason, audit, prefix follows model) · 3 Firmware versions master is mandatory and seeded day one (nothing reaches stock without an approved version) · 4 Admin creates the tenant admin AND all tenant users from Tenant users · 5 BFSI tenants are created now — Axis Bank pilot, no \"Phase 4\" · 6 Device health card per tenant, same card as Axis/Apollo portals · 7 Stage order: 1 GRN → 2 Fit SIM (TRK ID + sticker) → 3 QC (tech confirms telemetry on AWS: module_sn, sim_number, battery, GNSS) → 4 labels → 5 dispatch.",
+   "fill": "pink",
+   "page": "flow"
+  },
+  "t-dec1202": {
+   "x": 0,
+   "y": 4060,
+   "text": "Decisions 2 Dec — the build follows these",
+   "kind": "title1",
+   "page": "flow"
   }
  },
  "order": [
@@ -1142,9 +1159,9 @@
   "Home-OpsSupport.dc.html",
   "Suppliers.dc.html",
   "Receive.dc.html",
-  "QC.dc.html",
   "SIM.dc.html",
   "SIMPool.dc.html",
+  "QC.dc.html",
   "Inventory.dc.html",
   "DeviceDetail.dc.html",
   "QRLabels.dc.html",
