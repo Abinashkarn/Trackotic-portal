@@ -72,12 +72,15 @@ class Component extends DCLogic {
     const r = R[role] || R.admin;
     const floor = role === 'assembly' || role === 'qc' || role === 'support';
     const T = {
-      assembly: [ { n:'1', label:'Receive', sub:'boxes from supplier', count:'2', c:'grey', href:'Receive.dc.html', key:'receive' },
+      assembly: [ { n:'?', label:'Search anything', sub:'device · tenant · person · mobile', count:'', c:'blue', href:'Search.dc.html', key:'search' },
+                  { n:'1', label:'Receive', sub:'boxes from supplier', count:'2', c:'grey', href:'Receive.dc.html', key:'receive' },
                   { n:'3', label:'Fit SIM', sub:'QC-passed, no SIM', count:'38', c:'blue', href:'SIM.dc.html', key:'sim' },
                   { n:'5', label:'Pack & dispatch', sub:'allocated, not sent', count:'16', c:'green', href:'Dispatch.dc.html', key:'dispatch' } ],
-      qc:       [ { n:'2', label:'QC bench', sub:'received, untested', count:'117', c:'amber', href:'QC.dc.html', key:'qc' },
+      qc:       [ { n:'?', label:'Search anything', sub:'device · tenant · person · mobile', count:'', c:'blue', href:'Search.dc.html', key:'search' },
+                  { n:'2', label:'QC bench', sub:'received, untested', count:'117', c:'amber', href:'QC.dc.html', key:'qc' },
                   { n:'!', label:'Faults', sub:'failed · returned', count:'4', c:'red', href:'Returns.dc.html', key:'returns' } ],
-      support:  [ { n:'!', label:'Alerts', sub:'open across tenants', count:'34', c:'red', href:'Alerts.dc.html', key:'alerts' },
+      support:  [ { n:'?', label:'Search anything', sub:'device · tenant · person · mobile', count:'', c:'blue', href:'Search.dc.html', key:'search' },
+                  { n:'!', label:'Alerts', sub:'open across tenants', count:'34', c:'red', href:'Alerts.dc.html', key:'alerts' },
                   { n:'D', label:'Tenant devices', sub:'fall-outs across tenants', count:'3', c:'red', href:'TenantDevices.dc.html', key:'tdevices' },
                   { n:'U', label:'Tenant users', sub:'OTP resend · unlock', count:'3', c:'blue', href:'TenantUsers.dc.html', key:'tusers' },
                   { n:'L', label:'Label requests', sub:'replace · reprint', count:'2', c:'amber', href:'Approvals.dc.html', key:'approvals' } ]
@@ -88,13 +91,14 @@ class Component extends DCLogic {
     const PARENT = { suppliers:'receive', firmware:'qc', calib:'qc', simpool:'sim', devicedetail:'inventory', allocate:'labels', passports:'labels', tcreate:'tenants', tdetail:'tenants', tusers:'tenants', report:'tenants', offboard:'tenants', journeys:'tenants', profiles:'tenants', tickets:'tdevices', trips:'ops', alerts:'ops', approvals:'ops', staff:'admin', reports:'admin', audit:'admin', ref:'admin', datalink:'admin', billing:'admin' };
     const ak = PARENT[a] || a;
     const item2 = (key, label, href, c, sub, badge, badgeBg) => ({ label, href, dot: C[c], bg: ak === key ? '#1d4ed8' : 'transparent', badge: badge || false, badgeBg: badgeBg || '#ef4444', sub });
-    const all = [
+    const searchGroup = { label:'FIND', items:[ item2('search','Search anything','Search.dc.html','blue') ] };
+    const all = [ searchGroup,
       { label:'DEVICES', items:[ item2('receive','Suppliers · GRN','Receive.dc.html','grey'), item2('qc','QC & firmware','QC.dc.html','amber'), item2('sim','Fit SIM · SIM pool','SIM.dc.html','blue'), item2('inventory','Inventory','Inventory.dc.html','none'), item2('labels','QR labels = allocate','QRLabels.dc.html','green'), item2('dispatch','Pack & dispatch','Dispatch.dc.html','green'), item2('returns','Faults & returns','Returns.dc.html','red') ] },
       { label:'TENANTS', items:[ item2('tenants','Tenants','Tenants.dc.html','none'), item2('tdevices','Tenant devices & tickets','TenantDevices.dc.html','red','', '3') ] },
       { label:'OPERATIONS', items:[ item2('ops','Queue · trips, alerts, approvals','Alerts.dc.html','none','', '36') ] },
       { label:'ADMIN', items:[ item2('admin','Settings & reports','RefData.dc.html','none') ] }
     ];
-    const salesGroups = [ all[1], { label:'OPERATIONS', items:[ item2('ops','Queue · approvals','Approvals.dc.html','none') ] }, { label:'ADMIN', items:[ item2('admin','Reports & billing','Reports.dc.html','none') ] } ];
+    const salesGroups = [ searchGroup, all[2], { label:'OPERATIONS', items:[ item2('ops','Queue · approvals','Approvals.dc.html','none') ] }, { label:'ADMIN', items:[ item2('admin','Reports & billing','Reports.dc.html','none') ] } ];
     const isSales = role === 'sales' || role === 'saleshead' || role === 'salesscoped';
     // Admin: 7 areas only. The sub-pages of the area you are in show underneath ("Inside …"). Nothing scrolls.
     const full = role === 'admin';
