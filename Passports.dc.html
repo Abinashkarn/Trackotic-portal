@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Track0tic portal — 12 → 14 · Passport QR: request → make → print / save</title>
+<title>Track0tic portal — 8 · Passport QR: needed → make → print / save</title>
 <script src="./support.js?v=7"></script>
 </head>
 <body>
@@ -17,11 +17,11 @@
     <div style="padding:16px 28px 0;display:flex;flex-direction:column;gap:12px"><dc-import name="TopBar" hint-size="100%,72px"></dc-import>
     <dc-import name="StageStrip" active="{{active}}" hint-size="100%,96px"></dc-import></div>
     <div style="background:#e6f6ef;border-bottom:3px solid #047857;padding:20px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
-      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#047857;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:18px">{{active}}</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#047857">STEPS 12 → 14 · PASSPORT QR (PRODUCT) · ONLY FOR TENANTS THAT USE PASSPORTS</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Passport QR — the tenant asks (12) · Track0tic makes it (13) · print or save → it shows on the tenant portal (14)</h1></div></div>
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#047857;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:18px">8</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#047857">STEP 8 · PASSPORT QR (PRODUCT) · ONE STEP: NEEDED → MAKE → PRINT OR SAVE · ONLY FOR TENANTS THAT USE PASSPORTS</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Passport QR — the tenant asks · Track0tic makes it · print here or save → it shows on the tenant portal</h1></div></div>
       <div style="display:flex;gap:6px;padding:4px;border-radius:12px;background:#ffffff;border:1px solid #9fd8bd">
-        <button onClick="{{tabReq}}" style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:{{tb.req}};color:{{tc.req}};font-size:14px;font-weight:600;cursor:pointer">12 · Requests · 3</button>
-        <button onClick="{{tabMake}}" style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:{{tb.make}};color:{{tc.make}};font-size:14px;font-weight:600;cursor:pointer">13 · Make passport QRs</button>
-        <button onClick="{{tabOut}}" style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:{{tb.out}};color:{{tc.out}};font-size:14px;font-weight:600;cursor:pointer">14 · Print / Saved</button>
+        <button onClick="{{tabReq}}" style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:{{tb.req}};color:{{tc.req}};font-size:14px;font-weight:600;cursor:pointer">Needed · 3</button>
+        <button onClick="{{tabMake}}" style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:{{tb.make}};color:{{tc.make}};font-size:14px;font-weight:600;cursor:pointer">Make</button>
+        <button onClick="{{tabOut}}" style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:{{tb.out}};color:{{tc.out}};font-size:14px;font-weight:600;cursor:pointer">Print / Save</button>
         <button onClick="{{tabVoid}}" style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:{{tb.void}};color:{{tc.void}};font-size:14px;font-weight:600;cursor:pointer">Void</button>
       </div>
     </div>
@@ -29,13 +29,13 @@
     <div style="padding:0 28px;display:flex;flex-direction:column;gap:16px">
     <sc-if value="{{isReq}}" hint-placeholder-val="{{ true }}">
     <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
-      <div style="padding:12px 16px;border-bottom:1px solid #e2e6ed;font-size:14px;color:#4b5565"><strong style="color:#0f172a">Step 12 · the tenant needs passport QRs for its product.</strong> A tenant's "Request passport QRs" in its own portal lands here; an email or call is typed in by Admin. Each request says quantity, label size (by product) and who prints. "Make" opens step 13 with the request loaded.</div>
+      <div style="padding:12px 16px;border-bottom:1px solid #e2e6ed;font-size:14px;color:#4b5565"><strong style="color:#0f172a">8 · Needed: the tenant needs passport QRs for its product.</strong> A tenant's "Request passport QRs" in its own portal lands here; an email or call is typed in by Admin. Each request says quantity, label size (by product) and who prints. "Make" opens the Make tab with the request loaded.</div>
       <table style="width:100%;font-size:14px">
         <thead><tr style="text-align:left;color:#4b5565;font-size:13px"><th style="padding:10px 16px;font-weight:500">Request</th><th style="padding:10px 8px;font-weight:500">Tenant · by</th><th style="padding:10px 8px;font-weight:500">Quantity · size</th><th style="padding:10px 8px;font-weight:500">Who prints</th><th style="padding:10px 8px;font-weight:500">Raised</th><th style="padding:10px 16px;font-weight:500;text-align:right">Action</th></tr></thead>
         <tbody>
-          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace">PR-0031</td><td style="padding:10px 8px">TEST Apollo · Apollo Test Admin (portal)</td><td style="padding:10px 8px">500 × 40 × 25 standard</td><td style="padding:10px 8px">Tenant prints from its portal</td><td style="padding:10px 8px;color:#4b5565">3 h</td><td style="padding:10px 16px;text-align:right"><button onClick="{{tabMake}}" style="min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#047857;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer">Make → 13 ›</button></td></tr>
-          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace">PR-0030</td><td style="padding:10px 8px">TEST Lab · Lab Test Admin (portal)</td><td style="padding:10px 8px">2,000 × tube 25 × 15</td><td style="padding:10px 8px">Track0tic prints · courier</td><td style="padding:10px 8px;color:#4b5565">yesterday</td><td style="padding:10px 8px;text-align:right"><button onClick="{{tabMake}}" style="min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#047857;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer">Make → 13 ›</button></td></tr>
-          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace">PR-0029</td><td style="padding:10px 8px">TEST Adroit · SCM (email, typed by Admin)</td><td style="padding:10px 8px">1,000 × 40 × 25</td><td style="padding:10px 8px">Tenant prints</td><td style="padding:10px 8px;color:#4b5565">2 d</td><td style="padding:10px 16px;text-align:right"><span style="font-size:13px;color:#92400e">blocked · tenant has no admin yet (6)</span></td></tr>
+          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace">PR-0031</td><td style="padding:10px 8px">TEST Apollo · Apollo Test Admin (portal)</td><td style="padding:10px 8px">500 × 40 × 25 standard</td><td style="padding:10px 8px">Tenant prints from its portal</td><td style="padding:10px 8px;color:#4b5565">3 h</td><td style="padding:10px 16px;text-align:right"><button onClick="{{tabMake}}" style="min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#047857;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer">Make ›</button></td></tr>
+          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace">PR-0030</td><td style="padding:10px 8px">TEST Lab · Lab Test Admin (portal)</td><td style="padding:10px 8px">2,000 × tube 25 × 15</td><td style="padding:10px 8px">Track0tic prints · courier</td><td style="padding:10px 8px;color:#4b5565">yesterday</td><td style="padding:10px 8px;text-align:right"><button onClick="{{tabMake}}" style="min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#047857;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer">Make ›</button></td></tr>
+          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace">PR-0029</td><td style="padding:10px 8px">TEST Adroit · SCM (email, typed by Admin)</td><td style="padding:10px 8px">1,000 × 40 × 25</td><td style="padding:10px 8px">Tenant prints</td><td style="padding:10px 8px;color:#4b5565">2 d</td><td style="padding:10px 16px;text-align:right"><span style="font-size:13px;color:#92400e">blocked · tenant has no admin yet (4)</span></td></tr>
         </tbody>
       </table>
       <div style="padding:12px 16px;border-top:1px solid #e2e6ed;font-size:13px;color:#4b5565">TEST Axis Bank (cash-van) has no passports — device QR only. <a href="#" onClick="{{tabMake}}">Type a request by hand ›</a></div>
@@ -45,7 +45,7 @@
     <sc-if value="{{isMake}}" hint-placeholder-val="{{ false }}">
     <div style="display:grid;grid-template-columns:minmax(0, 1.1fr) minmax(0, 0.9fr);gap:16px;align-items:start">
       <section style="background:#ffffff;border:2px solid #047857;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Step 13 · Make passport QRs · request PR-0031</h2><span style="font-size:13px;color:#4b5565">Track0tic is the issuer; the tenant never mints</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Make passport QRs · request PR-0031</h2><span style="font-size:13px;color:#4b5565">Track0tic is the issuer; the tenant never mints</span></div>
         <div style="display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);gap:10px">
           <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Tenant<select style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;background:#ffffff;color:#0f172a"><option>TEST Apollo Pharmacy</option><option>TEST Lab Diagnostics</option><option>TEST Adroit Agencies</option></select></label>
           <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Quantity (book of 1–5,000)<input type="text" value="500" style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:16px;text-align:center;color:#0f172a"></label>
@@ -53,10 +53,10 @@
           <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Temperature profile<select style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;background:#ffffff;color:#0f172a"><option>2–8 °C vaccine</option><option>15–25 °C</option><option>−20 °C frozen</option></select></label>
         </div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-          <button onClick="{{make}}" style="min-height:52px;padding:0 20px;border:0;border-radius:12px;background:#047857;color:#ffffff;font-size:16px;font-weight:600;cursor:pointer">Make 500 passport QRs for TEST Apollo → step 14</button>
+          <button onClick="{{make}}" style="min-height:52px;padding:0 20px;border:0;border-radius:12px;background:#047857;color:#ffffff;font-size:16px;font-weight:600;cursor:pointer">Make 500 passport QRs for TEST Apollo → Print / Save</button>
           <span style="font-size:13px;color:#4b5565">Above 10,000 → Approvals. Each QR: tenant name + 8-character alphanumeric code + Powered by Track0tic™.</span>
         </div>
-        <sc-if value="{{made}}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;border-radius:8px;background:#e6f6ef;border:1px solid #9fd8bd;font-size:14px;color:#047857"><strong>Made — book TESTAPOLLO-PB-0001 · 500 passport QRs.</strong> Now choose on step 14: print here, or save — a saved book appears on the tenant portal for them to print. <a href="#" onClick="{{tabOut}}" style="color:#047857;font-weight:600">Go to 14 ›</a></div></sc-if>
+        <sc-if value="{{made}}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;border-radius:8px;background:#e6f6ef;border:1px solid #9fd8bd;font-size:14px;color:#047857"><strong>Made — book TESTAPOLLO-PB-0001 · 500 passport QRs.</strong> Now choose Print / Save: print here, or save — a saved book appears on the tenant portal for them to print. <a href="#" onClick="{{tabOut}}" style="color:#047857;font-weight:600">Go to Print / Save ›</a></div></sc-if>
       </section>
       <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">
         <h2 style="margin:0;font-size:16px;font-weight:600">Passport label preview · 40 × 25 mm · what every passport must carry</h2>
@@ -76,7 +76,7 @@
 
     <sc-if value="{{isOut}}" hint-placeholder-val="{{ false }}">
     <section style="background:#ffffff;border:2px solid #047857;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Step 14 · Print or Save · book TESTAPOLLO-PB-0001 · 500 × 40 × 25 · TEST Apollo Pharmacy</h2><span style="font-size:13px;color:#4b5565">the two buttons are the whole step</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Print or Save · book TESTAPOLLO-PB-0001 · 500 × 40 × 25 · TEST Apollo Pharmacy</h2><span style="font-size:13px;color:#4b5565">the two buttons are the whole step</span></div>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
         <button onClick="{{printIt}}" style="min-height:52px;padding:0 20px;border:0;border-radius:12px;background:#047857;color:#ffffff;font-size:16px;font-weight:600;cursor:pointer">Print here (PDF · ZPL) → courier to tenant</button>
         <button onClick="{{saveIt}}" style="min-height:52px;padding:0 20px;border:2px solid #047857;border-radius:12px;background:#ffffff;color:#047857;font-size:16px;font-weight:600;cursor:pointer">Save → shows on the tenant portal for them to print</button>
@@ -88,7 +88,7 @@
       <div style="padding:12px 16px;border-bottom:1px solid #e2e6ed;font-size:16px;font-weight:600">All passport books · printed or saved</div>
       <div style="overflow-x:auto">
       <table style="width:100%;font-size:14px;min-width:900px">
-        <thead><tr style="text-align:left;color:#4b5565;font-size:13px"><th style="padding:10px 16px;font-weight:500">Book</th><th style="padding:10px 8px;font-weight:500">Tenant</th><th style="padding:10px 8px;font-weight:500">Qty · size</th><th style="padding:10px 8px;font-weight:500">Step 14 choice</th><th style="padding:10px 8px;font-weight:500">On tenant portal</th><th style="padding:10px 8px;font-weight:500">Used · void</th><th style="padding:10px 8px;font-weight:500">Files</th><th style="padding:10px 16px;font-weight:500;text-align:right">Status</th></tr></thead>
+        <thead><tr style="text-align:left;color:#4b5565;font-size:13px"><th style="padding:10px 16px;font-weight:500">Book</th><th style="padding:10px 8px;font-weight:500">Tenant</th><th style="padding:10px 8px;font-weight:500">Qty · size</th><th style="padding:10px 8px;font-weight:500">Choice</th><th style="padding:10px 8px;font-weight:500">On tenant portal</th><th style="padding:10px 8px;font-weight:500">Used · void</th><th style="padding:10px 8px;font-weight:500">Files</th><th style="padding:10px 16px;font-weight:500;text-align:right">Status</th></tr></thead>
         <tbody>
           <sc-for list="{{books}}" as="b" hint-placeholder-count="4"><tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-weight:600">{{b.book}}</td><td style="padding:10px 8px">{{b.tenant}}</td><td style="padding:10px 8px">{{b.qty}}</td><td style="padding:10px 8px">{{b.choice}}</td><td style="padding:10px 8px">{{b.portal}}</td><td style="padding:10px 8px">{{b.used}}</td><td style="padding:10px 8px"><a href="#">PDF</a> · <a href="#">ZPL</a> · <a href="#">CSV</a></td><td style="padding:10px 16px;text-align:right"><span style="padding:2px 8px;border-radius:9999px;background:{{b.bg}};color:{{b.fg}};font-size:12px;font-weight:600">{{b.s}}</span></td></tr></sc-for>
         </tbody>
@@ -109,7 +109,7 @@
       <button style="min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#b91c1c;color:#ffffff;font-size:14px;font-weight:600;cursor:pointer;align-self:flex-start">Void 097FQYD7 → send for approval</button>
     </section>
     </sc-if>
-    <dc-import name="StageNav" prev="Bucket.dc.html?step=11" prev-label="11 · Delivered" next="Returns.dc.html" next-label="R · Reverse logistics" color="#6d28d9" hint-size="100%,82px"></dc-import>
+    <dc-import name="StageNav" prev="QRLabels.dc.html" prev-label="7 · Device QR" next="Dispatch.dc.html" next-label="9 · Dispatched" color="#6d28d9" hint-size="100%,82px"></dc-import>
     </div>
   </main>
 </div>
@@ -120,11 +120,11 @@ class Component extends DCLogic {
   renderVals() { const t = this.state.tab; const on = (k) => t === k ? '#047857' : 'transparent'; const oc = (k) => t === k ? '#ffffff' : '#0f172a';
     const C = { g:{ bg:'#e6f6ef', fg:'#047857' }, b:{ bg:'#e8eefc', fg:'#1a43b8' }, n:{ bg:'#eef1f6', fg:'#4b5565' } };
     const books = [
-      { book:'TESTAPOLLO-PB-0001', tenant:'TEST Apollo Pharmacy', qty:'500 · 40 × 25', choice: this.state.out === 'print' ? 'Print here' : this.state.out === 'save' ? 'Saved' : '— choose above', portal: this.state.out ? 'yes · Print labels' : 'not yet', used:'0 · 0', s: this.state.out === 'print' ? 'printing · courier' : this.state.out === 'save' ? 'on tenant portal' : 'made · step 14 pending', c: this.state.out ? 'g' : 'b' },
+      { book:'TESTAPOLLO-PB-0001', tenant:'TEST Apollo Pharmacy', qty:'500 · 40 × 25', choice: this.state.out === 'print' ? 'Print here' : this.state.out === 'save' ? 'Saved' : '— choose above', portal: this.state.out ? 'yes · Print labels' : 'not yet', used:'0 · 0', s: this.state.out === 'print' ? 'printing · courier' : this.state.out === 'save' ? 'on tenant portal' : 'made · print / save pending', c: this.state.out ? 'g' : 'b' },
       { book:'TESTLAB-PB-0002', tenant:'TEST Lab Diagnostics', qty:'2,000 · tube 25 × 15', choice:'Saved', portal:'yes · 1,580 printed by tenant', used:'420 · 2', s:'in use', c:'g' },
       { book:'TESTADROIT-PB-0004', tenant:'TEST Adroit Agencies', qty:'24 · 40 × 25', choice:'Print here', portal:'yes · couriered 22 Oct', used:'6 · 0', s:'in use', c:'g' },
       { book:'TESTADROIT-PB-0003', tenant:'TEST Adroit Agencies', qty:'3 · 25 × 15', choice:'Saved', portal:'yes', used:'3 · 0', s:'used up', c:'n' } ].map(b => ({ ...b, bg: C[b.c].bg, fg: C[b.c].fg }));
-    return { active: t === 'make' ? '13' : t === 'out' ? '14' : '12', isReq: t === 'req', isMake: t === 'make', isOut: t === 'out', isVoid: t === 'void', made: this.state.made, printed: this.state.out === 'print', savedNow: this.state.out === 'save', books,
+    return { active: '8', isReq: t === 'req', isMake: t === 'make', isOut: t === 'out', isVoid: t === 'void', made: this.state.made, printed: this.state.out === 'print', savedNow: this.state.out === 'save', books,
       tb: { req: on('req'), make: on('make'), out: on('out'), void: on('void') }, tc: { req: oc('req'), make: oc('make'), out: oc('out'), void: oc('void') },
       tabReq: () => this.setState({ tab: 'req' }), tabMake: () => this.setState({ tab: 'make' }), tabOut: () => this.setState({ tab: 'out' }), tabVoid: () => this.setState({ tab: 'void' }),
       make: () => this.setState({ made: true }), printIt: () => this.setState({ out: 'print' }), saveIt: () => this.setState({ out: 'save' }) }; }

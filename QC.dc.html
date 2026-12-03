@@ -15,10 +15,10 @@
   <dc-import name="Sidebar" role="qc" active="qc" hint-size="240px,900px"></dc-import>
   <main style="flex:999 1 560px;min-width:0;padding:0 0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
     <div style="padding:16px 28px 0"><dc-import name="TopBar" hint-size="100%,72px"></dc-import>
-    <dc-import name="StageStrip" active="3" hint-size="100%,96px"></dc-import>
-    <details style="font-size:13px;color:#4b5565"><summary style="cursor:pointer;font-weight:600;color:#1a43b8;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #c7d4fb;border-radius:9999px;background:#e8eefc">ⓘ How QC works · what the tech checks on AWS</summary><div style="margin-top:8px"><div style="font-size:13px;color:#4b5565">Scan the TRK sticker put on at Fit SIM, then <strong>power the unit on</strong>. It connects to the broker and publishes <span style="font-family:'IBM Plex Mono',monospace">device/status</span>; the <strong>tech confirms the telemetry on AWS</strong> — same module_sn, sim_number equal to the fitted ICCID, battery, GNSS, temperature. Readings below come straight from device/status and device/poll. Pass → step 4 · Confirmed → 5 · ready for ship (no firmware step blocks it: the installed firmware_ver is recorded, an approved version is set from the Firmware page).</div></div></details></div>
+    <dc-import name="StageStrip" active="2" hint-size="100%,96px"></dc-import>
+    <details style="font-size:13px;color:#4b5565"><summary style="cursor:pointer;font-weight:600;color:#1a43b8;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #c7d4fb;border-radius:9999px;background:#e8eefc">ⓘ How QC works · what the tech checks on AWS</summary><div style="margin-top:8px"><div style="font-size:13px;color:#4b5565">Scan the TRK sticker put on at Fit SIM, then <strong>power the unit on</strong>. It connects to the broker and publishes <span style="font-family:'IBM Plex Mono',monospace">device/status</span>; the <strong>tech confirms the telemetry on AWS</strong> — same module_sn, sim_number equal to the fitted ICCID, battery, GNSS, temperature. Readings below come straight from device/status and device/poll. Pass → Device OK → 3 · ready for ship (no firmware step blocks it: the installed firmware_ver is recorded, an approved version is set from the Firmware page).</div></div></details></div>
     <div style="background:#fef3e2;border-bottom:3px solid #b45309;padding:20px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
-      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#b45309;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:20px">3</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#92400e">STEP 3 → 4 · CONFIRM TELEMETRY ON THE SERVER → CONFIRMED · AMBER</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Confirm telemetry data on the server (AWS) — then the device is Confirmed</h1></div></div>
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#b45309;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:20px">2</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#92400e">PART OF STEP 2 · BENCH DETAIL · HEARTBEAT ON THE SERVER → DEVICE OK · AMBER</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Bench detail — the heartbeat on the server (AWS) and what it carries; pass = Device OK</h1></div></div>
       <div style="display:flex;gap:10px;align-items:center"><span style="font-size:14px;color:#92400e">Pass → <span style="padding:2px 8px;border-radius:9999px;background:#e6f6ef;color:#047857;font-weight:600">3 ready · 4 labels</span> · Fail → <span style="padding:2px 8px;border-radius:9999px;background:#fdecec;color:#a61b1b;font-weight:600">! faults</span></span><a href="P-Scan.dc.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:#1d4ed8;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none">Scan device</a></div>
     </div>
 
@@ -54,7 +54,7 @@
         </div>
         <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#f3f5f9;font-size:14px"><span style="font-weight:600">Firmware</span><span style="font-family:'IBM Plex Mono',monospace">pro-3.1.0</span><span style="color:#4b5565">approved build · flashed 11:14 · reboot ok</span><a href="#" style="margin-left:auto;font-weight:500">re-flash</a></div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:4px;border-top:1px solid #e2e6ed">
-          <sc-if value="{{allPass}}" hint-placeholder-val="{{ false }}"><button onClick="{{finish}}" style="min-height:52px;padding:0 22px;border:0;border-radius:12px;background:#1d4ed8;color:#ffffff;font-size:16px;font-weight:600;cursor:pointer">All passed · telemetry confirmed → 4 · Confirmed</button></sc-if>
+          <sc-if value="{{allPass}}" hint-placeholder-val="{{ false }}"><button onClick="{{finish}}" style="min-height:52px;padding:0 22px;border:0;border-radius:12px;background:#1d4ed8;color:#ffffff;font-size:16px;font-weight:600;cursor:pointer">All passed · telemetry confirmed → Device OK · 3 · ready</button></sc-if>
           <sc-if value="{{anyFail}}" hint-placeholder-val="{{ false }}"><button onClick="{{finish}}" style="min-height:52px;padding:0 22px;border:0;border-radius:12px;background:#b91c1c;color:#ffffff;font-size:16px;font-weight:600;cursor:pointer">Mark faulty → faults list</button></sc-if>
           <sc-if value="{{pending}}" hint-placeholder-val="{{ true }}"><span style="min-height:52px;display:inline-flex;align-items:center;padding:0 22px;border-radius:12px;background:#eef1f6;color:#4b5565;font-size:16px;font-weight:600">{{left}} checks left</span></sc-if>
           <sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><span style="padding:8px 12px;border-radius:8px;background:{{doneBg}};color:{{doneFg}};font-size:14px;font-weight:600">{{doneText}}</span></sc-if>
@@ -62,7 +62,7 @@
         </div>
       </section>
     </div>
-    <div style="padding:0 28px"><dc-import name="StageNav" prev="SIM.dc.html" prev-label="2 · Fit SIM" next="Inventory.dc.html" next-label="4 · Confirmed (device card) → 5 · Ready" color="#047857" hint-size="100%,82px"></dc-import></div>
+    <div style="padding:0 28px"><dc-import name="StageNav" prev="SIM.dc.html" prev-label="2 · SIM fitted" next="Inventory.dc.html" next-label="3 · Inventory · ready for ship" color="#047857" hint-size="100%,82px"></dc-import></div>
   </main>
 </div>
 </x-dc>
@@ -78,7 +78,7 @@ class Component extends DCLogic {
       pass: () => this.setState({ res: { ...res, [c.k]: 'p' }, done: false }), fail: () => this.setState({ res: { ...res, [c.k]: 'f' }, done: false }) }; });
     const vals = CH.map(c => res[c.k]); const anyFail = vals.includes('f'); const allPass = vals.every(v => v === 'p'); const left = vals.filter(v => !v).length;
     return { queue, cur: Q[s.cur], checks, allPass: allPass && !s.done, anyFail: anyFail && !s.done, pending: !allPass && !anyFail && !s.done, left, done: s.done,
-      doneBg: anyFail ? '#fdecec' : '#e8eefc', doneFg: anyFail ? '#a61b1b' : '#1a43b8', doneText: anyFail ? 'Marked faulty — it is on the faults list for a decision. (sensor drift · audit #88310)' : 'Passed — TRK-PRO-900402 is talking to AWS with the right SIM. It is now 4 · Confirmed · 5 · ready for ship. (audit #88310)',
+      doneBg: anyFail ? '#fdecec' : '#e8eefc', doneFg: anyFail ? '#a61b1b' : '#1a43b8', doneText: anyFail ? 'Marked faulty — it is on the faults list for a decision. (sensor drift · audit #88310)' : 'Passed — TRK-PRO-900402 is talking to AWS with the right SIM. It is now Device OK → 3 · ready for ship. (audit #88310)',
       finish: () => this.setState({ done: true }) };
   }
 }

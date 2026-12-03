@@ -15,7 +15,7 @@
    "expand": "fill",
    "h": 900,
    "page": "tenants",
-   "title": "8 · Allocated devices (AL- record)",
+   "title": "6 · Allocated devices (AL- record)",
    "w": 1280,
    "x": 1360,
    "y": 1800
@@ -72,7 +72,7 @@
    "expand": "fill",
    "h": 900,
    "page": "floor",
-   "title": "4 · Confirmed · device card",
+   "title": "Device card",
    "w": 1280,
    "x": 1360,
    "y": 3000
@@ -82,7 +82,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "floor",
-   "title": "10 · Dispatched · courier or by hand",
+   "title": "9 · Dispatched · courier or by hand",
    "w": 1280,
    "x": 0,
    "y": 4500
@@ -147,7 +147,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "floor",
-   "title": "5 · Inventory · ready for ship",
+   "title": "3 · Inventory · ready for ship",
    "w": 1280,
    "x": 0,
    "y": 3000
@@ -254,7 +254,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "tenants",
-   "title": "12–14 · Passport QR: request → make → print / save",
+   "title": "8 · Passport QR: needed → make → print / save",
    "w": 1280,
    "x": 2720,
    "y": 1800
@@ -273,7 +273,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "floor",
-   "title": "3 · Confirm telemetry on server → 4 · Confirmed",
+   "title": "Bench detail (part of 2) · heartbeat on AWS",
    "w": 1280,
    "x": 1360,
    "y": 1500
@@ -283,7 +283,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "floor",
-   "title": "9 · Device QR · print or save for later",
+   "title": "7 · Device QR · Track0tic ID created · print or save",
    "w": 1280,
    "x": 2720,
    "y": 3000
@@ -330,7 +330,7 @@
    "expand": "fill",
    "h": 900,
    "page": "floor",
-   "title": "R · Reverse logistics · sale return → back to 9",
+   "title": "R · Reverse logistics · sale return → back to 7",
    "w": 1280,
    "x": 2720,
    "y": 4500
@@ -340,7 +340,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "floor",
-   "title": "2 · Fit SIM · TRK ID given here (blue)",
+   "title": "2 · SIM fitted · heartbeat started → Device OK",
    "w": 1280,
    "x": 2720,
    "y": 1500
@@ -396,7 +396,7 @@
    "h": 1560,
    "is_interactive": true,
    "page": "tenants",
-   "title": "6 · Tenant onboarding",
+   "title": "4 · Tenant onboarding",
    "w": 1280,
    "x": 1360,
    "y": 0
@@ -484,7 +484,7 @@
    "w": 1280,
    "h": 56,
    "page": "flow",
-   "title": "Shared · 14-step stepper + R",
+   "title": "Shared · 10-step stepper + R",
    "expand": "fill",
    "is_interactive": true
   },
@@ -493,7 +493,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "tenants",
-   "title": "7 · Allocate devices to a tenant",
+   "title": "5 · Allocate devices to a tenant",
    "w": 1280,
    "x": 4080,
    "y": 1800
@@ -606,7 +606,8 @@
   "s-stagestrip",
   "s-12steps",
   "s-bucket",
-  "s-14steps"
+  "s-14steps",
+  "s-final"
  ],
  "notes": {
   "s-alerts": {
@@ -1209,6 +1210,14 @@
    "fill": "green",
    "page": "flow",
    "text": "DECISION 3 Dec 16:02 — 14 STEPS + R. After 9 · Device QR: 10 · Dispatched (courier with AWB, or delivered by hand by our own person — both recorded) → 11 · Delivered (tenant confirms / POD). Passport becomes 12 need · 13 QR · 14 Print/Save. R · Reverse logistics = sale return / replacement / fault: return received → telemetry re-checked → re-enters at 9 with a NEW Device QR (old label voided) — NOT at 7. Counts/API per bucket: open (no answer yet). Work screens stay 7 + Dispatch + Returns; 4, 8, 11 are results shown on cards/buckets."
+  },
+  "s-final": {
+   "x": 0,
+   "y": 5160,
+   "w": 1300,
+   "fill": "green",
+   "page": "flow",
+   "text": "FINAL 3 Dec 16:24 — 10 STEPS + R. 1 Receive (module_sn + IMEI: type / Excel / scan) · 2 SIM fitted → heartbeat started → Device OK (one step; no ID yet) · 3 Inventory ready · 4 Tenant onboarding · 5 Allocation (module_sn) · 6 Allocated (AL-) · 7 Device QR — the Track0tic ID is CREATED here, label = tenant name + ID + QR + Powered by Track0tic™, print or save · 8 Passport QR (needed → make → print / save, one step) · 9 Dispatched (courier or by hand) · 10 Delivered (tenant confirms) · R Reverse logistics → heartbeat re-check → back to 7 with a new Device QR. Until 7 the device is known only by module_sn (+ IMEI, ICCID). Every Home tile opens its bucket."
   }
  },
  "order": [

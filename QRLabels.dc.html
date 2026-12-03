@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Track0tic portal — 9 · Device QR (print or save for later)</title>
+<title>Track0tic portal — 7 · Device QR (print or save for later)</title>
 <script src="./support.js?v=7"></script>
 </head>
 <body>
@@ -15,9 +15,9 @@
   <dc-import name="Sidebar" role="admin" active="labels" hint-size="240px,900px"></dc-import>
   <main style="flex:999 1 560px;min-width:0;padding:0 0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
     <div style="padding:16px 28px 0;display:flex;flex-direction:column;gap:12px"><dc-import name="TopBar" hint-size="100%,72px"></dc-import>
-    <dc-import name="StageStrip" active="9" hint-size="100%,96px"></dc-import></div>
+    <dc-import name="StageStrip" active="7" hint-size="100%,96px"></dc-import></div>
     <div style="background:#e6f6ef;border-bottom:3px solid #047857;padding:20px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
-      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#047857;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:20px">9</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#047857">STEP 9 · DEVICE QR · FOR DEVICES ALLOCATED IN STEP 7–8</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Device QR — tenant name + alphanumeric ID + Powered by Track0tic™ · print now or save for later</h1></div></div>
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#047857;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:20px">7</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#047857">STEP 7 · DEVICE QR · THE TRACK0TIC ID IS CREATED HERE · FOR DEVICES ALLOCATED IN 5–6</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Device QR — the Track0tic ID is created here: tenant name + alphanumeric ID + Powered by Track0tic™ · print now or save for later</h1></div></div>
       <div style="font-size:14px;color:#047857">Printer: <strong>PDF · A4</strong> (default) · ZPL when a label printer is connected · every print and save is an audit event</div>
     </div>
 
@@ -26,13 +26,13 @@
         <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">
           <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:16px;font-weight:600">Which tenant?</h2><span style="font-size:13px;color:#4b5565">only devices already allocated to this tenant appear below</span></div>
           <select onChange="{{setTenant}}" style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:15px;background:#ffffff;color:#0f172a"><option value="apollo">TEST Apollo Pharmacy · pharmacy chain portal</option><option value="axis">TEST Axis Bank · cash-van portal</option><option value="adroit">TEST Adroit Agencies · distributor portal</option><option value="testlab">TEST Lab Diagnostics · lab device-only</option></select>
-          <div style="font-size:14px;color:#4b5565">{{t.has}} · <a href="Allocate.dc.html">8 · allocation record</a> · <a href="Allocation.dc.html">7 · allocate more</a></div>
+          <div style="font-size:14px;color:#4b5565">{{t.has}} · <a href="Allocate.dc.html">6 · allocation record</a> · <a href="Allocation.dc.html">5 · allocate more</a></div>
         </section>
 
         <section style="background:#ffffff;border:2px solid #047857;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Allocated devices without a printed QR · {{t.short}}</h2><span style="font-size:13px;color:#4b5565">{{picked}} of {{t.rows.length}} selected</span></div>
           <table style="width:100%;font-size:14px">
-            <thead><tr style="text-align:left;color:#4b5565;font-size:13px"><th style="padding:6px 8px;font-weight:500;width:36px"><input type="checkbox" checked="{{allOn}}" onChange="{{toggleAll}}" style="width:18px;height:18px"></th><th style="padding:6px 8px;font-weight:500">Track0tic ID (alphanumeric)</th><th style="padding:6px 8px;font-weight:500">Model</th><th style="padding:6px 8px;font-weight:500">Allocation</th><th style="padding:6px 8px;font-weight:500">QR</th></tr></thead>
+            <thead><tr style="text-align:left;color:#4b5565;font-size:13px"><th style="padding:6px 8px;font-weight:500;width:36px"><input type="checkbox" checked="{{allOn}}" onChange="{{toggleAll}}" style="width:18px;height:18px"></th><th style="padding:6px 8px;font-weight:500">module_sn → Track0tic ID (created on print / save)</th><th style="padding:6px 8px;font-weight:500">Model</th><th style="padding:6px 8px;font-weight:500">Allocation</th><th style="padding:6px 8px;font-weight:500">QR</th></tr></thead>
             <tbody>
               <sc-for list="{{t.rows}}" as="r" hint-placeholder-count="4"><tr style="border-top:1px solid #e2e6ed"><td style="padding:8px"><input type="checkbox" checked="{{r.on}}" onChange="{{r.toggle}}" style="width:18px;height:18px"></td><td style="padding:8px;font-family:'IBM Plex Mono',monospace;font-weight:600">{{r.id}}</td><td style="padding:8px">{{r.model}}</td><td style="padding:8px;color:#4b5565">{{r.al}}</td><td style="padding:8px"><span style="padding:2px 8px;border-radius:9999px;background:{{r.bg}};color:{{r.fg}};font-size:12px;font-weight:600">{{r.s}}</span></td></tr></sc-for>
             </tbody>
@@ -43,7 +43,7 @@
             <span style="font-size:13px;color:#4b5565">Saved labels wait in the panel on the right — print any time, by anyone with the Devices area.</span>
           </div>
           <sc-if value="{{msg}}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;border-radius:8px;background:#e6f6ef;border:1px solid #9fd8bd;font-size:14px;color:#047857"><strong>{{msgTitle}}</strong> {{msgBody}} <span style="display:block;font-size:12px;color:#4b5565">audit #88291 · <a href="#" onClick="{{undo}}">Undo (30 s)</a></span></div></sc-if>
-          <details style="font-size:13px;color:#4b5565"><summary style="cursor:pointer;font-weight:600;color:#0f172a">Why the QR is printed only after allocation</summary><div style="padding-top:6px;line-height:19px">The label carries the <strong>tenant name</strong>, so it cannot exist before step 7. The QR encodes the device token (/d/‹token›), never the ID; the alphanumeric Track0tic ID is printed in clear beside it so a person can read it without scanning. Reprint keeps the same token and is logged with who and why. A device that comes back (step !) gets a fresh label only after re-allocation.</div></details>
+          <details style="font-size:13px;color:#4b5565"><summary style="cursor:pointer;font-weight:600;color:#0f172a">Why the QR is printed only after allocation</summary><div style="padding-top:6px;line-height:19px">The label carries the <strong>tenant name</strong>, so it cannot exist before step 5 — and the <strong>Track0tic ID is minted here</strong>, at the same moment: until now the device was known only by module_sn + ICCID. Printing or saving creates the ID (prefix follows the model: TRK-PRO-, TRK-HUB-…); it never changes afterwards. The QR encodes the device token (/d/‹token›), never the ID; the alphanumeric Track0tic ID is printed in clear beside it so a person can read it without scanning. Reprint keeps the same token and is logged with who and why. A device that comes back (step !) gets a fresh label only after re-allocation.</div></details>
         </section>
       </div>
 
@@ -55,8 +55,8 @@
             <div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{t.name}}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:600">{{first}}</span><span style="font-size:11px;color:#4b5565">{{firstModel}} · scan → device page</span><span style="font-size:12px;color:#4b5565">Powered by <strong style="color:#0f172a">Track<span style="color:#ff5a66">0</span>tic<sup style="font-size:0.6em">TM</sup></strong></span></div>
           </div>
           <ol style="margin:0;padding-left:18px;font-size:13px;line-height:20px;color:#4b5565">
-            <li><strong style="color:#0f172a">Tenant name</strong> — the display name set at step 6 (tenant onboarding)</li>
-            <li><strong style="color:#0f172a">Alphanumeric Track0tic ID</strong> — printed in clear, e.g. <span style="font-family:'IBM Plex Mono',monospace">TRK-PRO-000001</span></li>
+            <li><strong style="color:#0f172a">Tenant name</strong> — the display name set at step 4 (tenant onboarding)</li>
+            <li><strong style="color:#0f172a">Alphanumeric Track0tic ID</strong> — created here, printed in clear, e.g. <span style="font-family:'IBM Plex Mono',monospace">TRK-PRO-000001</span></li>
             <li><strong style="color:#0f172a">QR</strong> — device token, high error correction, weatherproof</li>
             <li><strong style="color:#0f172a">Powered by Track0tic™</strong> — fixed, never removed</li>
           </ol>
@@ -72,11 +72,11 @@
         </section>
         <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px">
           <h2 style="margin:0;font-size:16px;font-weight:600">After the QR</h2>
-          <div style="font-size:14px;line-height:20px;color:#4b5565">Stick the label, scan one on the phone (<a href="P-LabelCheck.dc.html">label scan test</a>) — it must open that device's page with the tenant name. Then <a href="Dispatch.dc.html">10 · Dispatch</a> to the tenant (courier or by hand) → 11 · Delivered when they confirm. If this tenant uses product passports, go on to <a href="Passports.dc.html">12 · Passport QR</a>.</div>
+          <div style="font-size:14px;line-height:20px;color:#4b5565">Stick the label, scan one on the phone (<a href="P-LabelCheck.dc.html">label scan test</a>) — it must open that device's page with the tenant name. Then <a href="Dispatch.dc.html">9 · Dispatch</a> to the tenant (courier or by hand) → 10 · Delivered when they confirm. If this tenant uses product passports, go on to <a href="Passports.dc.html">8 · Passport QR</a>.</div>
         </section>
       </div>
     </div>
-    <div style="padding:0 28px"><dc-import name="StageNav" prev="Allocate.dc.html" prev-label="8 · Allocated devices" next="Dispatch.dc.html" next-label="10 · Dispatched" color="#047857" hint-size="100%,82px"></dc-import></div>
+    <div style="padding:0 28px"><dc-import name="StageNav" prev="Allocate.dc.html" prev-label="6 · Allocated devices" next="Passports.dc.html" next-label="8 · Passport QR (if the tenant uses passports)" color="#047857" hint-size="100%,82px"></dc-import></div>
   </main>
 </div>
 </x-dc>
@@ -86,7 +86,7 @@ class Component extends DCLogic {
   renderVals() {
     const T = {
       apollo:  { name:'TEST Apollo Pharmacy', short:'TEST Apollo', has:'Pharmacy chain portal · AL-0001 · 2 Pro allocated on 3 Dec', rows:[{id:'TRK-PRO-000001',model:'Pro · GPS',al:'AL-0001 · 3 Dec'},{id:'TRK-PRO-000002',model:'Pro · GPS',al:'AL-0001 · 3 Dec'}] },
-      axis:    { name:'TEST Axis Bank', short:'TEST Axis', has:'Cash-van portal · no allocation yet — allocate Trackers at step 7 first', rows:[] },
+      axis:    { name:'TEST Axis Bank', short:'TEST Axis', has:'Cash-van portal · no allocation yet — allocate Trackers at step 5 first', rows:[] },
       adroit:  { name:'TEST Adroit Agencies', short:'TEST Adroit', has:'Distributor portal · AL-0002 · 1 HUB, 2 Pro', rows:[{id:'TRK-HUB-000010',model:'HUB · mains',al:'AL-0002'},{id:'TRK-PRO-000011',model:'Pro · GPS',al:'AL-0002'},{id:'TRK-PRO-000012',model:'Pro · GPS',al:'AL-0002'}] },
       testlab: { name:'TEST Lab Diagnostics', short:'TEST Lab', has:'Lab device-only · AL-0003 · 2 Pro (QR saved for later)', rows:[{id:'TRK-PRO-000020',model:'Pro · GPS',al:'AL-0003'},{id:'TRK-PRO-000021',model:'Pro · GPS',al:'AL-0003'}] }
     };
