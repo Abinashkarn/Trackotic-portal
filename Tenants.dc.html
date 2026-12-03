@@ -30,7 +30,7 @@
       <span style="padding:6px 12px;border-radius:9999px;background:#e8eefc;color:#1a43b8;font-weight:600">Waiting approval 1</span>
     </div>
     <section style="display:flex;flex-direction:column;gap:10px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Device health — the health of each tenant's devices, one card per tenant (the same device-health card the Axis and Apollo portals show). Not the tenant's health: the devices'.</h2><span style="font-size:12px;color:#4b5565">score starts at 100 · −10 per fallen-out device · −5 per unanswered alert · −10 overdue calibration · −15 unpaid invoice · red below 60, amber below 85</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Device health — one card per tenant showing the health of that tenant's devices (the same device-health card the Axis and Apollo portals show)</h2><span style="font-size:12px;color:#4b5565">devices only: score starts at 100 · −10 per fallen-out device · −5 per device needing attention (no fix, lid open, low battery) · −10 overdue calibration · red below 60, amber below 85. Invoices and logins are on the tenant page, not here</span></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));gap:10px">
         <sc-for list="{{health}}" as="h" hint-placeholder-count="6">
           <a href="{{h.href}}" style="display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:12px;background:#ffffff;border:2px solid {{h.border}};color:#0f172a;text-decoration:none">
@@ -70,7 +70,7 @@
         <div><strong>What crosses the link</strong><br><span style="color:#4b5565">tenant + portal type + first admin → their login · devices sent → their GRN · passport books → their stock · label-roll / device requests ← to Sales · alerts ↔ both · public report pages served by Track0tic</span></div>
       </div>
     </section>
-    <div style="font-size:13px;color:#4b5565">Order of work: <strong>create tenant (portal type decided there) → add first admin → print device QRs = allocate, by category → generate passport QRs → dispatch → tenant GRNs</strong>. Hosted on defaults to the shared platform for every vertical; a dedicated environment is a bank's option, not a rule.</div>
+    <div style="font-size:13px;color:#4b5565">Order of work: <strong>6 tenant onboarding (portal type decided there, first admin) → 7 allocate → 8 allocated → 9 Device QR (tenant name on it) → pack &amp; dispatch → tenant GRNs → 10–12 Passport QR when the tenant asks</strong>. Hosted on defaults to the shared platform for every vertical; a dedicated environment is a bank's option, not a rule.</div>
     <dc-import name="StageNav" next="TenantCreate.dc.html" next-label="Create tenant" color="#1d4ed8" hint-size="100%,82px"></dc-import>
   </main>
 </div>
@@ -80,12 +80,12 @@ class Component extends DCLogic { renderVals() {
     const G='#047857', A='#b45309', R='#b91c1c', N='#7a8696';
     const mk = (name, devices, lines, href) => { let score = 100; lines.forEach(l => { score -= l.d; }); const isNew = /^new/.test(devices); const band = isNew ? { bg:'#eef1f6', fg:'#4b5565', border:'#7a8696', v:'new · finish setup' } : score < 60 ? { bg:'#b91c1c', fg:'#ffffff', border:'#b91c1c', v:'needs a call today' } : score < 85 ? { bg:'#fef3e2', fg:'#92400e', border:'#b45309', v:'watch · act this week' } : { bg:'#e6f6ef', fg:'#047857', border:'#9fd8bd', v:'healthy' }; return { name, devices, score: isNew ? '—' : String(score), lines: lines.map(l => ({ t: l.t, c: l.c })), bg: band.bg, fg: band.fg, border: band.border, verdict: band.v, href }; };
     const health = [
-      mk('Apollo Pharmacy', '39 devices · 33 working', [ { t:'2 fallen out (11212B silent, 11001-P5 sensor)', c:R, d:20 }, { t:'1 alert unanswered 5 h', c:A, d:5 }, { t:'invoices paid · no calibration due', c:G, d:0 } ], 'TenantDevices.dc.html'),
-      mk('Axis Bank', '6 trackers · 5 working', [ { t:'1 attention (VAN-DL-14 no fix)', c:A, d:0 }, { t:'alerts answered', c:G, d:0 }, { t:'contract renews Mar', c:G, d:0 } ], 'TenantDevices.dc.html'),
-      mk('Adroit Agencies', '30 devices · 27 working', [ { t:'1 fallen out (900241 battery + excursion)', c:R, d:10 }, { t:'driver locked out · alert unseen', c:A, d:5 }, { t:'invoice INV-0231 overdue 12 d', c:R, d:15 } ], 'TenantDevices.dc.html'),
-      mk('Test Lab', '12 devices · 10 working', [ { t:'1 attention (TL-P4 lid open)', c:A, d:0 }, { t:'calibration overdue on 2 Pro', c:A, d:10 }, { t:'invoices paid', c:G, d:0 } ], 'Calibration.dc.html'),
-      mk('Muthoot Finance', '4 lockboxes · 4 working', [ { t:'no alerts open', c:G, d:0 }, { t:'invoices paid', c:G, d:0 }, { t:'no admin login in 30 d', c:N, d:0 } ], 'TenantDevices.dc.html'),
-      mk('Demo Diagnostics', 'new · nothing sent yet', [ { t:'no admin yet — add one', c:A, d:0 }, { t:'no devices · print QR labels', c:N, d:0 } ], 'TenantDetail.dc.html') ];
+      mk('Apollo Pharmacy', '39 devices · 33 working', [ { t:'2 fallen out (11212B silent, 11001-P5 sensor)', c:R, d:20 }, { t:'1 needs attention (11407 battery 9 %)', c:A, d:5 }, { t:'36 reporting · no calibration due', c:G, d:0 } ], 'TenantDevices.dc.html'),
+      mk('Axis Bank', '6 trackers · 5 working', [ { t:'1 needs attention (VAN-DL-14 no fix)', c:A, d:5 }, { t:'5 reporting in the last 15 min', c:G, d:0 }, { t:'firmware P3-20261201b on all 6', c:G, d:0 } ], 'TenantDevices.dc.html'),
+      mk('Adroit Agencies', '30 devices · 27 working', [ { t:'1 fallen out (900241 battery dead)', c:R, d:10 }, { t:'2 need attention (excursion open on 900238, 900244)', c:A, d:10 }, { t:'27 reporting', c:G, d:0 } ], 'TenantDevices.dc.html'),
+      mk('Test Lab', '12 devices · 10 working', [ { t:'1 needs attention (TL-P4 lid open)', c:A, d:5 }, { t:'calibration overdue on 2 Pro', c:A, d:10 }, { t:'11 reporting', c:G, d:0 } ], 'Calibration.dc.html'),
+      mk('Muthoot Finance', '4 lockboxes · 4 working', [ { t:'4 reporting · no alerts open', c:G, d:0 }, { t:'calibration due Feb', c:G, d:0 }, { t:'firmware up to date', c:G, d:0 } ], 'TenantDevices.dc.html'),
+      mk('Demo Diagnostics', 'new · nothing sent yet', [ { t:'no devices allocated yet (step 7)', c:N, d:0 }, { t:'card fills after the first telemetry', c:N, d:0 } ], 'TenantDetail.dc.html') ];
     return { health }; } }
 </script>
 </body>
