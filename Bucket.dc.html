@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Track0tic portal — step bucket: everything waiting at one step</title>
+<script src="./support.js?v=7"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>body{margin:0}a{color:#1a43b8}a:hover{color:#0f2f8a}table{border-collapse:collapse}button,input,select{font-family:inherit}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
+  <dc-import name="Sidebar" role="admin" active="{{sbKey}}" hint-size="240px,900px"></dc-import>
+  <main style="flex:999 1 560px;min-width:0;padding:0 0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+    <div style="padding:16px 28px 0;display:flex;flex-direction:column;gap:12px"><dc-import name="TopBar" hint-size="100%,72px"></dc-import>
+    <dc-import name="StageStrip" active="{{n}}" hint-size="100%,96px"></dc-import></div>
+    <div style="background:{{bg}};border-bottom:3px solid {{c}};padding:20px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:{{c}};color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:18px">{{n}}</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:{{fg}}">STEP {{n}} · THE BUCKET · EVERYTHING WAITING HERE RIGHT NOW</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">{{title}} · {{count}}</h1><div style="font-size:13px;color:#4b5565;margin-top:4px">{{sub}}</div></div></div>
+      <a href="{{work}}" style="display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:{{c}};color:#ffffff;font-size:15px;font-weight:600;text-decoration:none">{{workLabel}} ›</a>
+    </div>
+
+    <div style="padding:0 28px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <sc-for list="{{chips}}" as="ch" hint-placeholder-count="4"><button onClick="{{ch.pick}}" style="min-height:36px;padding:0 12px;border-radius:9999px;border:1px solid {{ch.border}};background:{{ch.bg}};color:{{ch.fg}};font-size:13px;font-weight:600;cursor:pointer">{{ch.label}} · {{ch.n}}</button></sc-for>
+        <input type="search" placeholder="Find in this bucket — ID, module_sn, IMEI, SIM, tenant" style="margin-left:auto;height:36px;width:320px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:13px;color:#0f172a">
+        <a href="#" style="font-size:13px;font-weight:600">Export CSV</a>
+      </div>
+      <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
+        <div style="overflow-x:auto">
+        <table style="width:100%;font-size:13px;min-width:900px">
+          <thead><tr style="text-align:left;color:#4b5565;font-size:13px"><sc-for list="{{cols}}" as="h" hint-placeholder-count="7"><th style="padding:10px 12px;font-weight:500;white-space:nowrap">{{h}}</th></sc-for><th style="padding:10px 16px;font-weight:500;text-align:right">Open</th></tr></thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="8"><tr style="border-top:1px solid #e2e6ed;background:{{r.bg}}"><sc-for list="{{r.cells}}" as="cell" hint-placeholder-count="7"><td style="padding:10px 12px;font-family:{{cell.font}};color:{{cell.color}};font-weight:{{cell.w}}">{{cell.v}}</td></sc-for><td style="padding:10px 16px;text-align:right;white-space:nowrap"><a href="{{r.href}}" style="font-weight:600">{{r.open}} ›</a></td></tr></sc-for>
+            <tr style="border-top:1px solid #e2e6ed"><td colspan="9" style="padding:10px 16px;font-size:13px;color:#4b5565">{{more}}</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div style="padding:12px 16px;border-top:1px solid #e2e6ed;display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#4b5565"><span>{{foot1}}</span><span>{{foot2}}</span></div>
+      </section>
+      <div style="font-size:13px;color:#4b5565">Every count on the Admin home opens its bucket like this: the same columns for the same step, filter chips on top, one line per device (or tenant / book), and "Open" on each line goes to that device's card, the tenant page or the book. "{{workLabel}}" opens the step's work screen with this bucket already loaded.</div>
+      <dc-import name="StageNav" prev="Home-Admin.dc.html" prev-label="Admin home" next="{{work}}" next-label="{{workLabel}}" color="{{c}}" hint-size="100%,82px"></dc-import>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"enum","options":["1","2","3","4","5","6","7","8","9","10","11","12"],"default":"1"},"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); let q = ''; try { q = (typeof window !== 'undefined' && window.__T0QUERY) || (typeof location !== 'undefined' ? location.search : ''); } catch (e) {} const m = /step=(\d+)/.exec(q || ''); this.state = { step: m ? m[1] : (this.props.step || '1'), chip: 0 }; }
+  renderVals() {
+    const G = { d:{ c:'#4b5565', bg:'#eef1f6', fg:'#4b5565' }, b:{ c:'#1d4ed8', bg:'#e8eefc', fg:'#1a43b8' }, a:{ c:'#b45309', bg:'#fef3e2', fg:'#92400e' }, g:{ c:'#047857', bg:'#e6f6ef', fg:'#047857' } };
+    const M = 'IBM Plex Mono, monospace', S = 'inherit';
+    const dev = (id, sn, imei, model, mfr, grn, age, note) => [[id, M, '#0f172a', 600], [sn, M], [imei, M, '#4b5565'], [model, S], [mfr, S, '#4b5565'], [grn, M, '#4b5565'], [age, S, '#92400e'], [note, S, '#4b5565']];
+    const B = {
+      '1': { g:'d', title:'Received devices', sub:'on a GRN, no SIM yet · module_sn + IMEI known · oldest first', count:'117', work:'Receive.dc.html', workLabel:'Work step 1 · Receive', sb:'receive', cols:['Track0tic ID','module_sn','IMEI','Model','Manufacturer','GRN','Waiting','Note'],
+        chips:[['All',117],['Pro',77],['HUB',28],['Lite',12]], rows:[
+          dev('— (given at 2)','MPN26EJ080515060P','867530041122331','Pro','Shenzhen Coldtrace','GRN-2026-0044','3 d','box RB-0044'),
+          dev('— (given at 2)','MPN26EJ080515061P','867530041122332','Pro','Shenzhen Coldtrace','GRN-2026-0044','3 d','box RB-0044'),
+          dev('— (given at 2)','MPN26EJ080515062P','867530041122333','Pro','Shenzhen Coldtrace','GRN-2026-0044','3 d','box RB-0044'),
+          dev('— (given at 2)','SX26-HUB-00118','867530041190018','HUB','SentinelX · Faridabad','GRN-2026-0043','1 d','in-house batch IH-118'),
+          dev('— (given at 2)','SX26-HUB-00119','867530041190019','HUB','SentinelX · Faridabad','GRN-2026-0043','1 d','in-house batch IH-118'),
+          dev('— (given at 2)','TLT-LITE-77201','867530041177201','Lite','Teltonika via importer','GRN-2026-0042','5 h','SIM came fitted · goes straight to 3'),
+          dev('— (given at 2)','MPN26EJ080515099P','867530041122399','Pro','Shenzhen Coldtrace','GRN-2026-0044','3 d','duplicate IMEI flagged at receive · hold') ],
+        more:'+ 110 more · 2 boxes still open (RB-0044 Pro 117 of 120, IH-118 HUB 40 of 40)', foot1:'Age = days since the GRN. Above 7 days turns red: SIMs are waiting.', foot2:'Next for all of these: 2 · Fit SIM → TRK ID given.' },
+      '2': { g:'b', title:'SIM fitted · TRK ID given', sub:'waiting for the bench — telemetry not yet seen on the server', count:'38', work:'SIM.dc.html', workLabel:'Work step 2 · Fit SIM', sb:'sim', cols:['Track0tic ID','module_sn','SIM · ICCID','Model','Manufacturer','Fitted by','Waiting','Note'],
+        chips:[['All',38],['Pro',30],['HUB',8]], rows:[
+          dev('TRK-PRO-000003','MPN26EJ080513460P','8991 0002 2211 4471 Airtel','Pro','Shenzhen Coldtrace','Sunil R · 11:02','2 h','TRK sticker printed'),
+          dev('TRK-PRO-000004','MPN26EJ080513461P','8991 0002 2211 4472 Airtel','Pro','Shenzhen Coldtrace','Sunil R · 11:04','2 h','TRK sticker printed'),
+          dev('TRK-PRO-000005','MPN26EJ080513462P','8991 0002 2211 4473 Airtel','Pro','Shenzhen Coldtrace','Sunil R · 11:07','2 h','—'),
+          dev('TRK-HUB-000010','SX26-HUB-00101','8991 0002 2211 4501 Jio','HUB','SentinelX','Sunil R · yesterday','1 d','—'),
+          dev('TRK-HUB-000011','SX26-HUB-00102','8991 0002 2211 4502 Jio','HUB','SentinelX','Sunil R · yesterday','1 d','—') ],
+        more:'+ 33 more', foot1:'SIM pool: 212 unused (Airtel 150 · Jio 62).', foot2:'Next: 3 · power on, confirm telemetry on the server.' },
+      '3': { g:'a', title:'Confirm telemetry on server', sub:'on the bench today · powered on, waiting for device/status on AWS', count:'41', work:'QC.dc.html', workLabel:'Work step 3 · Confirm telemetry', sb:'qc', cols:['Track0tic ID','module_sn','SIM','Model','Last seen on AWS','Battery · GNSS','Waiting','Note'],
+        chips:[['All',41],['Seen · ready to confirm',29],['Not seen yet',10],['Failed',2]], rows:[
+          dev('TRK-PRO-000006','MPN26EJ080513470P','Airtel ·4474','Pro','seen 09:41 · 3 msgs','96 % · fix 8 sat','40 min','ready to confirm'),
+          dev('TRK-PRO-000007','MPN26EJ080513471P','Airtel ·4475','Pro','seen 09:42 · 3 msgs','97 % · fix 9 sat','40 min','ready to confirm'),
+          dev('TRK-PRO-000008','MPN26EJ080513472P','Airtel ·4476','Pro','not seen','—','1 h','check SIM seating'),
+          dev('TRK-HUB-000012','SX26-HUB-00103','Jio ·4503','HUB','seen 09:50 · 1 msg','mains · n/a','30 min','ready to confirm'),
+          dev('TRK-PRO-000009','MPN26EJ080513473P','Airtel ·4477','Pro','seen · wrong module_sn in payload','—','2 h','FAILED · to ! Faults') ],
+        more:'+ 36 more', foot1:'Confirm = the tech saw module_sn + sim_number arrive on AWS.', foot2:'Pass → 4 · Confirmed. Fail → ! Faults with a reason.' },
+      '4': { g:'a', title:'Confirmed today', sub:'telemetry confirmed · firmware recorded · moving to ready stock', count:'12', work:'DeviceDetail.dc.html', workLabel:'Open a device card', sb:'devicedetail', cols:['Track0tic ID','module_sn','SIM','Model','Confirmed by','Firmware','Since','Note'],
+        chips:[['All',12],['Pro',10],['HUB',2]], rows:[
+          dev('TRK-PRO-000001','MPN26EJ080515060P','Airtel ·4461','Pro','Meena T · 10:12','P3-20261201b','1 h','→ 5 ready'),
+          dev('TRK-PRO-000002','MPN26EJ080515061P','Airtel ·4462','Pro','Meena T · 10:14','P3-20261201b','1 h','→ 5 ready'),
+          dev('TRK-HUB-000013','SX26-HUB-00104','Jio ·4504','HUB','Meena T · 10:30','H1-20261120','45 min','→ 5 ready') ],
+        more:'+ 9 more today · 1,284 confirmed all time', foot1:'The device card shows Confirmed with the first telemetry.', foot2:'Confirmed devices count in 5 · Inventory immediately.' },
+      '5': { g:'g', title:'Inventory · ready for ship', sub:'confirmed, unallocated · by model · change model here with a reason', count:'379', work:'Inventory.dc.html', workLabel:'Work step 5 · Inventory', sb:'inventory', cols:['Track0tic ID','module_sn','SIM','Model','Firmware','Confirmed','In stock','Note'],
+        chips:[['All',379],['Pro',236],['HUB',29],['Lite',112],['Tracker',2]], rows:[
+          dev('TRK-PRO-000001','MPN26EJ080515060P','Airtel ·4461','Pro','P3-20261201b','3 Dec','1 h','—'),
+          dev('TRK-PRO-000002','MPN26EJ080515061P','Airtel ·4462','Pro','P3-20261201b','3 Dec','1 h','—'),
+          dev('TRK-PRO-000120','MPN26EJ080512001P','Airtel ·3301','Pro','P3-20261201b','14 Nov','19 d','oldest Pro in stock'),
+          dev('TRK-HUB-000020','SX26-HUB-00020','Jio ·4420','HUB','H1-20261120','20 Nov','13 d','was Pro · reclassified 21 Nov'),
+          dev('TRK-LIT-000300','TLT-LITE-77100','fitted at factory','Lite','L2-20261001','11 Nov','22 d','—') ],
+        more:'+ 374 more', foot1:'Oldest first is what 7 · Allocate takes by default.', foot2:'Change model (Pro → HUB) is on the Inventory screen, audited.' },
+      '6': { g:'b', title:'Tenant onboarding · not finished', sub:'tenants created but missing something: admin, users, portal type or approval', count:'1', work:'TenantCreate.dc.html', workLabel:'Work step 6 · Create tenant', sb:'tcreate', cols:['Tenant','Vertical · type','Portal type','Admin','Users','Created by','Waiting','Missing'],
+        chips:[['All',1],['No admin',1],['Waiting approval',0]], rows:[
+          [['TEST Adroit Agencies', S, '#0f172a', 600], ['Pharma · distributor', S], ['Distributor', S], ['— none', S, '#92400e', 600], ['0', S], ['Admin · 2 Dec', S, '#4b5565'], ['1 d', S, '#92400e'], ['add the tenant admin · then users', S, '#4b5565']] ],
+        more:'4 tenants complete: TEST Apollo, TEST Axis Bank, TEST Lab, Apollo Pharmacy', foot1:'Nothing can be allocated to a tenant without an admin (NO_TENANT_ADMIN).', foot2:'Open → tenant page → Add tenant admin.' },
+      '7': { g:'b', title:'Allocation requests open', sub:'tenants asking for devices · load one into 7 · Allocate', count:'2', work:'Allocation.dc.html', workLabel:'Work step 7 · Allocate', sb:'allocation', cols:['Request','Tenant','Asked for','Ready in stock','Raised by','Via','Waiting','Note'],
+        chips:[['All',2],['Can fulfil now',2]], rows:[
+          [['AR-0012', M, '#0f172a', 600], ['TEST Apollo Pharmacy', S], ['15 × Pro', S], ['236 Pro', S, '#047857'], ['Apollo Test Admin', S], ['tenant portal', S, '#4b5565'], ['3 h', S, '#92400e'], ['—', S, '#4b5565']],
+          [['AR-0013', M, '#0f172a', 600], ['TEST Axis Bank', S], ['6 × Tracker', S], ['2 Tracker', S, '#92400e'], ['Sanjay Test', S], ['email · typed by Admin', S, '#4b5565'], ['1 h', S, '#92400e'], ['only 2 ready — receive more Trackers', S, '#4b5565']] ],
+        more:'', foot1:'Above 50 devices → Approvals first.', foot2:'Allocation prints nothing; the Device QR is step 9.' },
+      '8': { g:'b', title:'Allocated · waiting for Device QR', sub:'AL- records whose devices have no printed QR yet', count:'16', work:'Allocate.dc.html', workLabel:'Open step 8 · Allocations record', sb:'allocate', cols:['Track0tic ID','module_sn','Model','Tenant','Allocation','By','Since','QR'],
+        chips:[['All',16],['TEST Apollo',2],['Apollo Pharmacy',14]], rows:[
+          dev('TRK-PRO-000001','MPN26EJ080515060P','Pro','TEST Apollo Pharmacy','AL-0001','Admin · 3 Dec','1 h','not printed'),
+          dev('TRK-PRO-000002','MPN26EJ080515061P','Pro','TEST Apollo Pharmacy','AL-0001','Admin · 3 Dec','1 h','not printed'),
+          dev('TRK-HUB-900050','SX25-HUB-00050','HUB','Apollo Pharmacy','AL-0118','Vikram S · 26 Nov','7 d','not printed · DN-0412 waiting') ],
+        more:'+ 13 more on AL-0118', foot1:'Dispatch cannot start until the Device QR is printed.', foot2:'Open → 9 · Device QR with the tenant preselected.' },
+      '9': { g:'g', title:'Device QR · saved for print later', sub:'labels made (tenant name + ID + Powered by Track0tic™) but not printed', count:'2', work:'QRLabels.dc.html', workLabel:'Work step 9 · Device QR', sb:'labels', cols:['Track0tic ID','module_sn','Model','Tenant','Saved by','Batch','Since','Label'],
+        chips:[['All',2],['TEST Lab',2]], rows:[
+          dev('TRK-PRO-000020','MPN26EJ080514020P','Pro','TEST Lab Diagnostics','Admin · 1 Dec','AL-0003','2 d','saved · print any time'),
+          dev('TRK-PRO-000021','MPN26EJ080514021P','Pro','TEST Lab Diagnostics','Admin · 1 Dec','AL-0003','2 d','saved · print any time') ],
+        more:'', foot1:'Printed today: 0 · reprints this month: 1 (damaged label, logged).', foot2:'After printing: scan-test one sticker, then pack & dispatch.' },
+      '10': { g:'g', title:'Passport QR requests from tenants', sub:'what tenants asked for in their portal (or by email, typed by Admin)', count:'3', work:'Passports.dc.html', workLabel:'Work step 10 · Requests', sb:'passports', cols:['Request','Tenant','Quantity · size','Who prints','Raised by','Via','Waiting','Note'],
+        chips:[['All',3],['Can make now',2],['Blocked',1]], rows:[
+          [['PR-0031', M, '#0f172a', 600], ['TEST Apollo Pharmacy', S], ['500 × 40 × 25', S], ['tenant prints', S], ['Apollo Test Admin', S], ['tenant portal', S, '#4b5565'], ['3 h', S, '#92400e'], ['—', S, '#4b5565']],
+          [['PR-0030', M, '#0f172a', 600], ['TEST Lab Diagnostics', S], ['2,000 × tube 25 × 15', S], ['Track0tic · courier', S], ['Lab Test Admin', S], ['tenant portal', S, '#4b5565'], ['1 d', S, '#92400e'], ['—', S, '#4b5565']],
+          [['PR-0029', M, '#0f172a', 600], ['TEST Adroit Agencies', S], ['1,000 × 40 × 25', S], ['tenant prints', S], ['SCM (email)', S], ['typed by Admin', S, '#4b5565'], ['2 d', S, '#92400e'], ['blocked · tenant has no admin (6)', S, '#a61b1b']] ],
+        more:'', foot1:'Make → 11 with the request loaded.', foot2:'Axis Bank (cash-van) never has passports.' },
+      '11': { g:'g', title:'Passport QR books to make', sub:'requests accepted, book not generated yet', count:'1', work:'Passports.dc.html?tab=make', workLabel:'Work step 11 · Make passport QRs', sb:'passports', cols:['Book (to be)','Tenant','Quantity · size','Profile','Label will carry','From request','Waiting','Note'],
+        chips:[['All',1]], rows:[
+          [['TESTAPOLLO-PB-0001', M, '#0f172a', 600], ['TEST Apollo Pharmacy', S], ['500 × 40 × 25', S], ['2–8 °C vaccine', S], ['TEST Apollo Pharmacy · code · Powered by Track0tic™', S, '#4b5565'], ['PR-0031', M, '#4b5565'], ['3 h', S, '#92400e'], ['—', S, '#4b5565']] ],
+        more:'', foot1:'Above 10,000 → Approvals.', foot2:'Made → 12 · Print / Save.' },
+      '12': { g:'g', title:'Print / Save pending', sub:'books made, step 12 not chosen yet — print here or save to the tenant portal', count:'1', work:'Passports.dc.html?tab=out', workLabel:'Work step 12 · Print / Save', sb:'passports', cols:['Book','Tenant','Quantity · size','Made by','Choice','On tenant portal','Waiting','Note'],
+        chips:[['All',1]], rows:[
+          [['TESTAPOLLO-PB-0001', M, '#0f172a', 600], ['TEST Apollo Pharmacy', S], ['500 × 40 × 25', S], ['Admin · 3 Dec', S], ['— not chosen', S, '#92400e', 600], ['not yet', S, '#4b5565'], ['20 min', S, '#92400e'], ['tenant said it prints itself → Save', S, '#4b5565']] ],
+        more:'Books done this month: 3 printed here · 2 saved to tenant portals', foot1:'Save = visible on the tenant portal within a minute.', foot2:'Print = PDF / ZPL here, AWB on Pack & dispatch.' }
+    };
+    const s = this.state; const b = B[s.step] || B['1']; const g = G[b.g];
+    const OPEN = { '6':'Tenant page', '7':'Load request', '10':'Make', '11':'Make', '12':'Choose' };
+    const HREF = { '6':'TenantDetail.dc.html', '7':'Allocation.dc.html', '10':'Passports.dc.html?tab=make', '11':'Passports.dc.html?tab=make', '12':'Passports.dc.html?tab=out' };
+    const rows = b.rows.map((r, i) => ({ cells: r.map(c => ({ v: c[0], font: c[1] || 'inherit', color: c[2] || '#0f172a', w: c[3] || 400 })), href: HREF[s.step] || 'DeviceDetail.dc.html', open: OPEN[s.step] || 'Device card', bg: i % 2 ? '#fbfcfe' : '#ffffff' }));
+    const chips = b.chips.map((c, i) => ({ label: c[0], n: c[1], bg: s.chip === i ? g.c : '#ffffff', fg: s.chip === i ? '#ffffff' : '#0f172a', border: s.chip === i ? g.c : '#e2e6ed', pick: () => this.setState({ chip: i }) }));
+    return { n: s.step, sbKey: b.sb, c: g.c, bg: g.bg, fg: g.fg, title: b.title, sub: b.sub, count: b.count, work: b.work, workLabel: b.workLabel, cols: b.cols, rows, chips, more: b.more || 'That is all of them.', foot1: b.foot1, foot2: b.foot2 };
+  }
+}
+</script>
+</body>
+</html>

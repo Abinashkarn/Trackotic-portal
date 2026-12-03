@@ -497,6 +497,16 @@
    "w": 1280,
    "x": 4080,
    "y": 1800
+  },
+  "Bucket.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "floor",
+   "title": "Step bucket · every item waiting at a step (opens from each Home tile)",
+   "w": 1280,
+   "x": 4080,
+   "y": 0
   }
  },
  "createdOnFiles": {
@@ -594,7 +604,8 @@
   "t-dec1202",
   "s-dec1202",
   "s-stagestrip",
-  "s-12steps"
+  "s-12steps",
+  "s-bucket"
  ],
  "notes": {
   "s-alerts": {
@@ -1181,12 +1192,21 @@
    "fill": "green",
    "page": "flow",
    "text": "THE 12 STEPS (Abinash, 3 Dec 2026) — \"look how simple it is\": 1 Receive device with module / IMEI number (typed, Excel, or scanned — wherever a hardware serial or SIM is entered, a scan is also accepted: USB scanner into the same box, or the phone) · 2 SIM fitted · 3 Confirm telemetry data on server · 4 Confirmed · 5 Inventory ready for ship · 6 Tenant onboarding · 7 Device allocation · 8 Allocated device · 9 Device QR — MUST carry tenant name + alphanumeric number + Powered by Track0tic™ — Print, or Save for print later · 10 Tenant requires Passport QR (product) · 11 Passport QR — tenant name + Powered by Track0tic™ · 12 Print / Save — a saved book shows on the tenant portal for them to print. Every screen shows its step number; the sidebar lists the steps in this order."
+  },
+  "s-bucket": {
+   "x": 4080,
+   "y": -190,
+   "w": 620,
+   "fill": "yellow",
+   "page": "floor",
+   "text": "BUCKETS (3 Dec): every count on the Admin home is a door. Click \"1 Receive device · 117\" → this screen with all 117 rows (ID, module_sn, IMEI, model, manufacturer, GRN, waiting, note), filter chips, search, CSV, and \"Work step 1\" to go to the work screen with the bucket loaded. One screen, 12 data sets — the editor prop \"step\" switches it."
   }
  },
  "order": [
   "Main.dc.html",
   "Login.dc.html",
   "Home-Admin.dc.html",
+  "Bucket.dc.html",
   "Home-Sales.dc.html",
   "Sidebar.dc.html",
   "TopBar.dc.html",
