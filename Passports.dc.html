@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Track0tic portal — passport QRs and label-roll orders</title>
+<title>Track0tic portal — 10 → 12 · Passport QR: request → make → print / save</title>
 <script src="./support.js?v=7"></script>
 </head>
 <body>
@@ -13,53 +13,91 @@
 </helmet>
 <div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
   <dc-import name="Sidebar" role="admin" active="passports" hint-size="240px,900px"></dc-import>
-  <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
-    <dc-import name="TopBar" hint-size="100%,72px"></dc-import>
-    <dc-import name="StageStrip" active="4" hint-size="100%,56px"></dc-import>
-    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
-      <div><div style="font-size:13px;color:#4b5565">3 · Sale &amp; supply</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Passport QRs &amp; label-roll orders</h1></div>
-      <div style="display:flex;gap:6px;padding:4px;border-radius:12px;background:#eef1f6"><button onClick="{{tabBooks}}" style="min-height:36px;padding:0 14px;border:0;border-radius:8px;background:{{tb.books}};color:#0f172a;font-size:14px;font-weight:600;cursor:pointer">Books</button><button onClick="{{tabOrders}}" style="min-height:36px;padding:0 14px;border:0;border-radius:8px;background:{{tb.orders}};color:#0f172a;font-size:14px;font-weight:600;cursor:pointer">Roll orders · 3</button><button onClick="{{tabVoid}}" style="min-height:36px;padding:0 14px;border:0;border-radius:8px;background:{{tb.void}};color:#0f172a;font-size:14px;font-weight:600;cursor:pointer">Void a passport</button></div>
+  <main style="flex:999 1 560px;min-width:0;padding:0 0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+    <div style="padding:16px 28px 0;display:flex;flex-direction:column;gap:12px"><dc-import name="TopBar" hint-size="100%,72px"></dc-import>
+    <dc-import name="StageStrip" active="{{active}}" hint-size="100%,96px"></dc-import></div>
+    <div style="background:#e6f6ef;border-bottom:3px solid #047857;padding:20px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#047857;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:18px">{{active}}</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#047857">STEPS 10 → 12 · PASSPORT QR (PRODUCT) · ONLY FOR TENANTS THAT USE PASSPORTS</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Passport QR — the tenant asks (10) · Track0tic makes it (11) · print or save → it shows on the tenant portal (12)</h1></div></div>
+      <div style="display:flex;gap:6px;padding:4px;border-radius:12px;background:#ffffff;border:1px solid #9fd8bd">
+        <button onClick="{{tabReq}}" style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:{{tb.req}};color:{{tc.req}};font-size:14px;font-weight:600;cursor:pointer">10 · Requests · 3</button>
+        <button onClick="{{tabMake}}" style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:{{tb.make}};color:{{tc.make}};font-size:14px;font-weight:600;cursor:pointer">11 · Make passport QRs</button>
+        <button onClick="{{tabOut}}" style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:{{tb.out}};color:{{tc.out}};font-size:14px;font-weight:600;cursor:pointer">12 · Print / Saved</button>
+        <button onClick="{{tabVoid}}" style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:{{tb.void}};color:{{tc.void}};font-size:14px;font-weight:600;cursor:pointer">Void</button>
+      </div>
     </div>
-    <div style="padding:12px 14px;border-radius:12px;background:#e8eefc;border:1px solid #c7d4fb;font-size:13px;line-height:19px;color:#1e3a8a"><strong>Track0tic is the issuer of every passport QR.</strong> A batch is a book; tenants receive, never mint. New books are generated on <a href="QRLabels.dc.html" style="color:#1e3a8a">QR labels · step 3</a> for a tenant. Sizes are per product: 40 × 25 standard, 25 × 15 for a PFS / tube, 60 × 40 for a box. One passport binds to one device at a time; a new bind releases the previous.</div>
 
-    <sc-if value="{{isBooks}}" hint-placeholder-val="{{ true }}">
+    <div style="padding:0 28px;display:flex;flex-direction:column;gap:16px">
+    <sc-if value="{{isReq}}" hint-placeholder-val="{{ true }}">
     <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
+      <div style="padding:12px 16px;border-bottom:1px solid #e2e6ed;font-size:14px;color:#4b5565"><strong style="color:#0f172a">Step 10 · the tenant needs passport QRs for its product.</strong> A tenant's "Request passport QRs" in its own portal lands here; an email or call is typed in by Admin. Each request says quantity, label size (by product) and who prints. "Make" opens step 11 with the request loaded.</div>
+      <table style="width:100%;font-size:14px">
+        <thead><tr style="text-align:left;color:#4b5565;font-size:13px"><th style="padding:10px 16px;font-weight:500">Request</th><th style="padding:10px 8px;font-weight:500">Tenant · by</th><th style="padding:10px 8px;font-weight:500">Quantity · size</th><th style="padding:10px 8px;font-weight:500">Who prints</th><th style="padding:10px 8px;font-weight:500">Raised</th><th style="padding:10px 16px;font-weight:500;text-align:right">Action</th></tr></thead>
+        <tbody>
+          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace">PR-0031</td><td style="padding:10px 8px">TEST Apollo · Apollo Test Admin (portal)</td><td style="padding:10px 8px">500 × 40 × 25 standard</td><td style="padding:10px 8px">Tenant prints from its portal</td><td style="padding:10px 8px;color:#4b5565">3 h</td><td style="padding:10px 16px;text-align:right"><button onClick="{{tabMake}}" style="min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#047857;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer">Make → 11 ›</button></td></tr>
+          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace">PR-0030</td><td style="padding:10px 8px">TEST Lab · Lab Test Admin (portal)</td><td style="padding:10px 8px">2,000 × tube 25 × 15</td><td style="padding:10px 8px">Track0tic prints · courier</td><td style="padding:10px 8px;color:#4b5565">yesterday</td><td style="padding:10px 8px;text-align:right"><button onClick="{{tabMake}}" style="min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#047857;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer">Make → 11 ›</button></td></tr>
+          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace">PR-0029</td><td style="padding:10px 8px">TEST Adroit · SCM (email, typed by Admin)</td><td style="padding:10px 8px">1,000 × 40 × 25</td><td style="padding:10px 8px">Tenant prints</td><td style="padding:10px 8px;color:#4b5565">2 d</td><td style="padding:10px 16px;text-align:right"><span style="font-size:13px;color:#92400e">blocked · tenant has no admin yet (6)</span></td></tr>
+        </tbody>
+      </table>
+      <div style="padding:12px 16px;border-top:1px solid #e2e6ed;font-size:13px;color:#4b5565">TEST Axis Bank (cash-van) has no passports — device QR only. <a href="#" onClick="{{tabMake}}">Type a request by hand ›</a></div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{isMake}}" hint-placeholder-val="{{ false }}">
+    <div style="display:grid;grid-template-columns:minmax(0, 1.1fr) minmax(0, 0.9fr);gap:16px;align-items:start">
+      <section style="background:#ffffff;border:2px solid #047857;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Step 11 · Make passport QRs · request PR-0031</h2><span style="font-size:13px;color:#4b5565">Track0tic is the issuer; the tenant never mints</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);gap:10px">
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Tenant<select style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;background:#ffffff;color:#0f172a"><option>TEST Apollo Pharmacy</option><option>TEST Lab Diagnostics</option><option>TEST Adroit Agencies</option></select></label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Quantity (book of 1–5,000)<input type="text" value="500" style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:16px;text-align:center;color:#0f172a"></label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Label size (by product)<select style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;background:#ffffff;color:#0f172a"><option>Standard 40 × 25</option><option>Small PFS / tube 25 × 15</option><option>Box 60 × 40</option></select></label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Temperature profile<select style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;background:#ffffff;color:#0f172a"><option>2–8 °C vaccine</option><option>15–25 °C</option><option>−20 °C frozen</option></select></label>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button onClick="{{make}}" style="min-height:52px;padding:0 20px;border:0;border-radius:12px;background:#047857;color:#ffffff;font-size:16px;font-weight:600;cursor:pointer">Make 500 passport QRs for TEST Apollo → step 12</button>
+          <span style="font-size:13px;color:#4b5565">Above 10,000 → Approvals. Each QR: tenant name + 8-character alphanumeric code + Powered by Track0tic™.</span>
+        </div>
+        <sc-if value="{{made}}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;border-radius:8px;background:#e6f6ef;border:1px solid #9fd8bd;font-size:14px;color:#047857"><strong>Made — book TESTAPOLLO-PB-0001 · 500 passport QRs.</strong> Now choose on step 12: print here, or save — a saved book appears on the tenant portal for them to print. <a href="#" onClick="{{tabOut}}" style="color:#047857;font-weight:600">Go to 12 ›</a></div></sc-if>
+      </section>
+      <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">
+        <h2 style="margin:0;font-size:16px;font-weight:600">Passport label preview · 40 × 25 mm · what every passport must carry</h2>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px dashed #7a8696;border-radius:8px;background:#ffffff;max-width:320px">
+          <div style="width:64px;height:64px;background:repeating-conic-gradient(#0f172a 0 25%, #ffffff 0 50%) 0 0 / 10px 10px;flex:0 0 auto" role="img" aria-label="QR code placeholder"></div>
+          <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">TEST Apollo Pharmacy</span><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600">097FQYD7</span><span style="font-size:10px;color:#4b5565">scan for cold-chain report</span><span style="font-size:11px;color:#4b5565">Powered by <strong style="color:#0f172a">Track<span style="color:#ff5a66">0</span>tic<sup style="font-size:0.6em">TM</sup></strong></span></div>
+        </div>
+        <ol style="margin:0;padding-left:18px;font-size:13px;line-height:20px;color:#4b5565">
+          <li><strong style="color:#0f172a">Tenant name</strong> — display name from step 6</li>
+          <li><strong style="color:#0f172a">Alphanumeric passport code</strong> — 8 characters, printed in clear</li>
+          <li><strong style="color:#0f172a">QR</strong> — public report link; one passport binds to one device at a time</li>
+          <li><strong style="color:#0f172a">Powered by Track0tic™</strong> — fixed on every size; 25 × 15 keeps name + code + Powered by only</li>
+        </ol>
+      </section>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{isOut}}" hint-placeholder-val="{{ false }}">
+    <section style="background:#ffffff;border:2px solid #047857;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Step 12 · Print or Save · book TESTAPOLLO-PB-0001 · 500 × 40 × 25 · TEST Apollo Pharmacy</h2><span style="font-size:13px;color:#4b5565">the two buttons are the whole step</span></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button onClick="{{printIt}}" style="min-height:52px;padding:0 20px;border:0;border-radius:12px;background:#047857;color:#ffffff;font-size:16px;font-weight:600;cursor:pointer">Print here (PDF · ZPL) → courier to tenant</button>
+        <button onClick="{{saveIt}}" style="min-height:52px;padding:0 20px;border:2px solid #047857;border-radius:12px;background:#ffffff;color:#047857;font-size:16px;font-weight:600;cursor:pointer">Save → shows on the tenant portal for them to print</button>
+      </div>
+      <sc-if value="{{printed}}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;border-radius:8px;background:#e6f6ef;border:1px solid #9fd8bd;font-size:14px;color:#047857"><strong>Printing 500 labels.</strong> Courier AWB goes on <a href="Dispatch.dc.html" style="color:#047857">Pack &amp; dispatch</a>. The book also shows on the tenant portal as "printed by Track0tic · in courier".</div></sc-if>
+      <sc-if value="{{savedNow}}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;border-radius:8px;background:#e8eefc;border:1px solid #c7d4fb;font-size:14px;color:#1a43b8"><strong>Saved.</strong> TEST Apollo's portal now shows book TESTAPOLLO-PB-0001 under Passports → "Print labels" (PDF for their printer). Nothing printed here. Audit #88292.</div></sc-if>
+    </section>
+    <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
+      <div style="padding:12px 16px;border-bottom:1px solid #e2e6ed;font-size:16px;font-weight:600">All passport books · printed or saved</div>
       <div style="overflow-x:auto">
       <table style="width:100%;font-size:14px;min-width:900px">
-        <thead><tr style="text-align:left;color:#4b5565;font-size:13px"><th style="padding:10px 16px;font-weight:500">Book</th><th style="padding:10px 8px;font-weight:500">Tenant</th><th style="padding:10px 8px;font-weight:500">Qty</th><th style="padding:10px 8px;font-weight:500">Size</th><th style="padding:10px 8px;font-weight:500">Printed by</th><th style="padding:10px 8px;font-weight:500">Used · void</th><th style="padding:10px 8px;font-weight:500">Files</th><th style="padding:10px 16px;font-weight:500;text-align:right">Status</th></tr></thead>
+        <thead><tr style="text-align:left;color:#4b5565;font-size:13px"><th style="padding:10px 16px;font-weight:500">Book</th><th style="padding:10px 8px;font-weight:500">Tenant</th><th style="padding:10px 8px;font-weight:500">Qty · size</th><th style="padding:10px 8px;font-weight:500">Step 12 choice</th><th style="padding:10px 8px;font-weight:500">On tenant portal</th><th style="padding:10px 8px;font-weight:500">Used · void</th><th style="padding:10px 8px;font-weight:500">Files</th><th style="padding:10px 16px;font-weight:500;text-align:right">Status</th></tr></thead>
         <tbody>
-          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-weight:600">APOLLO-PB-0001</td><td style="padding:10px 8px">Apollo Pharmacy</td><td style="padding:10px 8px">1,000</td><td style="padding:10px 8px">40 × 25</td><td style="padding:10px 8px">Track0tic · courier DN-0412</td><td style="padding:10px 8px">0 · 0</td><td style="padding:10px 8px"><a href="#">PDF</a> · <a href="#">ZPL</a> · <a href="#">CSV</a></td><td style="padding:10px 16px;text-align:right"><span style="padding:2px 8px;border-radius:9999px;background:#e6f6ef;color:#047857;font-size:12px;font-weight:600">printed · in courier</span></td></tr>
-          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-weight:600">ADROIT-PB-0004</td><td style="padding:10px 8px">Adroit Agencies</td><td style="padding:10px 8px">24 <span style="color:#4b5565">(20 + 4 cartons)</span></td><td style="padding:10px 8px">40 × 25</td><td style="padding:10px 8px">Track0tic · couriered 22 Oct</td><td style="padding:10px 8px">6 · 0</td><td style="padding:10px 8px"><a href="#">PDF</a> · <a href="#">ZPL</a> · <a href="#">CSV</a></td><td style="padding:10px 16px;text-align:right"><span style="padding:2px 8px;border-radius:9999px;background:#e6f6ef;color:#047857;font-size:12px;font-weight:600">in use</span></td></tr>
-          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-weight:600">ADROIT-PB-0003</td><td style="padding:10px 8px">Adroit Agencies</td><td style="padding:10px 8px">3</td><td style="padding:10px 8px">25 × 15</td><td style="padding:10px 8px">tenant · own printer</td><td style="padding:10px 8px">3 · 0</td><td style="padding:10px 8px"><a href="#">CSV</a></td><td style="padding:10px 16px;text-align:right"><span style="padding:2px 8px;border-radius:9999px;background:#eef1f6;color:#4b5565;font-size:12px;font-weight:600">used up</span></td></tr>
-          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-weight:600">TESTLAB-PB-0002</td><td style="padding:10px 8px">Test Lab</td><td style="padding:10px 8px">2,000</td><td style="padding:10px 8px">tube 25 × 15</td><td style="padding:10px 8px">tenant · own printer</td><td style="padding:10px 8px">1,580 · 2</td><td style="padding:10px 8px"><a href="#">CSV</a></td><td style="padding:10px 16px;text-align:right"><span style="padding:2px 8px;border-radius:9999px;background:#e6f6ef;color:#047857;font-size:12px;font-weight:600">in use</span></td></tr>
-          <tr style="border-top:1px solid #e2e6ed"><td colspan="8" style="padding:10px 16px;font-size:13px;color:#4b5565">+ 5 more · Axis Bank and Muthoot have no passports (device QR only)</td></tr>
+          <sc-for list="{{books}}" as="b" hint-placeholder-count="4"><tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-weight:600">{{b.book}}</td><td style="padding:10px 8px">{{b.tenant}}</td><td style="padding:10px 8px">{{b.qty}}</td><td style="padding:10px 8px">{{b.choice}}</td><td style="padding:10px 8px">{{b.portal}}</td><td style="padding:10px 8px">{{b.used}}</td><td style="padding:10px 8px"><a href="#">PDF</a> · <a href="#">ZPL</a> · <a href="#">CSV</a></td><td style="padding:10px 16px;text-align:right"><span style="padding:2px 8px;border-radius:9999px;background:{{b.bg}};color:{{b.fg}};font-size:12px;font-weight:600">{{b.s}}</span></td></tr></sc-for>
         </tbody>
       </table>
       </div>
+      <div style="padding:12px 16px;border-top:1px solid #e2e6ed;font-size:13px;color:#4b5565">A saved book is visible on the tenant portal within a minute (Passports → Print labels). Printing from either side is logged. States per passport: ISSUED → ON_DEVICE → OFF_DEVICE · VOID.</div>
     </section>
     </sc-if>
 
-    <sc-if value="{{isOrders}}" hint-placeholder-val="{{ false }}">
-    <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
-      <div style="padding:12px 16px;border-bottom:1px solid #e2e6ed;font-size:14px;color:#4b5565">A tenant's "Request labels" in its portal lands here as an order. Fulfil = generate the book on QR labels and print + courier; Confirm = the tenant prints itself and only the book is generated.</div>
-      <table style="width:100%;font-size:14px">
-        <thead><tr style="text-align:left;color:#4b5565;font-size:13px"><th style="padding:10px 16px;font-weight:500">Order</th><th style="padding:10px 8px;font-weight:500">Tenant · by</th><th style="padding:10px 8px;font-weight:500">Rolls</th><th style="padding:10px 8px;font-weight:500">Who prints</th><th style="padding:10px 8px;font-weight:500">Raised</th><th style="padding:10px 16px;font-weight:500;text-align:right">Action</th></tr></thead>
-        <tbody>
-          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace">LR-0031</td><td style="padding:10px 8px">Adroit · Priya N</td><td style="padding:10px 8px">500 × 40 × 25</td><td style="padding:10px 8px">Track0tic · courier</td><td style="padding:10px 8px;color:#4b5565">3 h</td><td style="padding:10px 16px;text-align:right"><a href="QRLabels.dc.html" style="font-weight:600">Fulfil on QR labels ›</a></td></tr>
-          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace">LR-0030</td><td style="padding:10px 8px">Test Lab · Arun K</td><td style="padding:10px 8px">2,000 × tube 25 × 15</td><td style="padding:10px 8px">tenant prints</td><td style="padding:10px 8px;color:#4b5565">yesterday</td><td style="padding:10px 16px;text-align:right"><button style="min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#1d4ed8;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer">Confirm · generate book</button></td></tr>
-          <tr style="border-top:1px solid #e2e6ed"><td style="padding:10px 16px;font-family:'IBM Plex Mono',monospace">LR-0029</td><td style="padding:10px 8px">Apollo · SCM (email)</td><td style="padding:10px 8px">5,000 × 25 × 15 PFS</td><td style="padding:10px 8px">tenant prints</td><td style="padding:10px 8px;color:#4b5565">2 d</td><td style="padding:10px 16px;text-align:right"><span style="font-size:13px;color:#92400e">waiting for first admin</span></td></tr>
-        </tbody>
-      </table>
-    </section>
-    </sc-if>
-
-    <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Books issued · Apollo Pharmacy</h2><span style="font-size:12px;color:#4b5565">kept from the current build · Track0tic is the issuer of every passport; each batch is a book (1–5000); tenants receive, never mint · optional carton structure (children per parent) · states ISSUED → ON_DEVICE → OFF_DEVICE · VOID</span></div>
-      <table style="width:100%;font-size:13px"><thead><tr style="text-align:left;color:#4b5565;font-size:12px"><th style="padding:6px 8px;font-weight:500">Book</th><th style="padding:6px 8px;font-weight:500">Issued</th><th style="padding:6px 8px;font-weight:500">Structure</th><th style="padding:6px 8px;font-weight:500">Profile</th><th style="padding:6px 8px;font-weight:500">In stock</th><th style="padding:6px 8px;font-weight:500">Scanned ≥ 1</th><th style="padding:6px 8px;font-weight:500">Label</th><th style="padding:6px 8px;font-weight:500">Downloads</th></tr></thead><tbody>
-        <tr style="border-top:1px solid #f1f3f7"><td style="padding:8px;font-family:'IBM Plex Mono',monospace">PP-A-009</td><td style="padding:8px">25 Nov · 500</td><td style="padding:8px">carton · 10 per parent</td><td style="padding:8px">2–8 °C vaccine</td><td style="padding:8px">212</td><td style="padding:8px">288</td><td style="padding:8px">Apollo Pharmacy · Track0tic™</td><td style="padding:8px"><a href="#">PDF</a> · <a href="#">ZPL</a> · <a href="#">CSV</a></td></tr>
-        <tr style="border-top:1px solid #f1f3f7"><td style="padding:8px;font-family:'IBM Plex Mono',monospace">PP-A-008</td><td style="padding:8px">10 Nov · 1,000</td><td style="padding:8px">flat</td><td style="padding:8px">15–25 °C</td><td style="padding:8px">0</td><td style="padding:8px">1,000</td><td style="padding:8px">Apollo Pharmacy · Track0tic™</td><td style="padding:8px"><a href="#">PDF</a> · <a href="#">ZPL</a> · <a href="#">CSV</a></td></tr>
-      </tbody></table>
-    </section>
     <sc-if value="{{isVoid}}" hint-placeholder-val="{{ false }}">
     <section style="background:#ffffff;border:1px solid #b91c1c;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;max-width:760px">
       <h2 style="margin:0;font-size:16px;font-weight:600">Void a passport QR</h2>
@@ -67,19 +105,29 @@
         <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Passport code<input type="text" value="097FQYD7" style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:16px;font-family:'IBM Plex Mono',monospace;color:#0f172a"></label>
         <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Reason (required, shown in audit)<select style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;background:#ffffff;color:#0f172a"><option>Label damaged before use</option><option>Issued to wrong tenant</option><option>Product recalled</option><option>Duplicate printed</option></select></label>
       </div>
-      <div style="padding:10px 12px;border-radius:8px;background:#f3f5f9;font-size:13px;color:#4b5565">097FQYD7 · book ADROIT-PB-0004 · bound to TRK-PRO-900240 · 3 legs so far. Voiding keeps the history and makes the public page say "this passport was voided on …". Cannot be undone. Ops head approval.</div>
+      <div style="padding:10px 12px;border-radius:8px;background:#f3f5f9;font-size:13px;color:#4b5565">097FQYD7 · book TESTAPOLLO-PB-0001 · bound to TRK-PRO-000001 · 3 legs so far. Voiding keeps the history and makes the public page say "this passport was voided on …". Cannot be undone. Ops head approval.</div>
       <button style="min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#b91c1c;color:#ffffff;font-size:14px;font-weight:600;cursor:pointer;align-self:flex-start">Void 097FQYD7 → send for approval</button>
     </section>
     </sc-if>
-    <dc-import name="StageNav" prev="QRLabels.dc.html" prev-label="4 · QR labels" next="Dispatch.dc.html" next-label="5 · Pack & dispatch" color="#047857" hint-size="100%,82px"></dc-import>
+    <dc-import name="StageNav" prev="QRLabels.dc.html" prev-label="9 · Device QR" next="Dispatch.dc.html" next-label="Pack & dispatch (after 9 or 12)" color="#047857" hint-size="100%,82px"></dc-import>
+    </div>
   </main>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { tab: 'books' }; }
-  renderVals() { const t = this.state.tab; const on = (k) => t === k ? '#ffffff' : 'transparent';
-    return { isBooks: t === 'books', isOrders: t === 'orders', isVoid: t === 'void', tb: { books: on('books'), orders: on('orders'), void: on('void') }, tabBooks: () => this.setState({ tab: 'books' }), tabOrders: () => this.setState({ tab: 'orders' }), tabVoid: () => this.setState({ tab: 'void' }) }; }
+  constructor(p){ super(p); const q = (typeof location !== 'undefined' && /tab=(make|out)/.exec(location.search) || [])[1]; this.state = { tab: q || 'req', made: false, out: null }; }
+  renderVals() { const t = this.state.tab; const on = (k) => t === k ? '#047857' : 'transparent'; const oc = (k) => t === k ? '#ffffff' : '#0f172a';
+    const C = { g:{ bg:'#e6f6ef', fg:'#047857' }, b:{ bg:'#e8eefc', fg:'#1a43b8' }, n:{ bg:'#eef1f6', fg:'#4b5565' } };
+    const books = [
+      { book:'TESTAPOLLO-PB-0001', tenant:'TEST Apollo Pharmacy', qty:'500 · 40 × 25', choice: this.state.out === 'print' ? 'Print here' : this.state.out === 'save' ? 'Saved' : '— choose above', portal: this.state.out ? 'yes · Print labels' : 'not yet', used:'0 · 0', s: this.state.out === 'print' ? 'printing · courier' : this.state.out === 'save' ? 'on tenant portal' : 'made · step 12 pending', c: this.state.out ? 'g' : 'b' },
+      { book:'TESTLAB-PB-0002', tenant:'TEST Lab Diagnostics', qty:'2,000 · tube 25 × 15', choice:'Saved', portal:'yes · 1,580 printed by tenant', used:'420 · 2', s:'in use', c:'g' },
+      { book:'TESTADROIT-PB-0004', tenant:'TEST Adroit Agencies', qty:'24 · 40 × 25', choice:'Print here', portal:'yes · couriered 22 Oct', used:'6 · 0', s:'in use', c:'g' },
+      { book:'TESTADROIT-PB-0003', tenant:'TEST Adroit Agencies', qty:'3 · 25 × 15', choice:'Saved', portal:'yes', used:'3 · 0', s:'used up', c:'n' } ].map(b => ({ ...b, bg: C[b.c].bg, fg: C[b.c].fg }));
+    return { active: t === 'make' ? '11' : t === 'out' ? '12' : '10', isReq: t === 'req', isMake: t === 'make', isOut: t === 'out', isVoid: t === 'void', made: this.state.made, printed: this.state.out === 'print', savedNow: this.state.out === 'save', books,
+      tb: { req: on('req'), make: on('make'), out: on('out'), void: on('void') }, tc: { req: oc('req'), make: oc('make'), out: oc('out'), void: oc('void') },
+      tabReq: () => this.setState({ tab: 'req' }), tabMake: () => this.setState({ tab: 'make' }), tabOut: () => this.setState({ tab: 'out' }), tabVoid: () => this.setState({ tab: 'void' }),
+      make: () => this.setState({ made: true }), printIt: () => this.setState({ out: 'print' }), saveIt: () => this.setState({ out: 'save' }) }; }
 }
 </script>
 </body>

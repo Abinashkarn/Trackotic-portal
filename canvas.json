@@ -15,7 +15,7 @@
    "expand": "fill",
    "h": 900,
    "page": "tenants",
-   "title": "Allocations record",
+   "title": "8 · Allocated devices (AL- record)",
    "w": 1280,
    "x": 1360,
    "y": 1800
@@ -72,7 +72,7 @@
    "expand": "fill",
    "h": 900,
    "page": "floor",
-   "title": "Device page · lifecycle",
+   "title": "4 · Confirmed · device card",
    "w": 1280,
    "x": 1360,
    "y": 3000
@@ -82,7 +82,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "floor",
-   "title": "5 · Pack & dispatch to tenant",
+   "title": "Pack & dispatch (after 9 · Device QR)",
    "w": 1280,
    "x": 0,
    "y": 4500
@@ -147,7 +147,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "floor",
-   "title": "Inventory (stage-coloured)",
+   "title": "5 · Inventory · ready for ship",
    "w": 1280,
    "x": 0,
    "y": 3000
@@ -254,7 +254,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "tenants",
-   "title": "Passport QRs & label-roll orders",
+   "title": "10–12 · Passport QR: request → make → print / save",
    "w": 1280,
    "x": 2720,
    "y": 1800
@@ -273,7 +273,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "floor",
-   "title": "3 · QC bench · tech confirms telemetry on AWS (amber)",
+   "title": "3 · Confirm telemetry on server → 4 · Confirmed",
    "w": 1280,
    "x": 1360,
    "y": 1500
@@ -283,7 +283,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "floor",
-   "title": "4 · QR labels = allocate",
+   "title": "9 · Device QR · print or save for later",
    "w": 1280,
    "x": 2720,
    "y": 3000
@@ -293,7 +293,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "floor",
-   "title": "1 · Goods Receive Note (GRN) · devices from a registered manufacturer",
+   "title": "1 · Receive devices · module / IMEI (GRN)",
    "w": 1280,
    "x": 0,
    "y": 1500
@@ -396,7 +396,7 @@
    "h": 1560,
    "is_interactive": true,
    "page": "tenants",
-   "title": "Create tenant · vertical → type → portal type",
+   "title": "6 · Tenant onboarding",
    "w": 1280,
    "x": 1360,
    "y": 0
@@ -484,9 +484,19 @@
    "w": 1280,
    "h": 56,
    "page": "flow",
-   "title": "Stage stepper (shared · 1 → 5 · you are here)",
+   "title": "Shared · 12-step stepper",
    "expand": "fill",
    "is_interactive": true
+  },
+  "Allocation.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "tenants",
+   "title": "7 · Allocate devices to a tenant",
+   "w": 1280,
+   "x": 4080,
+   "y": 1800
   }
  },
  "createdOnFiles": {
@@ -583,7 +593,8 @@
   "s-uatmap",
   "t-dec1202",
   "s-dec1202",
-  "s-stagestrip"
+  "s-stagestrip",
+  "s-12steps"
  ],
  "notes": {
   "s-alerts": {
@@ -595,7 +606,7 @@
   },
   "s-alloc": {
    "page": "tenants",
-   "text": "Allocations record: what QR labels wrote. Allocate by specific TRK IDs here when needed. De-allocate needs a reason.",
+   "text": "7 · Allocate (new screen, right) moves ready devices to a tenant — nothing printed. 8 · Allocated = this record (AL-). The Device QR is step 9, printed after allocation so the tenant name is on it.",
    "w": 620,
    "x": 1360,
    "y": 1610
@@ -1159,9 +1170,17 @@
    "x": 5740,
    "y": 1860,
    "w": 520,
-   "text": "STAGE STEPPER · on every device screen under the top bar: 1 GRN · 2 Fit SIM · 3 QC · 4 QR labels · 5 Dispatch · ! Faults, current step in its stage colour and \"you are here\". Clicking a step goes there. Together with the Back / Next strip at the bottom, an operator never needs the sidebar.",
+   "text": "12-STEP STEPPER · on every device, tenant-onboarding and QR screen under the top bar: 1 Receive · 2 Fit SIM · 3 Telemetry · 4 Confirmed · 5 Ready · 6 Tenant · 7 Allocate · 8 Allocated · 9 Device QR · 10 Passport req · 11 Passport QR · 12 Print/Save. Current step in colour, \"you are here\"; clicking goes there. Groups: Device 1–5 · Tenant 6–8 · QR 9–12.",
    "fill": "yellow",
    "page": "flow"
+  },
+  "s-12steps": {
+   "x": 0,
+   "y": 4560,
+   "w": 1300,
+   "fill": "green",
+   "page": "flow",
+   "text": "THE 12 STEPS (Abinash, 3 Dec 2026) — \"look how simple it is\": 1 Receive device with module / IMEI number · 2 SIM fitted · 3 Confirm telemetry data on server · 4 Confirmed · 5 Inventory ready for ship · 6 Tenant onboarding · 7 Device allocation · 8 Allocated device · 9 Device QR — MUST carry tenant name + alphanumeric number + Powered by Track0tic™ — Print, or Save for print later · 10 Tenant requires Passport QR (product) · 11 Passport QR — tenant name + Powered by Track0tic™ · 12 Print / Save — a saved book shows on the tenant portal for them to print. Every screen shows its step number; the sidebar lists the steps in this order."
   }
  },
  "order": [
@@ -1191,6 +1210,7 @@
   "TenantCreate.dc.html",
   "TenantDetail.dc.html",
   "TenantUsers.dc.html",
+  "Allocation.dc.html",
   "Allocate.dc.html",
   "Passports.dc.html",
   "Profiles.dc.html",

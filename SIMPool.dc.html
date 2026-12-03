@@ -15,7 +15,7 @@
   <dc-import name="Sidebar" role="opshead" active="simpool" hint-size="240px,900px"></dc-import>
   <main style="flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
     <dc-import name="TopBar" hint-size="100%,72px"></dc-import>
-    <dc-import name="StageStrip" active="2" hint-size="100%,56px"></dc-import>
+    <dc-import name="StageStrip" active="2" hint-size="100%,96px"></dc-import>
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
       <div><div style="font-size:13px;color:#4b5565">1 · Devices · Fit SIM</div><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">SIM pool · every M2M SIM Track0tic owns</h1></div>
       <button onClick="{{openUpload}}" style="min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#1d4ed8;color:#ffffff;font-size:14px;font-weight:600;cursor:pointer">+ Add a batch (ICCID file)</button>
@@ -68,7 +68,7 @@
       </table>
       <div style="padding:10px 16px;border-top:1px solid #e2e6ed;font-size:12px;color:#4b5565;line-height:18px">A SIM is <strong>used</strong> the moment Fit SIM binds it (stage 3) and <strong>freed</strong> when a device is scrapped. Faulty = no network at first heartbeat twice, or lost. Search any ICCID in the bar above to see which device it is in. Providers, plans and the reorder level live in Reference data.</div>
     </section>
-    <dc-import name="StageNav" prev="SIM.dc.html" prev-label="2 · Fit SIM" next="QC.dc.html" next-label="3 · QC bench" color="#1d4ed8" hint-size="100%,82px"></dc-import>
+    <dc-import name="StageNav" prev="SIM.dc.html" prev-label="2 · Fit SIM" next="QC.dc.html" next-label="3 · Confirm telemetry" color="#1d4ed8" hint-size="100%,82px"></dc-import>
   </main>
 </div>
 </x-dc>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Shared — stage stepper 1 → 5 (where am I in the device flow)</title>
+<title>Shared — the 12-step journey (where am I)</title>
 <script src="./support.js?v=7"></script>
 </head>
 <body>
@@ -11,26 +11,40 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap">
 <style>body{margin:0}a{text-decoration:none}</style>
 </helmet>
-<div style="width:100%;box-sizing:border-box;font-family:'Noto Sans',system-ui,sans-serif;color:#0f172a;display:flex;align-items:stretch;gap:0;background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
-  <sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
-    <a href="{{s.href}}" title="{{s.title}}" style="flex:1 1 0;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 12px;background:{{s.bg}};border-right:1px solid #e2e6ed;color:{{s.fg}}">
-      <span style="width:30px;height:30px;border-radius:9999px;background:{{s.disc}};color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:0 0 auto">{{s.n}}</span>
-      <span style="display:flex;flex-direction:column;min-width:0"><span style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{s.label}}</span><span style="font-size:11px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{s.sub}}</span></span>
-    </a>
-  </sc-for>
+<div style="width:100%;box-sizing:border-box;font-family:'Noto Sans',system-ui,sans-serif;color:#0f172a;background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
+  <div style="display:flex;align-items:stretch">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="12">
+      <a href="{{s.href}}" title="{{s.title}}" style="flex:{{s.flex}} 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 4px;background:{{s.bg}};border-right:1px solid #e2e6ed;border-top:3px solid {{s.top}};color:{{s.fg}};text-align:center">
+        <span style="width:22px;height:22px;border-radius:9999px;background:{{s.disc}};color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:11px;flex:0 0 auto">{{s.n}}</span>
+        <span style="font-size:11px;line-height:13px;font-weight:600;max-width:100%">{{s.label}}</span><span style="font-size:10px;line-height:11px;opacity:0.85;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">{{s.sub}}</span>
+      </a>
+    </sc-for>
+  </div>
+  <div style="display:flex;font-size:11px;font-weight:600;letter-spacing:0.05em;color:#4b5565;border-top:1px solid #e2e6ed;background:#f8f9fb">
+    <span style="flex:5 1 0;padding:3px 10px;border-right:1px solid #e2e6ed">DEVICE · 1 → 5 · Track0tic stock</span>
+    <span style="flex:3 1 0;padding:3px 10px;border-right:1px solid #e2e6ed;color:#1a43b8">TENANT · 6 → 8</span>
+    <span style="flex:4 1 0;padding:3px 10px;color:#047857">QR · 9 → 12 · tenant name + Powered by Track0tic™ on every label</span>
+  </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":"1","$preview":{"width":1000,"height":56}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":"1","$preview":{"width":1100,"height":96}}'>
 class Component extends DCLogic { renderVals() {
   const p = this.props || {}; const a = String(p.active || '1');
+  const G = { d:{ c:'#4b5565', bg:'#eef1f6', fg:'#2b3440' }, s:{ c:'#1d4ed8', bg:'#e8eefc', fg:'#1a43b8' }, q:{ c:'#b45309', bg:'#fef3e2', fg:'#92400e' }, t:{ c:'#1d4ed8', bg:'#e8eefc', fg:'#1a43b8' }, g:{ c:'#047857', bg:'#e6f6ef', fg:'#047857' } };
   const S = [
-    { n:'1', key:'1', label:'GRN', sub:'from a manufacturer', href:'Receive.dc.html', c:'#4b5565', bg:'#eef1f6', fg:'#4b5565' },
-    { n:'2', key:'2', label:'Fit SIM', sub:'TRK ID given', href:'SIM.dc.html', c:'#1d4ed8', bg:'#e8eefc', fg:'#1a43b8' },
-    { n:'3', key:'3', label:'QC bench', sub:'telemetry on AWS', href:'QC.dc.html', c:'#b45309', bg:'#fef3e2', fg:'#92400e' },
-    { n:'4', key:'4', label:'QR labels', sub:'= allocated', href:'QRLabels.dc.html', c:'#047857', bg:'#e6f6ef', fg:'#047857' },
-    { n:'5', key:'5', label:'Dispatch', sub:'to the tenant', href:'Dispatch.dc.html', c:'#047857', bg:'#e6f6ef', fg:'#047857' },
-    { n:'!', key:'!', label:'Faults', sub:'returns · scrap', href:'Returns.dc.html', c:'#b91c1c', bg:'#fdecec', fg:'#a61b1b' } ];
-  const steps = S.map(s => { const on = s.key === a; return { n: s.n, label: s.label, sub: on ? 'you are here' : s.sub, href: s.href, title: s.label + ' · ' + s.sub, disc: on ? s.c : '#c0c7d2', bg: on ? s.bg : '#ffffff', fg: on ? s.fg : '#4b5565' }; });
+    { n:'1',  g:'d', label:'Receive',      sub:'module · IMEI',          href:'Receive.dc.html' },
+    { n:'2',  g:'s', label:'Fit SIM',      sub:'TRK ID given',           href:'SIM.dc.html' },
+    { n:'3',  g:'q', label:'Telemetry',    sub:'confirm on server',      href:'QC.dc.html' },
+    { n:'4',  g:'q', label:'Confirmed',    sub:'device card',            href:'DeviceDetail.dc.html' },
+    { n:'5',  g:'g', label:'Ready',        sub:'inventory · to ship',    href:'Inventory.dc.html' },
+    { n:'6',  g:'t', label:'Tenant',       sub:'onboarding',             href:'TenantCreate.dc.html' },
+    { n:'7',  g:'t', label:'Allocate',     sub:'devices → tenant',       href:'Allocation.dc.html' },
+    { n:'8',  g:'t', label:'Allocated',    sub:'record · AL-',           href:'Allocate.dc.html' },
+    { n:'9',  g:'g', label:'Device QR',    sub:'print · save',           href:'QRLabels.dc.html' },
+    { n:'10', g:'g', label:'Passport need', sub:'tenant asks',            href:'Passports.dc.html' },
+    { n:'11', g:'g', label:'Passport QR',  sub:'tenant name · Powered',  href:'Passports.dc.html?tab=make' },
+    { n:'12', g:'g', label:'Print / Save', sub:'saved → tenant portal',  href:'Passports.dc.html?tab=out' } ];
+  const steps = S.map(s => { const on = s.n === a; const c = G[s.g]; return { n: s.n, label: s.label, sub: on ? 'you are here' : s.sub, href: s.href, title: s.n + ' · ' + s.label + ' · ' + s.sub, disc: on ? c.c : '#c0c7d2', bg: on ? c.bg : '#ffffff', fg: on ? c.fg : '#4b5565', top: on ? c.c : 'transparent', flex: on ? '1.5' : '1' }; });
   return { steps };
 } }
 </script>

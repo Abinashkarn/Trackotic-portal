@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Track0tic portal — 7 · Allocate devices to a tenant</title>
+<script src="./support.js?v=7"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>body{margin:0}a{color:#1a43b8}a:hover{color:#0f2f8a}table{border-collapse:collapse}button,input,select,textarea{font-family:inherit}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:900px;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif">
+  <dc-import name="Sidebar" role="admin" active="allocation" hint-size="240px,900px"></dc-import>
+  <main style="flex:999 1 560px;min-width:0;padding:0 0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+    <div style="padding:16px 28px 0;display:flex;flex-direction:column;gap:12px"><dc-import name="TopBar" hint-size="100%,72px"></dc-import>
+    <dc-import name="StageStrip" active="7" hint-size="100%,96px"></dc-import></div>
+    <div style="background:#e8eefc;border-bottom:3px solid #1d4ed8;padding:20px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#1d4ed8;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:20px">7</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#1a43b8">STEP 7 · DEVICE ALLOCATION · READY STOCK (5) → A TENANT (6)</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Allocate devices to a tenant — nothing is printed here</h1></div></div>
+      <div style="font-size:14px;color:#1a43b8">Needs: tenant has an admin · device is <strong>5 · ready</strong> · model is in the tenant's list · above 50 → Approvals</div>
+    </div>
+
+    <div style="padding:0 28px;display:grid;grid-template-columns:minmax(0, 1.1fr) minmax(0, 0.9fr);gap:16px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:16px;font-weight:600">1 · Which tenant?</h2><span style="font-size:13px;color:#4b5565">from step 6 · tenant onboarding</span></div>
+          <select onChange="{{setTenant}}" style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:15px;background:#ffffff;color:#0f172a"><option value="apollo">TEST Apollo Pharmacy · pharmacy chain portal</option><option value="axis">TEST Axis Bank · cash-van portal</option><option value="adroit">TEST Adroit Agencies · distributor portal</option><option value="testlab">TEST Lab Diagnostics · lab device-only</option></select>
+          <div style="font-size:14px;color:#4b5565">{{t.has}}</div>
+          <sc-if value="{{t.noAdmin}}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;border-radius:8px;background:#fef3e2;border:1px solid #f0c48a;font-size:14px;color:#92400e"><strong>No admin yet — allocation is blocked (NO_TENANT_ADMIN).</strong> <a href="TenantUsers.dc.html" style="color:#92400e">Add the tenant admin</a> first; the reason must be shown here, not only in the API.</div></sc-if>
+        </section>
+
+        <section style="background:#ffffff;border:2px solid #1d4ed8;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">2 · Which devices for {{t.short}}?</h2><span style="font-size:13px;color:#4b5565">only models this tenant uses · from 5 · ready stock</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{types}}" as="d" hint-placeholder-count="3"><button onClick="{{d.pick}}" style="display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:8px 14px;border-radius:12px;border:2px solid {{d.border}};background:{{d.bg}};cursor:pointer;color:#0f172a;text-align:left"><span style="font-size:15px;font-weight:600">{{d.name}}</span><span style="font-size:12px;color:#4b5565">{{d.stock}} ready (5)</span></button></sc-for>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Quantity<input type="text" value="{{qty}}" onChange="{{setQty}}" style="width:110px;height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:18px;text-align:center;color:#0f172a"></label>
+            <div style="flex:1 1 240px;padding:10px 12px;border-radius:8px;background:#f3f5f9;font-size:13px;line-height:19px;color:#4b5565">Takes the next <strong style="color:#0f172a">{{qty}} × {{type}}</strong> from ready stock (oldest first): <span style="font-family:'IBM Plex Mono',monospace">{{range}}</span></div>
+          </div>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">… or type specific Track0tic IDs (one per line, alphanumeric)<textarea rows="2" placeholder="TRK-PRO-000001&#10;TRK-PRO-000002" style="border:1px solid #7a8696;border-radius:8px;padding:8px 12px;font-size:14px;font-family:'IBM Plex Mono',monospace;color:#0f172a;resize:vertical"></textarea></label>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <button onClick="{{go}}" style="min-height:52px;padding:0 20px;border:0;border-radius:12px;background:#1d4ed8;color:#ffffff;font-size:16px;font-weight:600;cursor:pointer">Allocate {{qty}} × {{type}} → {{t.short}}</button>
+            <sc-if value="{{needsApproval}}" hint-placeholder-val="{{ false }}"><span style="padding:6px 10px;border-radius:8px;background:#e8eefc;color:#1a43b8;font-size:13px;font-weight:600">above 50 → goes to Approvals first</span></sc-if>
+            <sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><span style="padding:6px 10px;border-radius:8px;background:#e6f6ef;color:#047857;font-size:13px;font-weight:600">Done — {{al}} · {{qty}} {{type}} are now {{t.short}}'s (step 8). Next: <a href="QRLabels.dc.html" style="color:#047857">print their Device QR (9) ›</a><span style="display:block;font-size:12px;font-weight:400;color:#4b5565">ALLOCATED · audit #88290 · <a href="#" onClick="{{undo}}">Undo (30 s)</a></span></span></sc-if>
+          </div>
+        </section>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;overflow:hidden">
+          <div style="padding:12px 16px;border-bottom:1px solid #e2e6ed;font-size:16px;font-weight:600">{{t.short}} · what they have</div>
+          <table style="width:100%;font-size:14px">
+            <tbody>
+              <sc-for list="{{t.rows}}" as="r" hint-placeholder-count="3"><tr style="border-top:1px solid #e2e6ed"><td style="padding:9px 16px;font-weight:500">{{r.k}}</td><td style="padding:9px 8px">{{r.v}}</td><td style="padding:9px 16px;text-align:right"><span style="padding:2px 8px;border-radius:9999px;background:{{r.bg}};color:{{r.fg}};font-size:12px;font-weight:600">{{r.s}}</span></td></tr></sc-for>
+            </tbody>
+          </table>
+        </section>
+        <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px">
+          <h2 style="margin:0;font-size:16px;font-weight:600">What allocation does — and does not</h2>
+          <ul style="margin:0;padding-left:18px;font-size:13px;line-height:20px;color:#4b5565">
+            <li>Moves the device from <strong style="color:#0f172a">5 · ready</strong> to <strong style="color:#0f172a">8 · allocated</strong> and writes an AL- record.</li>
+            <li>Does <strong style="color:#0f172a">not</strong> print anything. The Device QR (tenant name on it) is step 9 — print now or save for later.</li>
+            <li>Refused with a reason on screen: no tenant admin · model not in tenant's list · device not ready.</li>
+            <li>De-allocation needs a reason; the device goes back to 5 · ready or to ! Faults.</li>
+          </ul>
+        </section>
+        <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px">
+          <h2 style="margin:0;font-size:16px;font-weight:600">Open requests from tenant portals</h2>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span><strong>TEST Apollo</strong> · 15 more Pro (email)</span><a href="#" style="font-weight:500">load into step 2 ›</a></div>
+          <div style="font-size:13px;color:#4b5565">Loading a request fills the tenant and quantity above; allocating closes it.</div>
+        </section>
+      </div>
+    </div>
+    <div style="padding:0 28px"><dc-import name="StageNav" prev="TenantCreate.dc.html" prev-label="6 · Tenant onboarding" next="Allocate.dc.html" next-label="8 · Allocated devices (record)" color="#1d4ed8" hint-size="100%,82px"></dc-import></div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tenant: 'apollo', type: 'Pro', qty: 2, done: false }; }
+  renderVals() {
+    const S = { g:{ bg:'#e6f6ef', fg:'#047857' }, a:{ bg:'#fef3e2', fg:'#92400e' }, b:{ bg:'#e8eefc', fg:'#1a43b8' }, n:{ bg:'#eef1f6', fg:'#4b5565' } };
+    const T = {
+      apollo:  { name:'TEST Apollo Pharmacy', short:'TEST Apollo', has:'Pharmacy chain portal · admin: Apollo Test Admin · AL-0001 done (2 Pro)', noAdmin:false, types:[['HUB',29],['Pro',236],['Lite',112]], rows:[{k:'Pro',v:'2 · AL-0001',s:'8 · needs QR',c:'a'},{k:'HUB',v:'0',s:'—',c:'n'},{k:'Passports',v:'0 issued',s:'10 · none yet',c:'n'}] },
+      axis:    { name:'TEST Axis Bank', short:'TEST Axis', has:'Cash-van portal · admin: Axis Test Admin · Tracker only', noAdmin:false, types:[['Tracker',40]], rows:[{k:'Tracker',v:'0',s:'—',c:'n'},{k:'Passports',v:'—',s:'n/a',c:'n'}] },
+      adroit:  { name:'TEST Adroit Agencies', short:'TEST Adroit', has:'Distributor portal · no admin yet', noAdmin:true, types:[['HUB',29],['Pro',236]], rows:[{k:'HUB',v:'0',s:'—',c:'n'},{k:'Pro',v:'0',s:'—',c:'n'}] },
+      testlab: { name:'TEST Lab Diagnostics', short:'TEST Lab', has:'Lab device-only · admin: Lab Test Admin', noAdmin:false, types:[['Pro',236],['Lite',112]], rows:[{k:'Pro',v:'2 · AL-0003',s:'9 · QR saved',c:'g'},{k:'Passports',v:'2,000 tube',s:'12 · on portal',c:'b'}] }
+    };
+    const s = this.state; const t0 = T[s.tenant]; const names = t0.types.map(x => x[0]); const type = names.includes(s.type) ? s.type : names[0];
+    const t = { ...t0, rows: t0.rows.map(r => ({ ...r, bg: S[r.c].bg, fg: S[r.c].fg })) };
+    const types = t0.types.map(x => ({ name: x[0], stock: x[1], border: x[0] === type ? '#1d4ed8' : '#e2e6ed', bg: x[0] === type ? '#e8eefc' : '#ffffff', pick: () => this.setState({ type: x[0], done: false }) }));
+    const q = Number(s.qty) || 0; const base = { Pro: 3, HUB: 10, Lite: 30, Tracker: 50 }[type] || 1; const pre = 'TRK-' + type.toUpperCase().slice(0, 3) + '-';
+    const pad = n => String(n).padStart(6, '0');
+    return { t, types, type, qty: q, range: pre + pad(base) + ' → ' + pre + pad(base + Math.max(q - 1, 0)), needsApproval: q > 50 && !s.done, done: s.done, al: 'AL-000' + ({ apollo: 4, axis: 5, adroit: 6, testlab: 7 }[s.tenant]),
+      setTenant: (e) => this.setState({ tenant: e.target.value, done: false }), setQty: (e) => this.setState({ qty: e.target.value, done: false }), go: () => { if (!t0.noAdmin) this.setState({ done: true }); }, undo: () => this.setState({ done: false }) };
+  }
+}
+</script>
+</body>
+</html>
