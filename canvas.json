@@ -1180,7 +1180,7 @@
    "w": 1300,
    "fill": "green",
    "page": "flow",
-   "text": "THE 12 STEPS (Abinash, 3 Dec 2026) — \"look how simple it is\": 1 Receive device with module / IMEI number · 2 SIM fitted · 3 Confirm telemetry data on server · 4 Confirmed · 5 Inventory ready for ship · 6 Tenant onboarding · 7 Device allocation · 8 Allocated device · 9 Device QR — MUST carry tenant name + alphanumeric number + Powered by Track0tic™ — Print, or Save for print later · 10 Tenant requires Passport QR (product) · 11 Passport QR — tenant name + Powered by Track0tic™ · 12 Print / Save — a saved book shows on the tenant portal for them to print. Every screen shows its step number; the sidebar lists the steps in this order."
+   "text": "THE 12 STEPS (Abinash, 3 Dec 2026) — \"look how simple it is\": 1 Receive device with module / IMEI number (typed, Excel, or scanned — wherever a hardware serial or SIM is entered, a scan is also accepted: USB scanner into the same box, or the phone) · 2 SIM fitted · 3 Confirm telemetry data on server · 4 Confirmed · 5 Inventory ready for ship · 6 Tenant onboarding · 7 Device allocation · 8 Allocated device · 9 Device QR — MUST carry tenant name + alphanumeric number + Powered by Track0tic™ — Print, or Save for print later · 10 Tenant requires Passport QR (product) · 11 Passport QR — tenant name + Powered by Track0tic™ · 12 Print / Save — a saved book shows on the tenant portal for them to print. Every screen shows its step number; the sidebar lists the steps in this order."
   }
  },
  "order": [
