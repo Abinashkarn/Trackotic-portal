@@ -30,7 +30,7 @@
       <span style="padding:6px 12px;border-radius:9999px;background:#e8eefc;color:#1a43b8;font-weight:600">Waiting approval 1</span>
     </div>
     <section style="display:flex;flex-direction:column;gap:10px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Device health — one card per tenant (the same card the Axis and Apollo portals show)</h2><span style="font-size:12px;color:#4b5565">score starts at 100 · −10 per fallen-out device · −5 per unanswered alert · −10 overdue calibration · −15 unpaid invoice · red below 60, amber below 85</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Device health — the health of each tenant's devices, one card per tenant (the same device-health card the Axis and Apollo portals show). Not the tenant's health: the devices'.</h2><span style="font-size:12px;color:#4b5565">score starts at 100 · −10 per fallen-out device · −5 per unanswered alert · −10 overdue calibration · −15 unpaid invoice · red below 60, amber below 85</span></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));gap:10px">
         <sc-for list="{{health}}" as="h" hint-placeholder-count="6">
           <a href="{{h.href}}" style="display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:12px;background:#ffffff;border:2px solid {{h.border}};color:#0f172a;text-decoration:none">
