@@ -82,7 +82,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "floor",
-   "title": "9 · Dispatched · courier or by hand",
+   "title": "9 · Dispatched → Delivered",
    "w": 1280,
    "x": 0,
    "y": 4500
@@ -484,7 +484,7 @@
    "w": 1280,
    "h": 56,
    "page": "flow",
-   "title": "Shared · 10-step stepper + R",
+   "title": "Shared · 9-step stepper + R",
    "expand": "fill",
    "is_interactive": true
   },
@@ -1217,7 +1217,7 @@
    "w": 1300,
    "fill": "green",
    "page": "flow",
-   "text": "FINAL 3 Dec 16:24 — 10 STEPS + R. 1 Receive (module_sn + IMEI: type / Excel / scan) · 2 SIM fitted → heartbeat started → Device OK (one step; no ID yet) · 3 Inventory ready · 4 Tenant onboarding · 5 Allocation (module_sn) · 6 Allocated (AL-) · 7 Device QR — the Track0tic ID is CREATED here, label = tenant name + ID + QR + Powered by Track0tic™, print or save · 8 Passport QR (needed → make → print / save, one step) · 9 Dispatched (courier or by hand) · 10 Delivered (tenant confirms) · R Reverse logistics → heartbeat re-check → back to 7 with a new Device QR. Until 7 the device is known only by module_sn (+ IMEI, ICCID). Every Home tile opens its bucket."
+   "text": "FINAL 3 Dec 16:32 — 9 STEPS + R. 1 Receive (module_sn + IMEI: type / Excel / scan) · 2 SIM fitted → heartbeat started → Device OK (one step; no ID yet) · 3 Inventory ready · 4 Tenant onboarding · 5 Allocation (module_sn) · 6 Allocated (AL-) · 7 Device QR — the Track0tic ID is CREATED here, label = tenant name + ID + QR + Powered by Track0tic™, print or save · 8 Passport QR (needed → make → print / save, one step) · 9 Dispatched → Delivered (courier or by hand; tenant confirmation closes the step) · R Reverse logistics → heartbeat re-check → back to 7 with a new Device QR. Until 7 the device is known only by module_sn (+ IMEI, ICCID). Every Home tile opens its bucket."
   }
  },
  "order": [
