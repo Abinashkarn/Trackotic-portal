@@ -15,10 +15,10 @@
   <dc-import name="Sidebar" role="qc" active="returns" hint-size="240px,900px"></dc-import>
   <main style="flex:999 1 560px;min-width:0;padding:0 0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
     <div style="padding:16px 28px 0"><dc-import name="TopBar" hint-size="100%,72px"></dc-import>
-    <dc-import name="StageStrip" active="!" hint-size="100%,96px"></dc-import></div>
+    <dc-import name="StageStrip" active="R" hint-size="100%,96px"></dc-import></div>
     <div style="background:#fdecec;border-bottom:3px solid #b91c1c;padding:20px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
-      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#b91c1c;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:20px">!</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#a61b1b">FAULT · RETURNED · RED</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Decide what happens to each faulty device</h1></div></div>
-      <div style="font-size:14px;color:#a61b1b">Repair → back to <span style="padding:2px 8px;border-radius:9999px;background:#fef3e2;color:#92400e;font-weight:600">2 QC</span> · Scrap → wiped, label voided, SIM freed · Warranty claim → supplier</div>
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#b91c1c;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:20px">R</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#a61b1b">R · REVERSE LOGISTICS · SALE RETURN · RED</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Reverse logistics — a device coming back from a tenant (sale return, replacement, fault)</h1><div style="font-size:13px;color:#4b5565;margin-top:4px">Return received (courier or by hand) → telemetry re-checked on the bench → <strong>re-enters at 9 · new Device QR</strong> (the old label carried the old tenant's name and is voided) → 10 Dispatched → 11 Delivered. Not at 7: the allocation to the new or same tenant is decided here.</div></div></div>
+      <div style="font-size:14px;color:#a61b1b">Telemetry OK → <span style="padding:2px 8px;border-radius:9999px;background:#e6f6ef;color:#047857;font-weight:600">9 · new Device QR</span> · Telemetry fails → repair, then 3 · Scrap → wiped, label voided, SIM freed · Warranty → manufacturer</div>
     </div>
     <div style="padding:0 28px;display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -45,7 +45,7 @@
         <div style="color:#4b5565">Label replacement with token rotation (old QR dies, new QR printed, tenant notified) · field device return with courier booking from the tenant portal · repair log per device with parts used.</div>
       </section>
     </div>
-    <div style="padding:0 28px"><dc-import name="StageNav" prev="QC.dc.html" prev-label="3 · Telemetry" hint-size="100%,82px"></dc-import></div>
+    <div style="padding:0 28px"><dc-import name="StageNav" prev="Passports.dc.html?tab=out" prev-label="14 · Print / Save" next="QRLabels.dc.html" next-label="9 · new Device QR" color="#b91c1c" hint-size="100%,82px"></dc-import></div>
   </main>
 </div>
 </x-dc>

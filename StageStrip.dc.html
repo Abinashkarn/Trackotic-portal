@@ -13,7 +13,7 @@
 </helmet>
 <div style="width:100%;box-sizing:border-box;font-family:'Noto Sans',system-ui,sans-serif;color:#0f172a;background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
   <div style="display:flex;align-items:stretch">
-    <sc-for list="{{steps}}" as="s" hint-placeholder-count="12">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="15">
       <a href="{{s.href}}" title="{{s.title}}" style="flex:{{s.flex}} 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 4px;background:{{s.bg}};border-right:1px solid #e2e6ed;border-top:3px solid {{s.top}};color:{{s.fg}};text-align:center">
         <span style="width:22px;height:22px;border-radius:9999px;background:{{s.disc}};color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:11px;flex:0 0 auto">{{s.n}}</span>
         <span style="font-size:11px;line-height:13px;font-weight:600;max-width:100%">{{s.label}}</span><span style="font-size:10px;line-height:11px;opacity:0.85;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">{{s.sub}}</span>
@@ -21,30 +21,35 @@
     </sc-for>
   </div>
   <div style="display:flex;font-size:11px;font-weight:600;letter-spacing:0.05em;color:#4b5565;border-top:1px solid #e2e6ed;background:#f8f9fb">
-    <span style="flex:5 1 0;padding:3px 10px;border-right:1px solid #e2e6ed">DEVICE · 1 → 5 · Track0tic stock</span>
+    <span style="flex:5 1 0;padding:3px 10px;border-right:1px solid #e2e6ed">DEVICE · 1 → 5 · stock</span>
     <span style="flex:3 1 0;padding:3px 10px;border-right:1px solid #e2e6ed;color:#1a43b8">TENANT · 6 → 8</span>
-    <span style="flex:4 1 0;padding:3px 10px;color:#047857">QR · 9 → 12 · tenant name + Powered by Track0tic™ on every label</span>
+    <span style="flex:3 1 0;padding:3px 10px;border-right:1px solid #e2e6ed;color:#047857">SHIP · 9 → 11 · Device QR with tenant name</span>
+    <span style="flex:3 1 0;padding:3px 10px;border-right:1px solid #e2e6ed;color:#5b21b6">PASSPORT · 12 → 14</span>
+    <span style="flex:1 1 0;padding:3px 10px;color:#a61b1b">R · return</span>
   </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"active":"1","$preview":{"width":1100,"height":96}}'>
 class Component extends DCLogic { renderVals() {
   const p = this.props || {}; const a = String(p.active || '1');
-  const G = { d:{ c:'#4b5565', bg:'#eef1f6', fg:'#2b3440' }, s:{ c:'#1d4ed8', bg:'#e8eefc', fg:'#1a43b8' }, q:{ c:'#b45309', bg:'#fef3e2', fg:'#92400e' }, t:{ c:'#1d4ed8', bg:'#e8eefc', fg:'#1a43b8' }, g:{ c:'#047857', bg:'#e6f6ef', fg:'#047857' } };
+  const G = { d:{ c:'#4b5565', bg:'#eef1f6', fg:'#2b3440' }, s:{ c:'#1d4ed8', bg:'#e8eefc', fg:'#1a43b8' }, q:{ c:'#b45309', bg:'#fef3e2', fg:'#92400e' }, t:{ c:'#1d4ed8', bg:'#e8eefc', fg:'#1a43b8' }, g:{ c:'#047857', bg:'#e6f6ef', fg:'#047857' }, p:{ c:'#6d28d9', bg:'#efe9fc', fg:'#5b21b6' }, r:{ c:'#b91c1c', bg:'#fdecec', fg:'#a61b1b' } };
   const S = [
     { n:'1',  g:'d', label:'Receive',      sub:'module · IMEI',          href:'Receive.dc.html' },
     { n:'2',  g:'s', label:'Fit SIM',      sub:'TRK ID given',           href:'SIM.dc.html' },
     { n:'3',  g:'q', label:'Telemetry',    sub:'confirm on server',      href:'QC.dc.html' },
     { n:'4',  g:'q', label:'Confirmed',    sub:'device card',            href:'DeviceDetail.dc.html' },
-    { n:'5',  g:'g', label:'Ready',        sub:'inventory · to ship',    href:'Inventory.dc.html' },
+    { n:'5',  g:'g', label:'Ready',        sub:'inventory',              href:'Inventory.dc.html' },
     { n:'6',  g:'t', label:'Tenant',       sub:'onboarding',             href:'TenantCreate.dc.html' },
-    { n:'7',  g:'t', label:'Allocate',     sub:'devices → tenant',       href:'Allocation.dc.html' },
-    { n:'8',  g:'t', label:'Allocated',    sub:'record · AL-',           href:'Allocate.dc.html' },
+    { n:'7',  g:'t', label:'Allocate',     sub:'to tenant',              href:'Allocation.dc.html' },
+    { n:'8',  g:'t', label:'Allocated',    sub:'AL- record',             href:'Allocate.dc.html' },
     { n:'9',  g:'g', label:'Device QR',    sub:'print · save',           href:'QRLabels.dc.html' },
-    { n:'10', g:'g', label:'Passport need', sub:'tenant asks',            href:'Passports.dc.html' },
-    { n:'11', g:'g', label:'Passport QR',  sub:'tenant name · Powered',  href:'Passports.dc.html?tab=make' },
-    { n:'12', g:'g', label:'Print / Save', sub:'saved → tenant portal',  href:'Passports.dc.html?tab=out' } ];
-  const steps = S.map(s => { const on = s.n === a; const c = G[s.g]; return { n: s.n, label: s.label, sub: on ? 'you are here' : s.sub, href: s.href, title: s.n + ' · ' + s.label + ' · ' + s.sub, disc: on ? c.c : '#c0c7d2', bg: on ? c.bg : '#ffffff', fg: on ? c.fg : '#4b5565', top: on ? c.c : 'transparent', flex: on ? '1.5' : '1' }; });
+    { n:'10', g:'g', label:'Dispatched',   sub:'courier · by hand',      href:'Dispatch.dc.html' },
+    { n:'11', g:'g', label:'Delivered',    sub:'tenant confirms',        href:'Bucket.dc.html?step=11' },
+    { n:'12', g:'p', label:'Passport need', sub:'tenant asks',           href:'Passports.dc.html' },
+    { n:'13', g:'p', label:'Passport QR',  sub:'name · Powered',         href:'Passports.dc.html?tab=make' },
+    { n:'14', g:'p', label:'Print / Save', sub:'→ tenant portal',        href:'Passports.dc.html?tab=out' },
+    { n:'R',  g:'r', label:'Reverse',      sub:'sale return → 9',        href:'Returns.dc.html' } ];
+  const steps = S.map(s => { const on = s.n === a; const c = G[s.g]; return { n: s.n, label: s.label, sub: on ? 'you are here' : s.sub, href: s.href, title: s.n + ' · ' + s.label + ' · ' + s.sub, disc: on ? c.c : '#c0c7d2', bg: on ? c.bg : '#ffffff', fg: on ? c.fg : '#4b5565', top: on ? c.c : 'transparent', flex: on ? '1.4' : '1' }; });
   return { steps };
 } }
 </script>

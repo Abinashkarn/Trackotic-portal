@@ -82,7 +82,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "floor",
-   "title": "Pack & dispatch (after 9 · Device QR)",
+   "title": "10 · Dispatched · courier or by hand",
    "w": 1280,
    "x": 0,
    "y": 4500
@@ -254,7 +254,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "tenants",
-   "title": "10–12 · Passport QR: request → make → print / save",
+   "title": "12–14 · Passport QR: request → make → print / save",
    "w": 1280,
    "x": 2720,
    "y": 1800
@@ -330,7 +330,7 @@
    "expand": "fill",
    "h": 900,
    "page": "floor",
-   "title": "Faulty & returned devices",
+   "title": "R · Reverse logistics · sale return → back to 9",
    "w": 1280,
    "x": 2720,
    "y": 4500
@@ -484,7 +484,7 @@
    "w": 1280,
    "h": 56,
    "page": "flow",
-   "title": "Shared · 12-step stepper",
+   "title": "Shared · 14-step stepper + R",
    "expand": "fill",
    "is_interactive": true
   },
@@ -605,7 +605,8 @@
   "s-dec1202",
   "s-stagestrip",
   "s-12steps",
-  "s-bucket"
+  "s-bucket",
+  "s-14steps"
  ],
  "notes": {
   "s-alerts": {
@@ -1200,6 +1201,14 @@
    "fill": "yellow",
    "page": "floor",
    "text": "BUCKETS (3 Dec): every count on the Admin home is a door. Click \"1 Receive device · 117\" → this screen with all 117 rows (ID, module_sn, IMEI, model, manufacturer, GRN, waiting, note), filter chips, search, CSV, and \"Work step 1\" to go to the work screen with the bucket loaded. One screen, 12 data sets — the editor prop \"step\" switches it."
+  },
+  "s-14steps": {
+   "x": 0,
+   "y": 4860,
+   "w": 1300,
+   "fill": "green",
+   "page": "flow",
+   "text": "DECISION 3 Dec 16:02 — 14 STEPS + R. After 9 · Device QR: 10 · Dispatched (courier with AWB, or delivered by hand by our own person — both recorded) → 11 · Delivered (tenant confirms / POD). Passport becomes 12 need · 13 QR · 14 Print/Save. R · Reverse logistics = sale return / replacement / fault: return received → telemetry re-checked → re-enters at 9 with a NEW Device QR (old label voided) — NOT at 7. Counts/API per bucket: open (no answer yet). Work screens stay 7 + Dispatch + Returns; 4, 8, 11 are results shown on cards/buckets."
   }
  },
  "order": [

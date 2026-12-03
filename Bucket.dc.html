@@ -45,11 +45,11 @@
   </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"enum","options":["1","2","3","4","5","6","7","8","9","10","11","12"],"default":"1"},"$preview":{"width":1280,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"enum","options":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","R"],"default":"1"},"$preview":{"width":1280,"height":900}}'>
 class Component extends DCLogic {
-  constructor(p){ super(p); let q = ''; try { q = (typeof window !== 'undefined' && window.__T0QUERY) || (typeof location !== 'undefined' ? location.search : ''); } catch (e) {} const m = /step=(\d+)/.exec(q || ''); this.state = { step: m ? m[1] : (this.props.step || '1'), chip: 0 }; }
+  constructor(p){ super(p); let q = ''; try { q = (typeof window !== 'undefined' && window.__T0QUERY) || (typeof location !== 'undefined' ? location.search : ''); } catch (e) {} const m = /step=(\d+|R)/.exec(q || ''); this.state = { step: m ? m[1] : (this.props.step || '1'), chip: 0 }; }
   renderVals() {
-    const G = { d:{ c:'#4b5565', bg:'#eef1f6', fg:'#4b5565' }, b:{ c:'#1d4ed8', bg:'#e8eefc', fg:'#1a43b8' }, a:{ c:'#b45309', bg:'#fef3e2', fg:'#92400e' }, g:{ c:'#047857', bg:'#e6f6ef', fg:'#047857' } };
+    const G = { d:{ c:'#4b5565', bg:'#eef1f6', fg:'#4b5565' }, b:{ c:'#1d4ed8', bg:'#e8eefc', fg:'#1a43b8' }, a:{ c:'#b45309', bg:'#fef3e2', fg:'#92400e' }, g:{ c:'#047857', bg:'#e6f6ef', fg:'#047857' }, p:{ c:'#6d28d9', bg:'#efe9fc', fg:'#5b21b6' }, r:{ c:'#b91c1c', bg:'#fdecec', fg:'#a61b1b' } };
     const M = 'IBM Plex Mono, monospace', S = 'inherit';
     const dev = (id, sn, imei, model, mfr, grn, age, note) => [[id, M, '#0f172a', 600], [sn, M], [imei, M, '#4b5565'], [model, S], [mfr, S, '#4b5565'], [grn, M, '#4b5565'], [age, S, '#92400e'], [note, S, '#4b5565']];
     const B = {
@@ -112,25 +112,44 @@ class Component extends DCLogic {
         chips:[['All',2],['TEST Lab',2]], rows:[
           dev('TRK-PRO-000020','MPN26EJ080514020P','Pro','TEST Lab Diagnostics','Admin · 1 Dec','AL-0003','2 d','saved · print any time'),
           dev('TRK-PRO-000021','MPN26EJ080514021P','Pro','TEST Lab Diagnostics','Admin · 1 Dec','AL-0003','2 d','saved · print any time') ],
-        more:'', foot1:'Printed today: 0 · reprints this month: 1 (damaged label, logged).', foot2:'After printing: scan-test one sticker, then pack & dispatch.' },
-      '10': { g:'g', title:'Passport QR requests from tenants', sub:'what tenants asked for in their portal (or by email, typed by Admin)', count:'3', work:'Passports.dc.html', workLabel:'Work step 10 · Requests', sb:'passports', cols:['Request','Tenant','Quantity · size','Who prints','Raised by','Via','Waiting','Note'],
+        more:'', foot1:'Printed today: 0 · reprints this month: 1 (damaged label, logged).', foot2:'After printing: scan-test one sticker, then 10 · Dispatch.' },
+      '10': { g:'g', title:'Dispatched · in transit', sub:'left Track0tic — by courier with an AWB, or delivered by hand by our own person — not yet confirmed by the tenant', count:'5', work:'Dispatch.dc.html', workLabel:'Work step 10 · Dispatch', sb:'dispatch', cols:['Dispatch note','Tenant','Devices','How','AWB / carried by','Sent by','In transit','Note'],
+        chips:[['All',5],['Courier',4],['By hand',1]], rows:[
+          [['DN-2026-0001', M, '#0f172a', 600], ['TEST Apollo Pharmacy', S], ['2 × Pro · CTN-0001-1', S], ['Courier · Blue Dart', S], ['BD 7731 0042 TEST', M, '#4b5565'], ['Admin · 3 Dec', S, '#4b5565'], ['1 h', S, '#92400e'], ['tenant SMS logged (DLT pending)', S, '#4b5565']],
+          [['DN-0412', M, '#0f172a', 600], ['Apollo Pharmacy', S], ['10 HUB · 6 Pro · 3 cartons', S], ['Courier · Delhivery', S], ['DL 2201 8891 0034', M, '#4b5565'], ['Sunil R · 26 Nov', S, '#4b5565'], ['7 d', S, '#a61b1b'], ['courier shows delivered 28 Nov · tenant not confirmed → chase', S, '#a61b1b']],
+          [['DN-0413', M, '#0f172a', 600], ['TEST Axis Bank', S], ['2 × Tracker', S], ['By hand · installer', S], ['Rahul D · van fitting', S, '#4b5565'], ['Admin · 2 Dec', S, '#4b5565'], ['1 d', S, '#92400e'], ['fitted on site · ask for hand-over name', S, '#4b5565']] ],
+        more:'+ 2 more', foot1:'By hand = our own person carries it; the hand-over name and time are recorded instead of an AWB.', foot2:'Next: 11 · Delivered — the tenant confirms in its portal (GRN) or we record POD.' },
+      '11': { g:'g', title:'Delivered · waiting for tenant confirmation', sub:'reached the tenant (courier POD or hand-over) · their GRN not done yet', count:'3', work:'TenantDevices.dc.html', workLabel:'Open tenant devices', sb:'delivered', cols:['Dispatch note','Tenant','Devices','Delivered how','POD / hand-over','Delivered','Waiting for GRN','Note'],
+        chips:[['All',3],['Tenant GRN pending',2],['Confirmed today',1]], rows:[
+          [['DN-0412', M, '#0f172a', 600], ['Apollo Pharmacy', S], ['10 HUB · 6 Pro', S], ['Courier', S], ['POD 28 Nov 11:20 · signed "R. Mehta"', S, '#4b5565'], ['28 Nov', S], ['5 d', S, '#a61b1b'], ['remind tenant admin to GRN in their portal', S, '#a61b1b']],
+          [['DN-0413', M, '#0f172a', 600], ['TEST Axis Bank', S], ['2 × Tracker', S], ['By hand', S], ['hand-over: Sanjay Test · 2 Dec 16:10', S, '#4b5565'], ['2 Dec', S], ['1 d', S, '#92400e'], ['—', S, '#4b5565']],
+          [['DN-0411', M, '#0f172a', 600], ['Apollo Pharmacy', S], ['9 × Lite', S], ['Courier', S], ['POD 25 Nov', S, '#4b5565'], ['25 Nov', S], ['confirmed', S, '#047857'], ['tenant GRN done today → with tenant', S, '#047857']] ],
+        more:'', foot1:'Delivered + tenant GRN = the device is "with tenant" and counts on its device-health card.', foot2:'Unconfirmed after 3 days turns red and raises an alert to Support.' },
+      'R': { g:'r', title:'Reverse logistics · sale returns', sub:'devices coming back from a tenant — return received, telemetry re-checked, then back to 9 with a new Device QR (or scrap)', count:'4', work:'Returns.dc.html', workLabel:'Work R · Reverse logistics', sb:'returns', cols:['Track0tic ID','module_sn','From tenant','Why','Return received','Re-check','Decision','Next'],
+        chips:[['All',4],['Re-check pending',2],['OK → 9',1],['Scrap',1]], rows:[
+          dev('TRK-PRO-900001','MPN25EJ080510001P','Adroit Agencies','bag sensor dead','22 Nov · courier','failed · no telemetry','repair → 3','old label voided'),
+          dev('TRK-PRO-900241','MPN25EJ080510241P','Adroit Agencies','battery dead · sale return','1 Dec · by hand','pending','—','bench today'),
+          dev('TRK-HUB-900062','SX25-HUB-00062','Apollo Pharmacy','replacement · wrong model','2 Dec · courier','OK · seen on AWS','→ 9 · new Device QR for Apollo','AL kept · label reprinted with tenant name'),
+          dev('TRK-LIT-900510','TLT-LITE-76510','Apollo Pharmacy','physically damaged','30 Nov · courier','n/a','scrap · SIM freed · wiped','warranty claim to manufacturer') ],
+        more:'', foot1:'A returned device never goes back to 7: the tenant decision is taken here, then it re-enters at 9 (new label, old one voided).', foot2:'Telemetry fails → repair → 3 · Confirm telemetry again.' },
+      '12': { g:'p', title:'Passport QR requests from tenants', sub:'what tenants asked for in their portal (or by email, typed by Admin)', count:'3', work:'Passports.dc.html', workLabel:'Work step 12 · Requests', sb:'passports', cols:['Request','Tenant','Quantity · size','Who prints','Raised by','Via','Waiting','Note'],
         chips:[['All',3],['Can make now',2],['Blocked',1]], rows:[
           [['PR-0031', M, '#0f172a', 600], ['TEST Apollo Pharmacy', S], ['500 × 40 × 25', S], ['tenant prints', S], ['Apollo Test Admin', S], ['tenant portal', S, '#4b5565'], ['3 h', S, '#92400e'], ['—', S, '#4b5565']],
           [['PR-0030', M, '#0f172a', 600], ['TEST Lab Diagnostics', S], ['2,000 × tube 25 × 15', S], ['Track0tic · courier', S], ['Lab Test Admin', S], ['tenant portal', S, '#4b5565'], ['1 d', S, '#92400e'], ['—', S, '#4b5565']],
           [['PR-0029', M, '#0f172a', 600], ['TEST Adroit Agencies', S], ['1,000 × 40 × 25', S], ['tenant prints', S], ['SCM (email)', S], ['typed by Admin', S, '#4b5565'], ['2 d', S, '#92400e'], ['blocked · tenant has no admin (6)', S, '#a61b1b']] ],
-        more:'', foot1:'Make → 11 with the request loaded.', foot2:'Axis Bank (cash-van) never has passports.' },
-      '11': { g:'g', title:'Passport QR books to make', sub:'requests accepted, book not generated yet', count:'1', work:'Passports.dc.html?tab=make', workLabel:'Work step 11 · Make passport QRs', sb:'passports', cols:['Book (to be)','Tenant','Quantity · size','Profile','Label will carry','From request','Waiting','Note'],
+        more:'', foot1:'Make → 13 with the request loaded.', foot2:'Axis Bank (cash-van) never has passports.' },
+      '13': { g:'p', title:'Passport QR books to make', sub:'requests accepted, book not generated yet', count:'1', work:'Passports.dc.html?tab=make', workLabel:'Work step 13 · Make passport QRs', sb:'passports', cols:['Book (to be)','Tenant','Quantity · size','Profile','Label will carry','From request','Waiting','Note'],
         chips:[['All',1]], rows:[
           [['TESTAPOLLO-PB-0001', M, '#0f172a', 600], ['TEST Apollo Pharmacy', S], ['500 × 40 × 25', S], ['2–8 °C vaccine', S], ['TEST Apollo Pharmacy · code · Powered by Track0tic™', S, '#4b5565'], ['PR-0031', M, '#4b5565'], ['3 h', S, '#92400e'], ['—', S, '#4b5565']] ],
-        more:'', foot1:'Above 10,000 → Approvals.', foot2:'Made → 12 · Print / Save.' },
-      '12': { g:'g', title:'Print / Save pending', sub:'books made, step 12 not chosen yet — print here or save to the tenant portal', count:'1', work:'Passports.dc.html?tab=out', workLabel:'Work step 12 · Print / Save', sb:'passports', cols:['Book','Tenant','Quantity · size','Made by','Choice','On tenant portal','Waiting','Note'],
+        more:'', foot1:'Above 10,000 → Approvals.', foot2:'Made → 14 · Print / Save.' },
+      '14': { g:'p', title:'Print / Save pending', sub:'books made, step 14 not chosen yet — print here or save to the tenant portal', count:'1', work:'Passports.dc.html?tab=out', workLabel:'Work step 14 · Print / Save', sb:'passports', cols:['Book','Tenant','Quantity · size','Made by','Choice','On tenant portal','Waiting','Note'],
         chips:[['All',1]], rows:[
           [['TESTAPOLLO-PB-0001', M, '#0f172a', 600], ['TEST Apollo Pharmacy', S], ['500 × 40 × 25', S], ['Admin · 3 Dec', S], ['— not chosen', S, '#92400e', 600], ['not yet', S, '#4b5565'], ['20 min', S, '#92400e'], ['tenant said it prints itself → Save', S, '#4b5565']] ],
         more:'Books done this month: 3 printed here · 2 saved to tenant portals', foot1:'Save = visible on the tenant portal within a minute.', foot2:'Print = PDF / ZPL here, AWB on Pack & dispatch.' }
     };
     const s = this.state; const b = B[s.step] || B['1']; const g = G[b.g];
-    const OPEN = { '6':'Tenant page', '7':'Load request', '10':'Make', '11':'Make', '12':'Choose' };
-    const HREF = { '6':'TenantDetail.dc.html', '7':'Allocation.dc.html', '10':'Passports.dc.html?tab=make', '11':'Passports.dc.html?tab=make', '12':'Passports.dc.html?tab=out' };
+    const OPEN = { '6':'Tenant page', '7':'Load request', '10':'Dispatch note', '11':'Tenant devices', '12':'Make', '13':'Make', '14':'Choose', 'R':'Decide' };
+    const HREF = { '6':'TenantDetail.dc.html', '7':'Allocation.dc.html', '10':'Dispatch.dc.html', '11':'TenantDevices.dc.html', '12':'Passports.dc.html?tab=make', '13':'Passports.dc.html?tab=make', '14':'Passports.dc.html?tab=out', 'R':'Returns.dc.html' };
     const rows = b.rows.map((r, i) => ({ cells: r.map(c => ({ v: c[0], font: c[1] || 'inherit', color: c[2] || '#0f172a', w: c[3] || 400 })), href: HREF[s.step] || 'DeviceDetail.dc.html', open: OPEN[s.step] || 'Device card', bg: i % 2 ? '#fbfcfe' : '#ffffff' }));
     const chips = b.chips.map((c, i) => ({ label: c[0], n: c[1], bg: s.chip === i ? g.c : '#ffffff', fg: s.chip === i ? '#ffffff' : '#0f172a', border: s.chip === i ? g.c : '#e2e6ed', pick: () => this.setState({ chip: i }) }));
     return { n: s.step, sbKey: b.sb, c: g.c, bg: g.bg, fg: g.fg, title: b.title, sub: b.sub, count: b.count, work: b.work, workLabel: b.workLabel, cols: b.cols, rows, chips, more: b.more || 'That is all of them.', foot1: b.foot1, foot2: b.foot2 };

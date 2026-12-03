@@ -83,10 +83,10 @@ class Component extends DCLogic {
   renderVals() {
     const S = { g:{ bg:'#e6f6ef', fg:'#047857' }, a:{ bg:'#fef3e2', fg:'#92400e' }, b:{ bg:'#e8eefc', fg:'#1a43b8' }, n:{ bg:'#eef1f6', fg:'#4b5565' } };
     const T = {
-      apollo:  { name:'TEST Apollo Pharmacy', short:'TEST Apollo', has:'Pharmacy chain portal · admin: Apollo Test Admin · AL-0001 done (2 Pro)', noAdmin:false, types:[['HUB',29],['Pro',236],['Lite',112]], rows:[{k:'Pro',v:'2 · AL-0001',s:'8 · needs QR',c:'a'},{k:'HUB',v:'0',s:'—',c:'n'},{k:'Passports',v:'0 issued',s:'10 · none yet',c:'n'}] },
+      apollo:  { name:'TEST Apollo Pharmacy', short:'TEST Apollo', has:'Pharmacy chain portal · admin: Apollo Test Admin · AL-0001 done (2 Pro)', noAdmin:false, types:[['HUB',29],['Pro',236],['Lite',112]], rows:[{k:'Pro',v:'2 · AL-0001',s:'8 · needs QR',c:'a'},{k:'HUB',v:'0',s:'—',c:'n'},{k:'Passports',v:'0 issued',s:'12 · none yet',c:'n'}] },
       axis:    { name:'TEST Axis Bank', short:'TEST Axis', has:'Cash-van portal · admin: Axis Test Admin · Tracker only', noAdmin:false, types:[['Tracker',40]], rows:[{k:'Tracker',v:'0',s:'—',c:'n'},{k:'Passports',v:'—',s:'n/a',c:'n'}] },
       adroit:  { name:'TEST Adroit Agencies', short:'TEST Adroit', has:'Distributor portal · no admin yet', noAdmin:true, types:[['HUB',29],['Pro',236]], rows:[{k:'HUB',v:'0',s:'—',c:'n'},{k:'Pro',v:'0',s:'—',c:'n'}] },
-      testlab: { name:'TEST Lab Diagnostics', short:'TEST Lab', has:'Lab device-only · admin: Lab Test Admin', noAdmin:false, types:[['Pro',236],['Lite',112]], rows:[{k:'Pro',v:'2 · AL-0003',s:'9 · QR saved',c:'g'},{k:'Passports',v:'2,000 tube',s:'12 · on portal',c:'b'}] }
+      testlab: { name:'TEST Lab Diagnostics', short:'TEST Lab', has:'Lab device-only · admin: Lab Test Admin', noAdmin:false, types:[['Pro',236],['Lite',112]], rows:[{k:'Pro',v:'2 · AL-0003',s:'9 · QR saved',c:'g'},{k:'Passports',v:'2,000 tube',s:'14 · on portal',c:'b'}] }
     };
     const s = this.state; const t0 = T[s.tenant]; const names = t0.types.map(x => x[0]); const type = names.includes(s.type) ? s.type : names[0];
     const t = { ...t0, rows: t0.rows.map(r => ({ ...r, bg: S[r.c].bg, fg: S[r.c].fg })) };
