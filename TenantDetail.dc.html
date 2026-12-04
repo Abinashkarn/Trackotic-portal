@@ -37,7 +37,7 @@
         <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Email<input type="email" value="priya.nair@apollopharmacy.in" style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;background:#ffffff;color:#0f172a"></label>
         <button onClick="{{addAdmin}}" style="min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#1d4ed8;color:#ffffff;font-size:14px;font-weight:600;cursor:pointer">Add tenant admin</button>
       </div>
-      <div style="font-size:13px;color:#92400e">Role fixed to Tenant admin for the first user. No password is set — a welcome SMS with the login link goes to this number. Audit-logged with your name.</div>
+      <div style="font-size:13px;color:#92400e">Role fixed to Tenant admin for the first user. No password is set — a welcome SMS with the tenant login address (apiuat.trackotic.com/apollo) goes to this number. Audit-logged with your name.</div>
     </section>
     </sc-if>
     <sc-if value="{{hasAdmin}}" hint-placeholder-val="{{ false }}">
@@ -64,6 +64,7 @@
         <h2 style="margin:0 0 4px;font-size:16px;font-weight:600">Setup <span style="font-weight:400;color:#4b5565">· every change needs a reason → audit</span></h2>
         <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Vertical · type</span><span>Pharma · pharmacy chain</span></div>
         <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Portal type</span><span><strong>Pharmacy chain portal</strong> · DC → store → customer · <a href="#">change (staff only)</a></span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:10px;background:#e8eefc;border:1px solid #c7d4fb"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><span style="color:#1a43b8;font-weight:600">Tenant login address</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#0f172a">apiuat.trackotic.com/<strong>apollo</strong></span></div><div style="font-size:12px;line-height:17px;color:#4b5565">Tenant-wise login (rule 11, 4 Dec): this page carries the tenant's name and logo + Powered by Track0tic™, looks the mobile number up <strong>inside this tenant only</strong>, and opens the <strong>Pharmacy chain portal</strong>. Error texts say "Contact your Apollo Pharmacy admin". The address goes out in the welcome SMS to every user. Staff never log in here — they use apiuat.trackotic.com.</div><div style="display:flex;gap:8px"><a href="#" style="font-size:13px;font-weight:600">Copy address</a><a href="#" style="font-size:13px;font-weight:600">Open login page ↗</a><a href="#" style="font-size:13px;font-weight:600">Change slug (staff only · audited)</a></div></div>
         <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Hosted on</span><span>Shared platform · ap-south-1</span></div>
         <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Devices in use</span><span>HUB · Pro · Lite · tenant GRNs by category</span></div>
         <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#4b5565">Site identity</span><span>Site ID required · HUB named 11207A, 11207B…</span></div>

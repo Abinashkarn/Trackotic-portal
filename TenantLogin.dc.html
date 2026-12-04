@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tenant login — tenant-wise, one address per tenant (rule 11)</title>
+<script src="./support.js?v=7"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>body{margin:0}a{color:#1a43b8}a:hover{color:#0f2f8a}button,input{font-family:inherit}</style>
+</helmet>
+<div style="min-height:900px;box-sizing:border-box;background:#f3f5f9;color:#0f172a;font-family:'Noto Sans',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:20px;padding:24px">
+  <div style="width:100%;max-width:1100px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:#4b5565"><span style="font-weight:600;color:#0f172a">One login page per tenant — pick one to see it:</span>
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button onClick="{{t.pick}}" style="min-height:34px;padding:0 12px;border-radius:9999px;border:1px solid {{t.border}};background:{{t.bg}};color:{{t.fg}};font-size:13px;font-weight:600;cursor:pointer">{{t.label}}</button></sc-for>
+    <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;color:#0f172a">{{addr}}</span></div>
+  <div style="width:100%;max-width:960px;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:24px;align-items:stretch">
+    <section style="background:{{dark}};color:#ffffff;border-radius:16px;padding:40px;display:flex;flex-direction:column;gap:18px;min-height:520px">
+      <div style="display:flex;align-items:center;gap:12px"><span style="width:52px;height:52px;border-radius:12px;background:#ffffff;color:{{dark}};display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:22px">{{initial}}</span><div><div style="font-size:24px;font-weight:600;line-height:28px">{{name}}</div><div style="font-size:13px;opacity:0.8">{{portal}}</div></div></div>
+      <p style="margin:0;font-size:15px;line-height:23px;opacity:0.9">{{blurb}}</p>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:6px;font-size:13px;opacity:0.85"><span>Login address: <span style="font-family:'IBM Plex Mono',monospace">{{addr}}</span></span><span>Powered by <strong>Track<span style="color:#ff5a66">0</span>tic<sup style="font-size:0.6em">TM</sup></strong></span></div>
+    </section>
+    <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;padding:40px;display:flex;flex-direction:column;gap:16px">
+      <h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600">Sign in to {{name}}</h1>
+      <div style="font-size:13px;color:#4b5565">Mobile OTP — the number your admin registered for {{name}}. The lookup is inside {{name}} only; a number from another company is simply "not registered" here.</div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Mobile number<input type="text" value="{{mobile}}" style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:16px;color:#0f172a"></label>
+      <button onClick="{{send}}" style="min-height:48px;border:0;border-radius:12px;background:{{dark}};color:#ffffff;font-size:16px;font-weight:600;cursor:pointer">Send code</button>
+      <sc-if value="{{sent}}" hint-placeholder-val="{{ true }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Code from the SMS<input type="text" value="482917" style="height:48px;border:1px solid #7a8696;border-radius:8px;padding:0 12px;font-size:18px;letter-spacing:0.3em;font-family:'IBM Plex Mono',monospace;color:#0f172a"></label><button style="min-height:48px;border:0;border-radius:12px;background:#047857;color:#ffffff;font-size:16px;font-weight:600;cursor:pointer">Log in → {{portal}}</button></sc-if>
+      <sc-if value="{{bad}}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;border-radius:8px;background:#fdecec;border:1px solid #f3b4b4;color:#a61b1b;font-size:14px"><strong>Not registered for {{name}}.</strong> Contact your {{name}} admin. (The message names this tenant — never another company.)</div></sc-if>
+      <div style="font-size:12px;color:#4b5565;margin-top:auto">Track0tic staff do not sign in here — they use <a href="Login.dc.html">apiuat.trackotic.com</a>. The tenant's address is shown on its tenant page in the admin portal and goes out in every welcome SMS.</div>
+    </section>
+  </div>
+  <div style="width:100%;max-width:960px;font-size:13px;line-height:19px;color:#4b5565;background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;padding:12px 16px"><strong style="color:#0f172a">Rule 11 · tenant-wise login (4 Dec).</strong> Address = apiuat.trackotic.com/‹slug› (later ‹slug›.trackotic.com), slug set at 4 · Tenant onboarding, changeable by staff with a reason. The page carries the tenant's name, logo and portal type; OTP lookup inside that tenant only; it opens that tenant's portal (pharmacy chain · distributor · lab · cash-van · lockbox). Replaces the one shared page that only knew the pharmacy portal and said "Apollo" to everyone.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { t: 'axis', sent: false, bad: false }; }
+  renderVals() {
+    const T = { apollo:{ name:'TEST Apollo Pharmacy', slug:'apollo', portal:'Pharmacy chain portal', dark:'#0f172a', mobile:'9810000012', blurb:'DC and store devices, work orders, GRN of what Track0tic sends, passports and labels.' },
+                axis:{ name:'TEST Axis Bank', slug:'axis', portal:'Cash-van portal (CIT)', dark:'#7a1f3d', mobile:'9810000032', blurb:'Vans, crew, duties with gate pass and odometer, live tracking of every cash van.' },
+                lab:{ name:'TEST Lab Diagnostics', slug:'testlab', portal:'Lab portal · device only', dark:'#1e3a8a', mobile:'9810000041', blurb:'Scan page and alerts for sample passports; pickups and bench when the full portal is on.' },
+                muthoot:{ name:'Muthoot Finance', slug:'muthoot', portal:'Lockbox portal', dark:'#5b3a00', mobile:'9810000051', blurb:'Gold pickups, approvals, boxes and vault — on a dedicated environment.' } };
+    const s = this.state; const t = T[s.t];
+    const tabs = Object.keys(T).map(k => ({ label: T[k].name, bg: k === s.t ? '#1d4ed8' : '#ffffff', fg: k === s.t ? '#ffffff' : '#0f172a', border: k === s.t ? '#1d4ed8' : '#e2e6ed', pick: () => this.setState({ t: k, sent: false, bad: false }) }));
+    return { tabs, name: t.name, portal: t.portal, dark: t.dark, mobile: t.mobile, blurb: t.blurb, initial: t.name.replace('TEST ','')[0], addr: 'apiuat.trackotic.com/' + t.slug, sent: s.sent, bad: s.bad,
+      send: () => this.setState({ sent: true, bad: false }) };
+  }
+}
+</script>
+</body>
+</html>

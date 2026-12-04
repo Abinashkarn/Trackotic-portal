@@ -507,6 +507,16 @@
    "w": 1280,
    "x": 4080,
    "y": 0
+  },
+  "TenantLogin.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "tenants",
+   "title": "Tenant login · one address per tenant (rule 11)",
+   "w": 1280,
+   "x": -1360,
+   "y": 0
   }
  },
  "createdOnFiles": {
@@ -607,7 +617,8 @@
   "s-12steps",
   "s-bucket",
   "s-14steps",
-  "s-final"
+  "s-final",
+  "s-rule11"
  ],
  "notes": {
   "s-alerts": {
@@ -1218,6 +1229,14 @@
    "fill": "green",
    "page": "flow",
    "text": "FINAL 3 Dec 16:32 — 9 STEPS + R. 1 Receive (module_sn + IMEI: type / Excel / scan) · 2 SIM fitted → heartbeat started → Device OK (one step; no ID yet) · 3 Inventory ready · 4 Tenant onboarding · 5 Allocation (module_sn) · 6 Allocated (AL-) · 7 Device QR — the Track0tic ID is CREATED here, label = tenant name + ID + QR + Powered by Track0tic™, print or save · 8 Passport QR (needed → make → print / save, one step) · 9 Dispatched → Delivered (courier or by hand; tenant confirmation closes the step) · R Reverse logistics → heartbeat re-check → back to 7 with a new Device QR. Until 7 the device is known only by module_sn (+ IMEI, ICCID). Every Home tile opens its bucket."
+  },
+  "s-rule11": {
+   "x": -1360,
+   "y": -190,
+   "w": 620,
+   "fill": "yellow",
+   "page": "tenants",
+   "text": "RULE 11 · TENANT-WISE LOGIN (Abinash, 4 Dec 14:29): each tenant has its own login address (apiuat.trackotic.com/‹slug›, later ‹slug›.trackotic.com) with its name, logo, portal type and Powered by Track0tic™; OTP lookup inside that tenant only; opens that tenant's portal. Error texts name THAT tenant. Staff use the plain Track0tic login. Address set at 4 · Tenant onboarding, shown on the tenant page, sent in the welcome SMS. Why: in UAT the Axis Test Admin got \"Not registered. Contact your Apollo admin.\" from the one shared page."
   }
  },
  "order": [
@@ -1245,6 +1264,7 @@
   "Dispatch.dc.html",
   "Returns.dc.html",
   "Tenants.dc.html",
+  "TenantLogin.dc.html",
   "TenantCreate.dc.html",
   "TenantDetail.dc.html",
   "TenantUsers.dc.html",

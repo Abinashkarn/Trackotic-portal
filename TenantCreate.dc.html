@@ -89,7 +89,8 @@
       <sc-if value="{{pt.note}}" hint-placeholder-val="{{ true }}"><div style="padding:10px 12px;border-radius:8px;background:{{pt.noteBg}};border:1px solid {{pt.noteBorder}};font-size:13px;line-height:18px;color:{{pt.noteFg}}">{{pt.note}}</div></sc-if>
     </section>
 
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 18px;background:#ffffff;border:1px solid #e2e6ed;border-radius:12px">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:#e8eefc;border:1px solid #c7d4fb;font-size:13px"><span><strong style="color:#1a43b8">Tenant login address</strong> · made from the display name, change if needed · tenant-wise login (rule 11)</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px">apiuat.trackotic.com/<input type="text" value="apollo" style="width:120px;height:32px;border:1px solid #7a8696;border-radius:6px;padding:0 8px;font-family:inherit;font-size:14px;color:#0f172a"></span></div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 18px;background:#ffffff;border:1px solid #e2e6ed;border-radius:12px">
       <a href="TenantDetail.dc.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#1d4ed8;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none">{{pt.cta}}</a>
       <a href="Tenants.dc.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #7a8696;border-radius:12px;background:#ffffff;color:#0f172a;font-size:14px;font-weight:500;text-decoration:none">Cancel</a>
       <span style="font-size:13px;color:#4b5565">Saves company + portal type → opens the tenant page, which asks for the <strong>first admin</strong> before anything else. Sales makers: this goes to Approvals first. Audit-logged.</span>
