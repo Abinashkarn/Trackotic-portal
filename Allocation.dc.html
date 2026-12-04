@@ -50,7 +50,7 @@
 
       <div style="display:flex;flex-direction:column;gap:14px">
         <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;overflow:hidden">
-          <div style="padding:12px 16px;border-bottom:1px solid #e2e6ed;font-size:16px;font-weight:600">{{t.short}} · what they have</div>
+          <div style="padding:12px 16px;border-bottom:1px solid #e2e6ed;font-size:16px;font-weight:600">{{t.short}} · what they have <span style="font-size:12px;font-weight:400;color:#4b5565">· devices = Device QRs (1 each, printed one at a time; IMEI + SIM saved against the ID) · Passport QRs counted separately</span></div>
           <table style="width:100%;font-size:14px">
             <tbody>
               <sc-for list="{{t.rows}}" as="r" hint-placeholder-count="3"><tr style="border-top:1px solid #e2e6ed"><td style="padding:9px 16px;font-weight:500">{{r.k}}</td><td style="padding:9px 8px">{{r.v}}</td><td style="padding:9px 16px;text-align:right"><span style="padding:2px 8px;border-radius:9999px;background:{{r.bg}};color:{{r.fg}};font-size:12px;font-weight:600">{{r.s}}</span></td></tr></sc-for>
@@ -83,10 +83,10 @@ class Component extends DCLogic {
   renderVals() {
     const S = { g:{ bg:'#e6f6ef', fg:'#047857' }, a:{ bg:'#fef3e2', fg:'#92400e' }, b:{ bg:'#e8eefc', fg:'#1a43b8' }, n:{ bg:'#eef1f6', fg:'#4b5565' } };
     const T = {
-      apollo:  { name:'TEST Apollo Pharmacy', short:'TEST Apollo', has:'Pharmacy chain portal · admin: Apollo Test Admin · AL-0001 done (2 Pro)', noAdmin:false, types:[['HUB',29],['Pro',236],['Lite',112]], rows:[{k:'Pro',v:'2 · AL-0001',s:'6 · needs QR',c:'a'},{k:'HUB',v:'0',s:'—',c:'n'},{k:'Passports',v:'0 issued',s:'8 · none yet',c:'n'}] },
-      axis:    { name:'TEST Axis Bank', short:'TEST Axis', has:'Cash-van portal · admin: Axis Test Admin · Tracker only', noAdmin:false, types:[['Tracker',40]], rows:[{k:'Tracker',v:'0',s:'—',c:'n'},{k:'Passports',v:'—',s:'n/a',c:'n'}] },
-      adroit:  { name:'TEST Adroit Agencies', short:'TEST Adroit', has:'Distributor portal · no admin yet', noAdmin:true, types:[['HUB',29],['Pro',236]], rows:[{k:'HUB',v:'0',s:'—',c:'n'},{k:'Pro',v:'0',s:'—',c:'n'}] },
-      testlab: { name:'TEST Lab Diagnostics', short:'TEST Lab', has:'Lab device-only · admin: Lab Test Admin', noAdmin:false, types:[['Pro',236],['Lite',112]], rows:[{k:'Pro',v:'2 · AL-0003',s:'7 · QR saved',c:'g'},{k:'Passports',v:'2,000 tube',s:'8 · on portal',c:'b'}] }
+      apollo:  { name:'TEST Apollo Pharmacy', short:'TEST Apollo', has:'Pharmacy chain portal · admin: Apollo Test Admin · AL-0001 done (2 Pro)', noAdmin:false, types:[['HUB',29],['Pro',236],['Lite',112]], rows:[{k:'Devices = Device QRs',v:'2 Pro · AL-0001 (ID on label; IMEI + SIM in table)',s:'6 · 2 QRs to make',c:'a'},{k:'HUB',v:'0',s:'—',c:'n'},{k:'Passport QRs',v:'0 issued · 1 request (20)',s:'8 · make',c:'a'}] },
+      axis:    { name:'TEST Axis Bank', short:'TEST Axis', has:'Cash-van portal · admin: Axis Test Admin · Tracker only', noAdmin:false, types:[['Tracker',40]], rows:[{k:'Devices = Device QRs',v:'0 Tracker',s:'—',c:'n'},{k:'Passport QRs',v:'— cash-van has none',s:'n/a',c:'n'}] },
+      adroit:  { name:'TEST Adroit Agencies', short:'TEST Adroit', has:'Distributor portal · no admin yet', noAdmin:true, types:[['HUB',29],['Pro',236]], rows:[{k:'Devices = Device QRs',v:'0',s:'—',c:'n'},{k:'Passport QRs',v:'0 · 1 request blocked (no admin)',s:'4 first',c:'a'}] },
+      testlab: { name:'TEST Lab Diagnostics', short:'TEST Lab', has:'Lab device-only · admin: Lab Test Admin', noAdmin:false, types:[['Pro',236],['Lite',112]], rows:[{k:'Devices = Device QRs',v:'2 Pro · AL-0003 · 2 QRs saved',s:'7 · print',c:'g'},{k:'Passport QRs',v:'2,000 tube · 1,580 used · 420 left',s:'8 · on portal',c:'b'}] }
     };
     const s = this.state; const t0 = T[s.tenant]; const names = t0.types.map(x => x[0]); const type = names.includes(s.type) ? s.type : names[0];
     const t = { ...t0, rows: t0.rows.map(r => ({ ...r, bg: S[r.c].bg, fg: S[r.c].fg })) };
