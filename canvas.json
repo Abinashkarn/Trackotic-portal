@@ -1,5 +1,5 @@
 {
- "v": 3,
+ "v": 7,
  "attachments": {},
  "boards": {
   "Alerts.dc.html": {
@@ -618,7 +618,8 @@
   "s-bucket",
   "s-14steps",
   "s-final",
-  "s-rule11"
+  "s-rule11",
+  "s-rule12"
  ],
  "notes": {
   "s-alerts": {
@@ -1237,6 +1238,14 @@
    "fill": "yellow",
    "page": "tenants",
    "text": "RULE 11 · TENANT-WISE LOGIN (Abinash, 4 Dec 14:29): each tenant has its own login address (apiuat.trackotic.com/‹slug›, later ‹slug›.trackotic.com) with its name, logo, portal type and Powered by Track0tic™; OTP lookup inside that tenant only; opens that tenant's portal. Error texts name THAT tenant. Staff use the plain Track0tic login. Address set at 4 · Tenant onboarding, shown on the tenant page, sent in the welcome SMS. Why: in UAT the Axis Test Admin got \"Not registered. Contact your Apollo admin.\" from the one shared page."
+  },
+  "s-rule12": {
+   "x": 2060,
+   "y": 3580,
+   "w": 620,
+   "fill": "yellow",
+   "page": "floor",
+   "text": "RULE 12 · SHORT NAME ON LABELS (Abinash, 5 Dec 10:32–10:38): no long tenant name on any label. Short tenant name is set at 4 · Tenant onboarding (max 12), e.g. \"Apollo\". Device QR line 1 = short name + Site ID → \"Apollo 11207\"; the Site ID can come three ways: with the tenant's request, with the allocation (5), or picked at 7 · Device QR from the tenant's site master (\"HO\" = head office). Passport QR line 1 = short name only → \"Apollo\" (no Site ID — passports move between sites). All text stays inside the label — nothing cut, no spill-over. Why: UAT 5 Dec — the 40×25 passport PDF printed \"TEST Apollo D… / Powered by Track\" (defect #21). LOGO (10:38): the Track0tic mark sits in the centre of every Device QR and Passport QR — error correction H (30 %), white box ≤ 20 % of the QR area, quiet zone kept; not on the 25 × 15 passport size (QR too small to carry it). STANDARD LAYOUT (10:47): every label, every size — QR on the left · line 1 short name (+ Site ID on Device QR) · line 2 code / Track0tic ID · \"Powered by Track0tic™\" one line across the bottom. Nothing else (no model line, no 'scan for…' text). Samples: Standard Device QR 60×30, Passport 60×40 / 40×25 / 25×15 — all decode with the logo."
   }
  },
  "order": [

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — 8 · Passport QR: needed → make → print / save</title>
-<script src="./support.js?v=7"></script>
+<script src="./support.js?v=8"></script>
 </head>
 <body>
 <x-dc>
@@ -54,21 +54,19 @@
         </div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <button onClick="{{make}}" style="min-height:52px;padding:0 20px;border:0;border-radius:12px;background:#047857;color:#ffffff;font-size:16px;font-weight:600;cursor:pointer">Make 500 passport QRs for TEST Apollo → Print / Save</button>
-          <span style="font-size:13px;color:#4b5565">Above 10,000 → Approvals. Each QR: tenant name + 8-character alphanumeric code + Powered by Track0tic™.</span>
+          <span style="font-size:13px;color:#4b5565">Above 10,000 → Approvals. Standard layout on every size: QR left · short tenant name (e.g. Apollo — no Site ID) · 8-character code · Powered by Track0tic™ across the bottom. Nothing else; nothing cut.</span>
         </div>
         <sc-if value="{{made}}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;border-radius:8px;background:#e6f6ef;border:1px solid #9fd8bd;font-size:14px;color:#047857"><strong>Made — book TESTAPOLLO-PB-0001 · 500 passport QRs.</strong> Now choose Print / Save: print here, or save — a saved book appears on the tenant portal for them to print. <a href="#" onClick="{{tabOut}}" style="color:#047857;font-weight:600">Go to Print / Save ›</a></div></sc-if>
       </section>
       <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">
         <h2 style="margin:0;font-size:16px;font-weight:600">Passport label preview · 40 × 25 mm · what every passport must carry</h2>
-        <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px dashed #7a8696;border-radius:8px;background:#ffffff;max-width:320px">
-          <div style="width:64px;height:64px;background:repeating-conic-gradient(#0f172a 0 25%, #ffffff 0 50%) 0 0 / 10px 10px;flex:0 0 auto" role="img" aria-label="QR code placeholder"></div>
-          <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">TEST Apollo Pharmacy</span><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600">097FQYD7</span><span style="font-size:10px;color:#4b5565">scan for cold-chain report</span><span style="font-size:11px;color:#4b5565">Powered by <strong style="color:#0f172a">Track<span style="color:#ff5a66">0</span>tic<sup style="font-size:0.6em">TM</sup></strong></span></div>
-        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px dashed #7a8696;border-radius:8px;background:#ffffff;max-width:300px"><div style="display:flex;align-items:center;gap:12px"><div style="position:relative;width:64px;height:64px;background:repeating-conic-gradient(#0f172a 0 25%, #ffffff 0 50%) 0 0 / 12px 12px;flex:0 0 auto" role="img" aria-label="QR code with Track0tic logo in the centre"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36%;height:36%;background:#ffffff;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#0f172a;letter-spacing:-0.02em">T<span style="color:#ff5a66">0</span></span></div><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Apollo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600">097FQYD7</span></div></div><div style="text-align:center;font-size:12px;font-weight:700;color:#0f172a">Powered by Track<span style="color:#ff5a66">0</span>tic<sup style="font-size:0.6em">TM</sup></div></div>
         <ol style="margin:0;padding-left:18px;font-size:13px;line-height:20px;color:#4b5565">
           <li><strong style="color:#0f172a">Tenant name</strong> — display name from step 6</li>
           <li><strong style="color:#0f172a">Alphanumeric passport code</strong> — 8 characters, printed in clear</li>
           <li><strong style="color:#0f172a">QR</strong> — public report link; one passport binds to one device at a time</li>
-          <li><strong style="color:#0f172a">Powered by Track0tic™</strong> — fixed on every size; 25 × 15 keeps name + code + Powered by only</li>
+          <li><strong style="color:#0f172a">Track0tic logo in the centre of the QR</strong> — error correction H, white box ≤ 20 % of the QR; not on 25 × 15 (QR too small)</li>
+            <li><strong style="color:#0f172a">Powered by Track0tic™</strong> — fixed on every size; 25 × 15 keeps name + code + Powered by only</li>
         </ol>
       </section>
     </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — create tenant: vertical → customer type → portal type</title>
-<script src="./support.js?v=7"></script>
+<script src="./support.js?v=8"></script>
 </head>
 <body>
 <x-dc>
@@ -31,7 +31,8 @@
       <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:#4b5565">1 · COMPANY</div>
       <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:10px">
         <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Legal name<input type="text" value="{{v.legal}}" style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;color:#0f172a"></label>
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Display name (reports, labels)<input type="text" value="{{v.display}}" style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;color:#0f172a"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Display name (reports)<input type="text" value="{{v.display}}" style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;color:#0f172a"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Short name on labels (max 12)<input type="text" value="{{v.short}}" placeholder="e.g. Apollo · AP" maxlength="12" style="height:44px;border:2px solid #047857;border-radius:8px;padding:0 10px;font-size:14px;font-weight:600;color:#0f172a"><span style="font-size:12px;font-weight:400;color:#4b5565">Device QR → <strong>Apollo 11207</strong> (short name + Site ID) · Passport QR → <strong>Apollo</strong> (short name only). Short so it always fits the label.</span></label>
         <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">GSTIN (KYC only, optional)<input type="text" value="{{v.gst}}" style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;font-family:'IBM Plex Mono',monospace;color:#0f172a"></label>
         <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;grid-column:1 / 3">Registered address<input type="text" value="{{v.addr}}" style="height:44px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:14px;color:#0f172a"></label>
         <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Tenant logo<div style="display:flex;gap:8px;align-items:center;height:44px"><span style="width:44px;height:44px;border:1px dashed #7a8696;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#4b5565">logo</span><button style="min-height:36px;padding:4px 12px;border:1px solid #7a8696;border-radius:8px;background:#ffffff;font-size:13px;cursor:pointer;color:#0f172a">Upload PNG / SVG</button></div></label>
@@ -123,7 +124,7 @@ class Component extends DCLogic {
     };
     const PORTALS = { pharma: ['pharmacy','distributor','pharmaDevice'], diag: ['labDevice','labFull'], bfsi: ['cashvan','lockbox'], vacc: ['distributor','pharmaDevice'], food: ['pharmaDevice','distributor'] };
     const DEF = { pharma: { pharmacy:'pharmacy', distributor:'distributor', cfa:'distributor', manufacturer:'pharmaDevice', logistics:'pharmaDevice' }, diag: { lab:'labDevice', network:'labFull', hospital:'labDevice', ivf:'labFull' }, bfsi: { bank:'cashvan', nbfc:'lockbox', fintech:'cashvan' }, vacc: { vaccines:'distributor', biologicals:'distributor', blood:'pharmaDevice' }, food: { food:'pharmaDevice', fmcg:'distributor' } };
-    const EX = { apollo: { vertical:'pharma', cat:'pharmacy', portal:'pharmacy', legal:'Apollo Pharmacies Ltd', display:'Apollo Pharmacy', gst:'07AAACA1234F1Z5', addr:'Chennai HO · MVP: 25 stores, South Delhi' }, axis: { vertical:'bfsi', cat:'bank', portal:'cashvan', legal:'Axis Bank Ltd', display:'Axis Bank', gst:'27AAACU2414K1ZN', addr:'Axis House, Worli, Mumbai 400025' }, lab: { vertical:'diag', cat:'lab', portal:'labDevice', legal:'Demo Diagnostics Pvt Ltd', display:'Demo Lab', gst:'—', addr:'Lab + 6 collection centres, Delhi NCR' } };
+    const EX = { apollo: { vertical:'pharma', cat:'pharmacy', portal:'pharmacy', legal:'Apollo Pharmacies Ltd', display:'Apollo Pharmacy', short:'Apollo', gst:'07AAACA1234F1Z5', addr:'Chennai HO · MVP: 25 stores, South Delhi' }, axis: { vertical:'bfsi', cat:'bank', portal:'cashvan', legal:'Axis Bank Ltd', display:'Axis Bank', short:'Axis', gst:'27AAACU2414K1ZN', addr:'Axis House, Worli, Mumbai 400025' }, lab: { vertical:'diag', cat:'lab', portal:'labDevice', legal:'Demo Diagnostics Pvt Ltd', display:'Demo Lab', short:'Lab', gst:'—', addr:'Lab + 6 collection centres, Delhi NCR' } };
     const s = this.state; const e = EX[s.ex] || EX.apollo;
     const vert = VERT[s.vertical]; const catCode = vert.cats[s.cat] ? s.cat : Object.keys(vert.cats)[0];
     const portalCode = PORTALS[s.vertical].includes(s.portal) ? s.portal : DEF[s.vertical][catCode];
