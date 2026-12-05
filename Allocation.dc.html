@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — 5 · Allocate devices to a tenant</title>
-<script src="./support.js?v=8"></script>
+<script src="./support.js?v=9"></script>
 </head>
 <body>
 <x-dc>
@@ -43,7 +43,7 @@
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
             <button onClick="{{go}}" style="min-height:52px;padding:0 20px;border:0;border-radius:12px;background:#1d4ed8;color:#ffffff;font-size:16px;font-weight:600;cursor:pointer">Allocate {{qty}} × {{type}} → {{t.short}}</button>
             <sc-if value="{{needsApproval}}" hint-placeholder-val="{{ false }}"><span style="padding:6px 10px;border-radius:8px;background:#e8eefc;color:#1a43b8;font-size:13px;font-weight:600">above 50 → goes to Approvals first</span></sc-if>
-            <sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><span style="padding:6px 10px;border-radius:8px;background:#e6f6ef;color:#047857;font-size:13px;font-weight:600">Done — {{al}} · {{qty}} {{type}} are now {{t.short}}'s (step 6). Next: <a href="QRLabels.dc.html" style="color:#047857">print their Device QR (7) ›</a><span style="display:block;font-size:12px;font-weight:400;color:#4b5565">ALLOCATED · audit #88290 · <a href="#" onClick="{{undo}}">Undo (30 s)</a></span></span></sc-if>
+            <sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><span style="padding:6px 10px;border-radius:8px;background:#e6f6ef;color:#047857;font-size:13px;font-weight:600">Done — {{al}} · {{qty}} {{type}} are now {{t.short}}'s (step 5). Next: <a href="QRLabels.dc.html" style="color:#047857">print their Device QR (7) ›</a><span style="display:block;font-size:12px;font-weight:400;color:#4b5565">ALLOCATED · audit #88290 · <a href="#" onClick="{{undo}}">Undo (30 s)</a></span></span></sc-if>
           </div>
         </section>
       </div>
@@ -60,8 +60,8 @@
         <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px">
           <h2 style="margin:0;font-size:16px;font-weight:600">What allocation does — and does not</h2>
           <ul style="margin:0;padding-left:18px;font-size:13px;line-height:20px;color:#4b5565">
-            <li>Moves the device from <strong style="color:#0f172a">3 · ready</strong> to <strong style="color:#0f172a">6 · allocated</strong> and writes an AL- record.</li>
-            <li>Does <strong style="color:#0f172a">not</strong> print anything. The Device QR (tenant name on it) is step 7 — print now or save for later.</li>
+            <li>Moves the device from <strong style="color:#0f172a">3 · ready</strong> to <strong style="color:#0f172a">5 · allocated</strong> and writes an AL- record.</li>
+            <li>Does <strong style="color:#0f172a">not</strong> print anything. The Device QR (tenant name on it) is step 6 — print now or save for later.</li>
             <li>Refused with a reason on screen: no tenant admin · model not in tenant's list · device not ready.</li>
             <li>De-allocation needs a reason; the device goes back to 3 · ready or to R · reverse logistics.</li>
           </ul>
@@ -73,7 +73,19 @@
         </section>
       </div>
     </div>
-    <div style="padding:0 28px"><dc-import name="StageNav" prev="TenantCreate.dc.html" prev-label="4 · Tenant onboarding" next="Allocate.dc.html" next-label="6 · Allocated devices (record)" color="#1d4ed8" hint-size="100%,82px"></dc-import></div>
+    <div style="padding:0 28px"><section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:16px;overflow:hidden">
+      <div style="padding:14px 18px;border-bottom:1px solid #e2e6ed;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Allocated · waiting for their Device QR · 3 records</h2><span style="font-size:13px;color:#4b5565">the AL- record is a view, not a step — every allocation lands here until 6 · Device QR prints its label · <a href="Allocate.dc.html">open a record</a></span></div>
+      <table style="width:100%;font-size:14px">
+        <thead><tr style="text-align:left;color:#4b5565;font-size:12px"><th style="padding:8px 18px;font-weight:500">AL-</th><th style="padding:8px;font-weight:500">Tenant</th><th style="padding:8px;font-weight:500">Devices</th><th style="padding:8px;font-weight:500">Site ID</th><th style="padding:8px;font-weight:500">Allocated</th><th style="padding:8px;font-weight:500">Device QR</th><th style="padding:8px 18px;font-weight:500"></th></tr></thead>
+        <tbody>
+          <tr style="border-top:1px solid #e2e6ed"><td style="padding:9px 18px;font-weight:600">AL-0004</td><td style="padding:9px 8px">TEST Apollo Pharmacy</td><td style="padding:9px 8px">1 Pro</td><td style="padding:9px 8px">11207</td><td style="padding:9px 8px;color:#4b5565">today · Admin</td><td style="padding:9px 8px"><span style="padding:2px 8px;border-radius:9999px;background:#fef3e2;color:#92400e;font-size:12px;font-weight:600">not printed</span></td><td style="padding:9px 18px;text-align:right"><a href="QRLabels.dc.html" style="font-weight:600">6 · print ›</a> · <a href="Allocate.dc.html">record</a> · <a href="#" style="color:#a61b1b">de-allocate (reason)</a></td></tr>
+          <tr style="border-top:1px solid #e2e6ed"><td style="padding:9px 18px;font-weight:600">AL-0003</td><td style="padding:9px 8px">TEST Lab Diagnostics</td><td style="padding:9px 8px">2 Pro</td><td style="padding:9px 8px">HO</td><td style="padding:9px 8px;color:#4b5565">1 Dec · Admin</td><td style="padding:9px 8px"><span style="padding:2px 8px;border-radius:9999px;background:#e8eefc;color:#1a43b8;font-size:12px;font-weight:600">saved for later</span></td><td style="padding:9px 18px;text-align:right"><a href="QRLabels.dc.html" style="font-weight:600">6 · print ›</a> · <a href="Allocate.dc.html">record</a></td></tr>
+          <tr style="border-top:1px solid #e2e6ed"><td style="padding:9px 18px;font-weight:600">AL-0002</td><td style="padding:9px 8px">TEST Adroit Agencies</td><td style="padding:9px 8px">1 HUB · 2 Pro</td><td style="padding:9px 8px">OKH</td><td style="padding:9px 8px;color:#4b5565">30 Nov · Sales</td><td style="padding:9px 8px"><span style="padding:2px 8px;border-radius:9999px;background:#e6f6ef;color:#047857;font-size:12px;font-weight:600">printed · at 8</span></td><td style="padding:9px 18px;text-align:right"><a href="Allocate.dc.html">record</a></td></tr>
+        </tbody>
+      </table>
+      <div style="padding:10px 18px;font-size:12px;color:#4b5565;border-top:1px solid #e2e6ed">Home tile 5 opens this list as a bucket (chips: open requests · waiting Device QR · printed). De-allocation needs a reason and sends the device back to 3 · ready or to R.</div>
+    </section></div>
+    <div style="padding:0 28px"><dc-import name="StageNav" prev="TenantCreate.dc.html" prev-label="4 · Tenant onboarding" next="QRLabels.dc.html" next-label="6 · Device QR (the ID is created there)" color="#1d4ed8" hint-size="100%,82px"></dc-import></div>
   </main>
 </div>
 </x-dc>

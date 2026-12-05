@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Track0tic portal — 8 · Passport QR: needed → make → print / save</title>
-<script src="./support.js?v=8"></script>
+<title>Track0tic portal — 7 · Passport QR: needed → make → print / save</title>
+<script src="./support.js?v=9"></script>
 </head>
 <body>
 <x-dc>
@@ -17,7 +17,7 @@
     <div style="padding:16px 28px 0;display:flex;flex-direction:column;gap:12px"><dc-import name="TopBar" hint-size="100%,72px"></dc-import>
     <dc-import name="StageStrip" active="{{active}}" hint-size="100%,96px"></dc-import></div>
     <div style="background:#e6f6ef;border-bottom:3px solid #047857;padding:20px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
-      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#047857;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:18px">8</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#047857">STEP 8 · PASSPORT QR (PRODUCT) · ONE STEP: NEEDED → MAKE → PRINT OR SAVE · ONLY FOR TENANTS THAT USE PASSPORTS</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Passport QR — the tenant asks · Track0tic makes it · print here or save → it shows on the tenant portal</h1></div></div>
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:9999px;background:#047857;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:18px">8</span><div><div style="font-size:13px;font-weight:600;letter-spacing:0.06em;color:#047857">STEP 7 · PASSPORT QR (PRODUCT) · ONE STEP: NEEDED → MAKE → PRINT OR SAVE · ONLY FOR TENANTS THAT USE PASSPORTS</div><h1 style="margin:0;font-size:24px;line-height:30px;font-weight:600">Passport QR — the tenant asks · Track0tic makes it · print here or save → it shows on the tenant portal</h1></div></div>
       <div style="display:flex;gap:6px;padding:4px;border-radius:12px;background:#ffffff;border:1px solid #9fd8bd">
         <button onClick="{{tabReq}}" style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:{{tb.req}};color:{{tc.req}};font-size:14px;font-weight:600;cursor:pointer">Needed · 3</button>
         <button onClick="{{tabMake}}" style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:{{tb.make}};color:{{tc.make}};font-size:14px;font-weight:600;cursor:pointer">Make</button>
@@ -29,7 +29,7 @@
     <div style="padding:0 28px;display:flex;flex-direction:column;gap:16px">
     <sc-if value="{{isReq}}" hint-placeholder-val="{{ true }}">
     <section style="background:#ffffff;border:1px solid #e2e6ed;border-radius:12px;overflow:hidden">
-      <div style="padding:12px 16px;border-bottom:1px solid #e2e6ed;font-size:14px;color:#4b5565"><strong style="color:#0f172a">8 · Needed: the tenant needs passport QRs for its product.</strong> A tenant's "Request passport QRs" in its own portal lands here; an email or call is typed in by Admin. Each request says quantity, label size (by product) and who prints. "Make" opens the Make tab with the request loaded.</div>
+      <div style="padding:12px 16px;border-bottom:1px solid #e2e6ed;font-size:14px;color:#4b5565"><strong style="color:#0f172a">7 · Needed: the tenant needs passport QRs for its product.</strong> A tenant's "Request passport QRs" in its own portal lands here; an email or call is typed in by Admin. Each request says quantity, label size (by product) and who prints. "Make" opens the Make tab with the request loaded.</div>
       <table style="width:100%;font-size:14px">
         <thead><tr style="text-align:left;color:#4b5565;font-size:13px"><th style="padding:10px 16px;font-weight:500">Request</th><th style="padding:10px 8px;font-weight:500">Tenant · by</th><th style="padding:10px 8px;font-weight:500">Quantity · size</th><th style="padding:10px 8px;font-weight:500">Who prints</th><th style="padding:10px 8px;font-weight:500">Raised</th><th style="padding:10px 16px;font-weight:500;text-align:right">Action</th></tr></thead>
         <tbody>
@@ -62,7 +62,7 @@
         <h2 style="margin:0;font-size:16px;font-weight:600">Passport label preview · 40 × 25 mm · what every passport must carry</h2>
         <div style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px dashed #7a8696;border-radius:8px;background:#ffffff;max-width:300px"><div style="display:flex;align-items:center;gap:12px"><div style="position:relative;width:64px;height:64px;background:repeating-conic-gradient(#0f172a 0 25%, #ffffff 0 50%) 0 0 / 12px 12px;flex:0 0 auto" role="img" aria-label="QR code with Track0tic logo in the centre"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36%;height:36%;background:#ffffff;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#0f172a;letter-spacing:-0.02em">T<span style="color:#ff5a66">0</span></span></div><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Apollo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600">097FQYD7</span></div></div><div style="text-align:center;font-size:12px;font-weight:700;color:#0f172a">Powered by Track<span style="color:#ff5a66">0</span>tic<sup style="font-size:0.6em">TM</sup></div></div>
         <ol style="margin:0;padding-left:18px;font-size:13px;line-height:20px;color:#4b5565">
-          <li><strong style="color:#0f172a">Tenant name</strong> — display name from step 6</li>
+          <li><strong style="color:#0f172a">Tenant name</strong> — display name from step 5</li>
           <li><strong style="color:#0f172a">Alphanumeric passport code</strong> — 8 characters, printed in clear</li>
           <li><strong style="color:#0f172a">QR</strong> — public report link; one passport binds to one device at a time</li>
           <li><strong style="color:#0f172a">Track0tic logo in the centre of the QR</strong> — error correction H, white box ≤ 20 % of the QR; not on 25 × 15 (QR too small)</li>
@@ -107,7 +107,7 @@
       <button style="min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#b91c1c;color:#ffffff;font-size:14px;font-weight:600;cursor:pointer;align-self:flex-start">Void 097FQYD7 → send for approval</button>
     </section>
     </sc-if>
-    <dc-import name="StageNav" prev="QRLabels.dc.html" prev-label="7 · Device QR" next="Dispatch.dc.html" next-label="9 · Dispatched → Delivered" color="#6d28d9" hint-size="100%,82px"></dc-import>
+    <dc-import name="StageNav" prev="QRLabels.dc.html" prev-label="6 · Device QR" next="Dispatch.dc.html" next-label="8 · Dispatched → Delivered" color="#6d28d9" hint-size="100%,82px"></dc-import>
     </div>
   </main>
 </div>
@@ -122,7 +122,7 @@ class Component extends DCLogic {
       { book:'TESTLAB-PB-0002', tenant:'TEST Lab Diagnostics', qty:'2,000 · tube 25 × 15', choice:'Saved', portal:'yes · 1,580 printed by tenant', used:'420 · 2', s:'in use', c:'g' },
       { book:'TESTADROIT-PB-0004', tenant:'TEST Adroit Agencies', qty:'24 · 40 × 25', choice:'Print here', portal:'yes · couriered 22 Oct', used:'6 · 0', s:'in use', c:'g' },
       { book:'TESTADROIT-PB-0003', tenant:'TEST Adroit Agencies', qty:'3 · 25 × 15', choice:'Saved', portal:'yes', used:'3 · 0', s:'used up', c:'n' } ].map(b => ({ ...b, bg: C[b.c].bg, fg: C[b.c].fg }));
-    return { active: '8', isReq: t === 'req', isMake: t === 'make', isOut: t === 'out', isVoid: t === 'void', made: this.state.made, printed: this.state.out === 'print', savedNow: this.state.out === 'save', books,
+    return { active: '7', isReq: t === 'req', isMake: t === 'make', isOut: t === 'out', isVoid: t === 'void', made: this.state.made, printed: this.state.out === 'print', savedNow: this.state.out === 'save', books,
       tb: { req: on('req'), make: on('make'), out: on('out'), void: on('void') }, tc: { req: oc('req'), make: oc('make'), out: oc('out'), void: oc('void') },
       tabReq: () => this.setState({ tab: 'req' }), tabMake: () => this.setState({ tab: 'make' }), tabOut: () => this.setState({ tab: 'out' }), tabVoid: () => this.setState({ tab: 'void' }),
       make: () => this.setState({ made: true }), printIt: () => this.setState({ out: 'print' }), saveIt: () => this.setState({ out: 'save' }) }; }

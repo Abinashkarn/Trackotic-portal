@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — Inventory by stage</title>
-<script src="./support.js?v=8"></script>
+<script src="./support.js?v=9"></script>
 </head>
 <body>
 <x-dc>
@@ -67,7 +67,7 @@
         <label style="display:flex;flex-direction:column;gap:4px;font-weight:500">Reason<input type="text" placeholder="e.g. Apollo order needs 20 HUB" style="height:40px;width:260px;border:1px solid #7a8696;border-radius:8px;padding:0 10px;font-size:13px"></label>
         <button style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#1d4ed8;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Change 20 devices → HUB</button>
       </div>
-      <div style="font-size:12px;color:#4b5565">Allowed in stages 1–3 only (not once labelled for a tenant). The Track0tic ID is not yet minted here; at 7 · Device QR the prefix follows the model (TRK-PRO-900410 → TRK-HUB-900410); QC checklist re-evaluates for the new model; firmware target changes with the model; audit-logged with the reason; Undo 30 s. When the factory ships distinct hardware later, the model comes from the GRN and this box is used only for exceptions.</div>
+      <div style="font-size:12px;color:#4b5565">Allowed in stages 1–3 only (not once labelled for a tenant). The Track0tic ID is not yet minted here; at 6 · Device QR the prefix follows the model (TRK-PRO-900410 → TRK-HUB-900410); QC checklist re-evaluates for the new model; firmware target changes with the model; audit-logged with the reason; Undo 30 s. When the factory ships distinct hardware later, the model comes from the GRN and this box is used only for exceptions.</div>
     </section>
     <dc-import name="StageNav" prev="SIM.dc.html" prev-label="2 · SIM fitted · Device OK" next="TenantCreate.dc.html" next-label="4 · Tenant onboarding" color="#047857" hint-size="100%,82px"></dc-import>
   </main>

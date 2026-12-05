@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Track0tic portal — tenants</title>
-<script src="./support.js?v=8"></script>
+<script src="./support.js?v=9"></script>
 </head>
 <body>
 <x-dc>
@@ -70,7 +70,7 @@
         <div><strong>What crosses the link</strong><br><span style="color:#4b5565">tenant + portal type + first admin → their login · devices sent → their GRN · passport books → their stock · label-roll / device requests ← to Sales · alerts ↔ both · public report pages served by Track0tic</span></div>
       </div>
     </section>
-    <div style="font-size:13px;color:#4b5565">Order of work: <strong>4 tenant onboarding (portal type decided there, first admin) → 5 allocate → 6 allocated → 7 Device QR (tenant name on it, Track0tic ID created) → 8 Passport QR if the tenant uses passports → 9 Dispatched → Delivered (tenant confirms) · R reverse logistics brings a device back to 7</strong>. Hosted on defaults to the shared platform for every vertical; a dedicated environment is a bank's option, not a rule.</div>
+    <div style="font-size:13px;color:#4b5565">Order of work: <strong>4 tenant onboarding (portal type decided there, first admin) → 5 allocate → 6 allocated → 6 Device QR (tenant name on it, Track0tic ID created) → 8 Passport QR if the tenant uses passports → 8 Dispatched → Delivered (tenant confirms) · R reverse logistics brings a device back to 6</strong>. Hosted on defaults to the shared platform for every vertical; a dedicated environment is a bank's option, not a rule.</div>
     <dc-import name="StageNav" next="TenantCreate.dc.html" next-label="Create tenant" color="#1d4ed8" hint-size="100%,82px"></dc-import>
   </main>
 </div>
@@ -85,7 +85,7 @@ class Component extends DCLogic { renderVals() {
       mk('Adroit Agencies', '30 devices · 27 working', [ { t:'1 fallen out (900241 battery dead)', c:R, d:10 }, { t:'2 need attention (excursion open on 900238, 900244)', c:A, d:10 }, { t:'27 reporting', c:G, d:0 } ], 'TenantDevices.dc.html'),
       mk('Test Lab', '12 devices · 10 working', [ { t:'1 needs attention (TL-P4 lid open)', c:A, d:5 }, { t:'calibration overdue on 2 Pro', c:A, d:10 }, { t:'11 reporting', c:G, d:0 } ], 'Calibration.dc.html'),
       mk('Muthoot Finance', '4 lockboxes · 4 working', [ { t:'4 reporting · no alerts open', c:G, d:0 }, { t:'calibration due Feb', c:G, d:0 }, { t:'firmware up to date', c:G, d:0 } ], 'TenantDevices.dc.html'),
-      mk('Demo Diagnostics', 'new · nothing sent yet', [ { t:'no devices allocated yet (step 7)', c:N, d:0 }, { t:'card fills after the first telemetry', c:N, d:0 } ], 'TenantDetail.dc.html') ];
+      mk('Demo Diagnostics', 'new · nothing sent yet', [ { t:'no devices allocated yet (step 5)', c:N, d:0 }, { t:'card fills after the first telemetry', c:N, d:0 } ], 'TenantDetail.dc.html') ];
     return { health }; } }
 </script>
 </body>
